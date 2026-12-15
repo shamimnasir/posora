@@ -37,7 +37,7 @@ const startItem = startCat === 0 && body ? cats[0]!.items.indexOf(body!) : 0;
   <div class="sl-grid">
     <div class="sl-stage"><ItemStage /></div>
     <div class="sl-side">
-      <div class="sl-chips" id="sl-chips">{cats[startCat]!.items.map((it, j) => <button type="button" data-i={j} aria-pressed={j === startItem ? 'true' : 'false'}><img src={itemThumb('space', startCat, j)} alt="" width="176" height="132" loading="lazy" decoding="async" />{label(it)}</button>)}</div>
+      <div class="sl-chips" id="sl-chips">{cats[startCat]!.items.map((it, j) => <button type="button" data-i={j} aria-pressed={j === startItem ? 'true' : 'false'}>{hasScenes('space', startCat) && <img src={itemThumb('space', startCat, j)} alt="" width="176" height="132" loading="lazy" decoding="async" />}{label(it)}</button>)}</div>
       <button type="button" class="sl-run" id="sl-run"><span aria-hidden="true">🏁</span><span><b>ধাঁধার দৌড়</b><small>এই বিভাগের ৫টা ধাঁধা। কত কম ভুলে পারো?</small></span><i id="sl-run-s" aria-hidden="true">☆☆☆</i></button>
       <article class="sl-read" aria-live="polite">
         <h3 id="sl-name">{label(cats[startCat]!.items[startItem]!)}</h3>
@@ -51,7 +51,7 @@ const startItem = startCat === 0 && body ? cats[0]!.items.indexOf(body!) : 0;
 
 <script>
   import { label } from '../../lib/bn';
-  import { itemThumb } from '../../lib/item-thumb';
+  import { hasScenes, itemThumb } from '../../lib/item-thumb';
   import { markSeen, getProgress } from '../../lib/progress';
   import { trackItem, trackPlay, track } from '../../lib/track';
   import type { StageHandle } from './items/stage';
@@ -65,7 +65,7 @@ const startItem = startCat === 0 && body ? cats[0]!.items.indexOf(body!) : 0;
     const nextCat = (c: number, d: number) => ready[(ready.indexOf(c) + d + ready.length) % ready.length]!;
     const solved = (c: number, j: number) => !!getProgress().best[`goal:space:${cats[c]!.n}:${cats[c]!.items[j]}`];
     const drawChips = () => chips.replaceChildren(...cats[cat]!.items.map((it, j) => {
-      const b = document.createElement('button'); b.type = 'button'; b.dataset.i = String(j); b.setAttribute('aria-pressed', String(j === item)); const im = new Image(176, 132); im.alt = ''; im.loading = 'lazy'; im.src = itemThumb('space', cat, j); b.append(im, `${label(it)}${solved(cat, j) ? ' ★' : ''}`); return b;
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.i = String(j); b.setAttribute('aria-pressed', String(j === item)); const im = new Image(176, 132); im.alt = ''; im.loading = 'lazy'; const pic = hasScenes('space', cat); if (pic) im.src = itemThumb('space', cat, j); if (pic) b.append(im); b.append(`${label(it)}${solved(cat, j) ? ' ★' : ''}`); return b;
     }));
     const drawRun = () => { const n = getProgress().best[`run:space:${cats[cat]!.n}`] ?? 0; $('#sl-run-s').textContent = '★'.repeat(n) + '☆'.repeat(3 - n); };
     drawRun();

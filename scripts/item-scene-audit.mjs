@@ -37,14 +37,15 @@ async function look() {
   const el = document.querySelector('#item-stage'), st = el.posoraStage, info = st.info();
   const W = 96, H = 72, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true });
   const grab = async (q, t) => {
-    const r = st.at(q, t); const im = new Image(); im.src = r.png; await im.decode();
+    const r = st.at(q, t), cost = st.info(); const im = new Image(); im.src = r.png; await im.decode();
     g.clearRect(0, 0, W, H); g.drawImage(im, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data; let on = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 120) on++;
-    return { say: r.say, out: r.out, png: r.png, d: [...d], on: on / (W * H) };
+    return { calls: cost.calls, tris: cost.tris, say: r.say, out: r.out, png: r.png, d: [...d], on: on / (W * H) };
   };
   const diff = (a, b) => { let n = 0; for (let i = 0; i < a.d.length; i += 4) { const k = Math.abs(a.d[i] - b.d[i]) + Math.abs(a.d[i + 1] - b.d[i + 1]) + Math.abs(a.d[i + 2] - b.d[i + 2]) + Math.abs(a.d[i + 3] - b.d[i + 3]); if (k > 60) n++; } return n / (W * H); };
   const shots = []; for (const q of [info.start, 0, 0.5, 1]) shots.push(await grab(q, 0.8));
   const says = new Set(); for (let i = 0; i <= 40; i++) says.add(st.say(i / 40));
   const longest = Math.max(...[...says].map((s) => s.length));
+  info.calls = Math.max(...shots.map((s) => s.calls)); info.tris = Math.max(...shots.map((s) => s.tris));
   return { info, change: Math.max(diff(shots[1], shots[3]), diff(shots[1], shots[2]), diff(shots[2], shots[3])), on: Math.min(...shots.map((s) => s.on)), out: Math.max(...shots.map((s) => s.out)), says: says.size, longest, sayList: [...says], thumb: shots[0].d, pngs: shots.map((s) => s.png) };
 }
 

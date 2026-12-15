@@ -1,5 +1,5 @@
 /** শক্তি ও কাজ: eight experiments where energy is stored, moved and changed, never lost. */
-import { type CategoryScenes, clamp, lerp, ramp, num, mat, metal, glass, glow, mixc, TAU } from './kit';
+import { type CategoryScenes, clamp, lerp, num, mat, metal, glass, glow, mixc, TAU } from './kit';
 import { bulb, beam, flame, thermo, gearOutline } from './physics-parts';
 
 /** A clock time in Bangla words: সকাল ৯টা, দুপুর ১২টা. */

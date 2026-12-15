@@ -45,11 +45,12 @@ export function mangoGeo(): BufferGeometry {
 }
 /** A single mango with stem and leaf, `s` tall, sitting on `pos`. */
 export function mango(k: Kit, pos: V3 = [0, 0, 0], s = 0.35, color = MANGO): Group {
-  return k.group(() => {
-    k.mesh(mangoGeo(), color, [0, 0.5, 0]).scale.setScalar(1);
+  const g = k.group(() => {
+    k.mesh(mangoGeo(), color, [0, 0.5, 0]);
     k.rod('#6b4a2a', 0.03, 0.12, [-0.14, 0.98, 0], [0, 0, 0.4]);
     k.ball('#4f9a3a', 0.14, [0.02, 1.0, 0]).scale.set(1.4, 0.35, 0.7);
-  }, pos).scale.setScalar(s) as unknown as Group;
+  }, pos);
+  g.scale.setScalar(s); return g;
 }
 /** Many mangoes in one draw: tint each, `put(i, x, y, z, height)` places its centre. */
 export function mangoes(k: Kit, n: number): Many {

@@ -28,7 +28,8 @@ const scenes: CategoryScenes = {
         body.scale.set(1 + b * 0.07, 1, 1 + b * 0.16);
         girl.head.position.y = 1.29 + b * 0.02;
         girl.mood(lerp(-0.55, 0.85, p)); girl.heat(lerp(0.75, 0, ramp(p, 0, 0.7)));
-        arm(girl, 0, 0.5, 0.45); arm(girl, 1, 0.5, 0.45);
+        if (p < 0.4) { arm(girl, 0, 1.5, -0.55); arm(girl, 1, 1.5, -0.55); } else { arm(girl, 0, 0.5, 0.45); arm(girl, 1, 0.5, 0.45); }
+        ringM.color.copy(mixc('#ff8a6a', '#7fe0b8', p)); ringM.emissive.copy(mixc('#e0503a', '#3fcf95', p));
         beat(t, lerp(2.8, 1.0, p), lerp(1.5, 0.9, p));
         wm.color.copy(mixc('#efd2c8', '#d6ecdf', p));
         const inhaling = Math.sin(ph * TAU) > 0;
@@ -176,7 +177,7 @@ const scenes: CategoryScenes = {
         const w = clamp(p);
         lines.forEach((l, i) => { const f = clamp(w * 12 - i); l.scale.x = Math.max(0.01, f); l.position.x = (i < 6 ? -0.2 : 0.2) - 0.15 * (1 - f); });
         const tight = 1 - ramp(w, 0, 0.9);
-        cloud.scale.setScalar(lerp(0.3, 1.1, tight)); cloud.visible = tight > 0.05;
+        cloud.scale.setScalar(lerp(0.15, 1.5, tight)); cloud.visible = tight > 0.05;
         k.bend(knot, pts.map(([x, y, z], i) => [-0.2 + x * tight + Math.sin(t * 2 + i) * 0.02 * tight, 1.95 + y * tight, 0.3 + z] as V3), 0.016);
         knot.visible = tight > 0.05;
         girl.mood(lerp(-0.55, 0.8, w)); girl.head.rotation.x = 0.2;

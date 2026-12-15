@@ -241,7 +241,7 @@ export function body(k: Kit, kind: Face | null, r: number, pos: V3 = [0, 0, 0], 
 }
 
 /** A star that makes its own light: face, and a halo that is left out of the framing. */
-export function star(k: Kit, r: number, pos: V3 = [0, 0, 0], o: { kind?: Face; color?: string; halo?: string; haloSize?: number } = {}) {
+export function star(k: Kit, r: number, pos: V3 = [0, 0, 0], o: { kind?: Face | null; color?: string; halo?: string; haloSize?: number } = {}) {
   const g = k.group(undefined, pos);
   const keep = k.at; k.at = g;
   const m = new MeshBasicMaterial({ color: (o.color ?? '#ffffff') as unknown as Color, map: o.kind === undefined ? face('sun') : o.kind ? face(o.kind) : null, toneMapped: false });
@@ -328,4 +328,4 @@ export const paint = (o: { material: unknown }, c: string) => { (o.material as {
  * frame, so space scenes keep their sky. Keep `eye` low and tilt diagrams
  * toward the viewer instead of looking down on them, or the disc comes back.
  */
-export function lift(k: Kit, y = 3.6) { const g = k.group(undefined, [0, y, 0]); k.at = g; return g; }
+export function lift(k: Kit, y = 6) { const g = k.group(undefined, [0, y, 0]); k.at = g; return g; }

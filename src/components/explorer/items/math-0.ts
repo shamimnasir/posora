@@ -56,7 +56,7 @@ const scenes: CategoryScenes = {
     },
   },
 
-  'গণনা ১–১০০': {
+  'গণনা ১\u2013১০০': {
     ctl: 'কত পর্যন্ত গুনলে', ends: ['১', '১০০'], start: 12 / 99, steps: 100, tap: 'এক এক করে গোনো',
     say: (p) => {
       const n = Math.round(p * 99) + 1, d = Math.floor(n / 10), u = n % 10;

@@ -243,7 +243,7 @@ const scenes: CategoryScenes = {
     },
   },
 
-  'নামতা ১–২০': {
+  'নামতা ১\u2013২০': {
     ctl: 'কোন সংখ্যার নামতা', ends: ['১', '২০'], start: 1 / 19, steps: 20,
     say: (p) => {
       const n = Math.round(p * 19) + 1;

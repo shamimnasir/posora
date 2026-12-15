@@ -208,3 +208,13 @@ export function bicycle(k: Kit, pos: V3 = [0, 0, 0], c = '#e5484d', s = 1): Grou
     k.rod(c, 0.03, 0.45, [0.38, 0.55, 0], [0, 0, 0.25]); k.box('#2a2430', 0.2, 0.05, 0.1, [-0.1, 0.82, 0]); k.rod('#2a2430', 0.025, 0.4, [0.45, 0.8, 0], [Math.PI / 2, 0, 0]);
   }, pos); g.scale.setScalar(s); return g;
 }
+
+/** Many cheap people at once: two instanced swarms (bodies and heads), so a crowd of 20 costs two draw calls. */
+export function crowd(k: Kit, n: number, s = 1): { put(i: number, x: number, z: number, on: boolean, shirt: string, y?: number): void; done(): void } {
+  const body = k.swarm('#ffffff', n, 0.2 * s); body.mesh.scale.y = 1.4;
+  const head = k.swarm('#c48d62', n, 0.17 * s);
+  return {
+    put(i, x, z, on, shirt, y = 0) { body.put(i, x, (y + 0.26 * s) / 1.4, z, on ? 1 : 0); body.tint(i, shirt); head.put(i, x, y + 0.62 * s, z, on ? 1 : 0); },
+    done() { body.done(); head.done(); },
+  };
+}
