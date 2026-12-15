@@ -1,3 +1,12 @@
 {
-  "physics": [0]
+  "physics": [0,1],
+  "chemistry": [0,1],
+  "life": [0],
+  "nature": [0],
+  "food": [0,1],
+  "math": [0,1],
+  "money": [0,1,2],
+  "language": [0,1],
+  "social": [0,1],
+  "discovery": [0,1]
 }
