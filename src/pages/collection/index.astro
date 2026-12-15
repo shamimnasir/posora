@@ -53,7 +53,7 @@ const first = shelves[0];
   title="সংগ্রহশালা"
   description={`তুমি যা যা খুলে দেখেছ, সব এক তাকে সাজানো। ${bn(total)}টি জিনিসের ঘর - যেগুলো এখনো দেখোনি, সেগুলোর জায়গা ফাঁকা পড়ে আছে।`}
 >
-  <div class="wrap page" id="coll" data-total={total}>
+  <div class="wrap page" id="coll" data-total={total} data-space={JSON.stringify(worlds.find((w) => w.slug === 'space')?.cats[0]?.items ?? [])}>
     <p class="crumbs"><a href="/">পসরা</a> <span>/</span> সংগ্রহশালা</p>
 
     <header class="hd card">
@@ -204,10 +204,13 @@ const first = shelves[0];
   /* The chips are rebuilt by script when the shelf changes, and Astro's scoped
      attribute never lands on a node JavaScript made, so these have to be global. */
   .lgrid { padding: 0.9rem 1.1rem 1.1rem; }
-  :global(.lset) { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  :global(.li) { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); font-size: 13px; color: var(--muted); }
+  :global(.lset) { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 9px; }
+  :global(.li) { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 6px 9px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel-2); font-size: 13px; line-height: 1.4; text-align: center; color: var(--muted); overflow-wrap: anywhere; min-width: 0; }
+  :global(.li img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 11px; background: #2a2350; filter: grayscale(1); opacity: 0.38; }
+  :global(.li.got img) { filter: none; opacity: 1; background: radial-gradient(ellipse at 50% 45%, color-mix(in oklab, var(--w, var(--brand)) 46%, #1a2440), #10183a 78%); }
   :global(.li.got) { border-color: color-mix(in oklab, var(--brand) 42%, var(--line)); background: color-mix(in oklab, var(--brand) 10%, var(--panel)); color: var(--ink); font-weight: 600; }
-  :global(.lie) { font-size: 13px; }
+  :global(.li:hover) { border-color: var(--w, var(--brand)); }
+  :global(.lie) { font-size: 34px; line-height: 2; }
 
   .allworlds { margin-top: 1.1rem; }
   .wrows { display: grid; gap: 2px; padding: 0.6rem; }
@@ -229,7 +232,8 @@ const first = shelves[0];
 <script>
   import { getProgress, setProgressScope } from '../../lib/progress';
   import { beginSession } from '../../lib/session';
-  import { bn } from '../../lib/bn';
+  import { bn, label } from '../../lib/bn';
+  import { hasScenes, itemThumb } from '../../lib/item-thumb';
   import { track } from '../../lib/track';
   import type { ShelfHandle, ShelfSlot } from '../../components/explorer/shelf';
 
@@ -240,6 +244,7 @@ const first = shelves[0];
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const shelves: Shelf[] = JSON.parse(document.getElementById('shelf-data')!.textContent!);
   const TOTAL = +(root.dataset.total ?? 0);
+  const spaceItems: string[] = JSON.parse(root.dataset.space ?? '[]');
 
   setProgressScope(null);
   beginSession();
@@ -287,14 +292,16 @@ const first = shelves[0];
     const s = shelves[cur]!;
     const set = document.createElement('div');
     set.className = 'lset';
-    for (const it of s.slots) {
-      const chip = document.createElement('span');
-      chip.className = got(s, it) ? 'li got' : 'li';
-      const e = document.createElement('span');
-      e.className = 'lie'; e.setAttribute('aria-hidden', 'true'); e.textContent = it[2] || '·';
-      chip.append(e, document.createTextNode(it[0]));
-      set.append(chip);
-    }
+    // A picture of each thing: in colour once opened, faint and grey until then.
+    // Every one is a link, so a gap is one tap from being filled.
+    s.slots.forEach((it, n) => {
+      const a = document.createElement('a'), at = s.w === 'space' ? spaceItems.indexOf(it[0]) : n;
+      a.className = got(s, it) ? 'li got' : 'li'; a.href = s.w === 'space' ? `/space/${it[3]}/` : `/${s.w}/?cat=${s.ci}&item=${n}`;
+      const t = document.createElement('span'); t.textContent = label(it[0]);
+      if (at >= 0 && hasScenes(s.w, s.ci)) { const im = new Image(176, 132); im.alt = ''; im.loading = 'lazy'; im.src = itemThumb(s.w, s.ci, at); im.onerror = () => im.remove(); a.append(im); }
+      else { const e = document.createElement('span'); e.className = 'lie'; e.setAttribute('aria-hidden', 'true'); e.textContent = it[2] || '·'; a.append(e); }
+      a.append(t); set.append(a);
+    });
     $('#lgrid').replaceChildren(set);
   }
 

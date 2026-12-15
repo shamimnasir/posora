@@ -73,17 +73,17 @@ export async function buildCorpus(worlds?: World[]): Promise<{ entries: Entry[];
     if (!explorer) continue;
     w.cats.forEach((c, ci) => {
       const d = explorer[ci];
-      // A category whose reading is not finished, or a tool category that links
-      // out instead of opening, contributes nothing. That is the whole check
-      // that keeps an unwritten item out of today's card.
-      if (!d || d.length !== c.items.length || c.lab) return;
+      // A category whose reading is not finished contributes nothing. Having a
+      // lab is no reason to skip one: every category has a lab now, and skipping
+      // them once left the daily pages with space's eleven bodies and nothing else.
+      if (!d || d.length !== c.items.length) return;
       cats.push({ w: w.slug, wn: w.bn, hue: w.hue, ci, c: c.n, items: c.items, detail: d });
       const col = collectionFor(w.slug, c.n);
       c.items.forEach((n, ii) => {
         entries.push({
           w: w.slug, wn: w.bn, hue: w.hue, c: c.n, ci, n, ii,
           d: d[ii]!, key: itemKey(c.n, n), emoji: emojiFor(w.slug, n),
-          href: `/${w.slug}/?cat=${ci}`,
+          href: `/${w.slug}/?cat=${ci}&item=${ii}`,
           fig: col ? (col.items[n] ?? col.fallback) : undefined,
         });
       });

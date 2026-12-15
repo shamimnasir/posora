@@ -11,6 +11,7 @@
  * The goal is three small things and then it says stop. That is deliberate.
  */
 import Base from '../../layouts/Base.astro';
+import { hasScenes } from '../../lib/item-thumb';
 import PlayNow from '../../components/explorer/PlayNow.astro';
 import { getWorlds } from '../../lib/content';
 import { buildCorpus } from '../../lib/corpus';
@@ -40,7 +41,7 @@ const world = item ? worlds.find((w) => w.slug === item.w) : null;
 // (the moon) is not in the সৌরজগৎ list, so it is looked up by name.
 const dayCat = world && item ? world.cats[item.ci] : undefined;
 const dayIndex = item && dayCat ? dayCat.items.indexOf(item.n) : -1;
-const dayPick = item && dayCat && dayIndex >= 0
+const dayPick = item && dayCat && dayIndex >= 0 && hasScenes(item.w, item.ci)
   ? { w: item.w, wn: item.wn, hue: item.hue, c: item.ci, cn: dayCat.n, i: dayIndex, n: item.n, href: item.w === 'space' ? item.href : `/${item.w}/?cat=${item.ci}&item=${dayIndex}` }
   : null;
 const bootstrap = { key, w: item?.w ?? '', k: item?.key ?? '', quiz: pool, odd: odds };

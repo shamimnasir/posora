@@ -23,7 +23,7 @@ import { AWARDS, awardKey } from '../../lib/game';
 import { missionSpec } from '../../data/missions';
 import { sheets } from '../../data/printables';
 import MissionPanel from '../../components/explorer/MissionPanel.astro';
-import { itemThumb } from '../../lib/item-thumb';
+import { hasScenes, itemThumb } from '../../lib/item-thumb';
 import ItemStage from '../../components/explorer/ItemStage.astro';
 import NatureCinema from '../../components/explorer/NatureCinema.astro';
 import RelatedReading from '../../components/RelatedReading.astro';
@@ -431,7 +431,7 @@ const schema = [
                 to do, and per item from the reading panel. */}
             <div class="chips" id="chips">
               {firstReadable
-                ? first.items.map((it, j) => <button type="button" class="chip pic" data-di={j} aria-pressed={j === 0 ? 'true' : 'false'}><img src={itemThumb(w.slug, 0, j)} alt="" width="176" height="132" loading="lazy" decoding="async" /><span class="chip-t">{label(it)}</span></button>)
+                ? first.items.map((it, j) => <button type="button" class:list={['chip', { pic: hasScenes(w.slug, 0) }]} data-di={j} aria-pressed={j === 0 ? 'true' : 'false'}>{hasScenes(w.slug, 0) && <img src={itemThumb(w.slug, 0, j)} alt="" width="176" height="132" loading="lazy" decoding="async" />}<span class="chip-t">{label(it)}</span></button>)
                 : first.lab
                   ? first.items.map((it, j) => <a class="chip chip-real" href={`${first.lab}#${first.labAnchors![j]}`}><span class="check" aria-hidden="true">✓</span>{label(it)}</a>)
                   : first.items.map((it) => <button type="button" class="chip" data-key={`${w.slug}:${first.n}:${it}`} aria-pressed="false"><span class="star" aria-hidden="true">★</span>{label(it)}</button>)}
@@ -1357,7 +1357,7 @@ const schema = [
   import { beginSession, noteItem, noteAct, goalJustMet, reachedMilestone } from '../../lib/session';
   import { makeSpeaker, type Speaker } from '../../lib/speak';
   import { bn, pad2, bnAt, label } from '../../lib/bn';
-  import { itemThumb } from '../../lib/item-thumb';
+  import { hasScenes, itemThumb } from '../../lib/item-thumb';
   import { chipsFor } from '../../lib/chips';
   import { track, trackItem, trackCategory, trackDepth, trackPlay } from '../../lib/track';
   import { setProgressScope } from '../../lib/progress';
@@ -2213,12 +2213,12 @@ const schema = [
       $('#items-h-s').textContent = 'একটা ছবি চাপো। তার মডেল আর পুরো কথা খুলবে';
       chips.replaceChildren(...c.items.map((it, j) => {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'chip pic'; b.dataset.di = String(j);
+        b.type = 'button'; b.className = hasScenes(slug, curCat) ? 'chip pic' : 'chip'; b.dataset.di = String(j);
         b.classList.toggle('done', seen.has(keyOf(curCat, j)));
         // A picture first: a five year old chooses by looking, not by reading.
-        const im = new Image(176, 132); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = itemThumb(slug, curCat, j); im.onerror = () => im.remove();
+        const im = new Image(176, 132); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; if (hasScenes(slug, curCat)) im.src = itemThumb(slug, curCat, j); im.onerror = () => im.remove();
         const t = document.createElement('span'); t.className = 'chip-t'; t.textContent = label(it);
-        b.append(im, t);
+        if (hasScenes(slug, curCat)) b.append(im); b.append(t);
         const stars = getProgress().best[`goal:${slug}:${c.n}:${it}`] ?? 0;
         if (stars) { const s = document.createElement('span'); s.className = 'chip-star'; s.textContent = '★'; s.title = 'ধাঁধা মিলেছে'; b.append(s); }
         b.setAttribute('aria-pressed', String(j === curItem));
