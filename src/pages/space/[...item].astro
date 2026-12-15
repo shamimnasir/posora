@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SpaceExplorer from '../../components/explorer/SpaceExplorer.astro';
+import SpaceLab from '../../components/explorer/SpaceLab.astro';
 import { DEFAULT_BODY, branchesFor } from '../../data/space';
 import { getBodies, getWorld } from '../../lib/content';
 import { bn, bnOf } from '../../lib/bn';
@@ -70,7 +71,12 @@ const schema = [
 ---
 <Base title={title} description={description} hue={world?.hue ?? '#5A6BD4'} bare schema={schema} crumbs={[{ name: 'পসরা', url: 'https://posora.com/' }, { name: 'মহাকাশ', url: 'https://posora.com/space/' }]}>
   <div class="wrap page">
+    {/* The four categories the planet explorer never shows, one tap away. */}
+    <nav class="space-jump" aria-label="মহাকাশের আরও বিভাগ">
+      {spaceCats.slice(1).map((c, i) => <a href="#space-world" data-space-cat={i + 1}>{c.n}</a>)}
+    </nav>
     <SpaceExplorer current={cur} />
+    <SpaceLab bodies={bodies} current={isHub ? undefined : cur.id} />
 
     {/* This body's full text, in the HTML from the first byte. The explorer
         above swaps readings through JavaScript, which left the deeper two
@@ -170,6 +176,9 @@ const schema = [
 
 <style>
   .page { padding-block: 1rem 3.5rem; }
+  .space-jump { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 0.7rem; }
+  .space-jump a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0.3rem 1rem; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--ink); background: color-mix(in oklab, var(--w) 24%, var(--panel)); border: 1px solid var(--line-soft); }
+  .space-jump a:hover { background: var(--w); color: #fff; }
   .back { margin-top: 1.5rem; font-size: 14px; color: var(--muted); }
   .back a:hover { color: var(--brand-ink); }
 

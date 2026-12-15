@@ -1,0 +1,85 @@
+---
+/**
+ * The frame the item stage draws into: title, canvas, challenge, slider.
+ *
+ * Three rows, never layers. The old stage floated its breadcrumb, hint and
+ * controls over the canvas, so on a phone the writing covered the model.
+ * Everything here is server-rendered and filled by items/stage.ts.
+ */
+interface Props { id?: string; back?: string }
+const { id = 'item-stage', back } = Astro.props;
+---
+<div class="ist" id={id}>
+  <div class="ist-top">
+    {back && <button type="button" class="ist-back" aria-label={back}>{back}</button>}
+    <b class="ist-title"></b>
+    <span class="ist-walk"><button type="button" class="ist-nav ist-prev" aria-label="আগেরটা">‹</button><span class="ist-count"></span><button type="button" class="ist-nav ist-fwd" aria-label="পরেরটা">›</button></span>
+  </div>
+  <div class="ist-goal" role="status" aria-live="polite">
+    <span class="ist-stars" role="img"></span><span class="ist-ask"></span>
+    <button type="button" class="ist-next" hidden>পরেরটা →</button>
+  </div>
+  <div class="ist-host">
+    <canvas tabindex="0" aria-label="থ্রিডি মডেল: পাশে টেনে ঘোরাও, চাপলে সাড়া দেয়"></canvas>
+    <canvas class="ist-fx" aria-hidden="true"></canvas>
+    <p class="ist-busy">মডেল আসছে…</p>
+  </div>
+  <div class="ist-panel">
+    <p class="ist-say" aria-live="off"></p>
+    <label class="ist-row"><span class="ist-ctl-n"></span><input class="ist-ctl" type="range" min="0" max="1000" value="100" /></label>
+    <div class="ist-foot"><span class="ist-lo"></span><button type="button" class="ist-tap" hidden></button><span class="ist-hi"></span></div>
+    <p class="ist-credit" hidden></p>
+  </div>
+</div>
+
+<style>
+  .ist { display: flex; flex-direction: column; min-height: 0; color: #eef4fb; }
+  .ist[hidden] { display: none; }
+  .ist-top { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.8rem 0.35rem; min-width: 0; }
+  .ist-title { font-family: var(--font-display); font-size: clamp(17px, 2vw, 23px); line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
+  .ist-walk { margin-left: auto; flex: none; display: flex; align-items: center; gap: 0.35rem; }
+  .ist-count { font-size: 12.5px; color: #b9c7dd; white-space: nowrap; }
+  .ist-back { flex: none; font: inherit; font-size: 12.5px; font-weight: 700; color: #eef4fb; background: rgba(9, 14, 24, 0.6); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; padding: 0.35rem 0.8rem; cursor: pointer; }
+  .ist-back:hover { background: rgba(9, 14, 24, 0.95); }
+  .ist-goal { display: flex; align-items: center; gap: 0.55rem; margin: 0 0.8rem; padding: 0.5rem 0.75rem; min-height: 46px; border-radius: 14px; font-size: 14px; line-height: 1.5; font-weight: 600;
+    background: rgba(255, 215, 106, 0.13); border: 1px solid rgba(255, 215, 106, 0.42); color: #fff3cf; }
+  .ist-goal.hit, .ist-goal.done { background: rgba(87, 228, 160, 0.16); border-color: rgba(87, 228, 160, 0.55); color: #d9ffe9; }
+  .ist-goal.hit { animation: ist-hit 0.5s ease; }
+  @keyframes ist-hit { 30% { transform: scale(1.025); } }
+  .ist-stars { flex: none; color: #ffd76a; letter-spacing: 1px; font-size: 15px; }
+  .ist-ask { flex: 1; min-width: 0; }
+  .ist-next { flex: none; font: inherit; font-size: 13px; font-weight: 700; min-height: 36px; padding: 0.3rem 0.85rem; border-radius: 999px; border: 0; background: var(--w); color: #fff; cursor: pointer; }
+  .ist-host { position: relative; flex: 1 1 auto; min-height: 240px; }
+  .ist-host > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ist-host > canvas:first-child { cursor: grab; touch-action: pan-y; }
+  .ist-host > canvas:first-child:focus-visible { outline: 2px solid var(--w); outline-offset: -4px; }
+  .ist-host:global(.dragging) > canvas:first-child { cursor: grabbing; }
+  .ist-host > .ist-fx { pointer-events: none; }
+  .ist-busy { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: rgba(214, 228, 244, 0.75); font-size: 14px; pointer-events: none; }
+  .ist-nav { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(9, 14, 24, 0.5); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+  .ist-nav:hover { background: var(--w); }
+  .ist-panel { padding: 0.55rem 0.9rem 0.8rem; background: linear-gradient(to top, rgba(5, 7, 14, 0.82), rgba(5, 7, 14, 0.5)); }
+  /* Two lines held open, so the model above does not jump as the sentence changes. */
+  .ist-say { min-height: 3.2em; font-size: 15px; line-height: 1.6; color: #fff; display: flex; align-items: center; }
+  .ist-row { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem; }
+  .ist-ctl-n { flex: none; max-width: 42%; font-size: 13.5px; font-weight: 700; color: #ffd76a; line-height: 1.35; }
+  .ist-ctl { --v: 10%; flex: 1; min-width: 0; height: 44px; margin: 0; appearance: none; background: transparent; cursor: pointer; touch-action: pan-y; }
+  .ist-ctl::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(to right, var(--w) var(--v), rgba(255, 255, 255, 0.2) var(--v)); }
+  .ist-ctl::-moz-range-track { height: 10px; border-radius: 5px; background: linear-gradient(to right, var(--w) var(--v), rgba(255, 255, 255, 0.2) var(--v)); }
+  .ist-ctl::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: 50%; background: #fff; border: 5px solid var(--w); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); }
+  .ist-ctl::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 5px solid var(--w); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); }
+  .ist-ctl:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 12px; }
+  .ist-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-height: 40px; font-size: 12.5px; color: #c3d0e4; }
+  .ist-foot > span { flex: 1; min-width: 0; line-height: 1.35; } .ist-hi { text-align: right; }
+  .ist-tap { flex: none; max-width: 56%; font: inherit; font-size: 13.5px; font-weight: 700; min-height: 40px; padding: 0.35rem 1rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.32); background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; }
+  .ist-tap:hover { background: var(--w); border-color: transparent; }
+  .ist-credit { margin-top: 0.3rem; font-size: 11px; line-height: 1.5; color: #a9b7cc; overflow-wrap: anywhere; }
+  .ist-credit :global(a) { color: #cfe0f2; text-decoration: underline; }
+  @media (pointer: coarse) { .ist-back, .ist-nav, .ist-next, .ist-tap { min-height: 44px; } .ist-nav { width: 44px; } }
+  @media (max-width: 560px) {
+    .ist-back { font-size: 0; padding: 0; width: 44px; height: 44px; } .ist-back::before { content: '⌂'; font-size: 18px; }
+    .ist-top { padding: 0.5rem 0.7rem 0.3rem; } .ist-goal { margin-inline: 0.6rem; font-size: 13.5px; } .ist-panel { padding-inline: 0.75rem; }
+    .ist-say { font-size: 14.5px; min-height: 4.8em; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ist-goal.hit { animation: none; } }
+</style>

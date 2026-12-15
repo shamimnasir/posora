@@ -23,6 +23,7 @@ import { AWARDS, awardKey } from '../../lib/game';
 import { missionSpec } from '../../data/missions';
 import { sheets } from '../../data/printables';
 import MissionPanel from '../../components/explorer/MissionPanel.astro';
+import ItemStage from '../../components/explorer/ItemStage.astro';
 import NatureCinema from '../../components/explorer/NatureCinema.astro';
 import RelatedReading from '../../components/RelatedReading.astro';
 import ShopOffer from '../../components/ShopOffer.astro';
@@ -319,6 +320,9 @@ const schema = [
                 <span class="hang" id="h-angle">কোণ ০°</span>
               </div>
             </div>
+            {/* One item at a time, with its own model. This is what the page
+                opens on; the whole-category scene above is one tap away. */}
+            <ItemStage back="⌂ পুরো বিভাগ" />
           </div>
           <p class="model-note">ধারণা বোঝানোর মডেল · মাপ ও দূরত্ব একই অনুপাতে নয়</p>
           <p class="model-note model-credit" id="model-credit" hidden>
@@ -404,7 +408,7 @@ const schema = [
               <div>
                 <p class="lbl">বিভাগ <span id="c-no">০১</span></p>
                 <h2 id="c-name" aria-live="polite">{first.n}</h2>
-                <p class="play" id="c-play"><b>পর্দায়</b>{first.play}</p>
+                <p class="play" id="c-play"><b>পুরো বিভাগের দৃশ্যে</b>{first.play}</p>
               </div>
               <span class="cat-prog" id="cat-prog"><b id="cat-prog-n">০</b> / {bn(first.items.length)} দেখা</span>
             </div>
@@ -869,6 +873,12 @@ const schema = [
      so going full screen costs no extra code on the 3D side. */
   .scene:fullscreen { min-height: 100vh; border-radius: 0; margin: 0; }
   .scene:fullscreen .scenebar { padding-bottom: 1.6rem; }
+  /* The item stage covers the category scene completely while it is open. */
+  .scene > :global(.ist) { position: absolute; inset: 0; z-index: 6;
+    background: radial-gradient(ellipse at 50% 40%, color-mix(in oklab, var(--w) 34%, #1a2440) 0%, #10183a 55%, #080b1c 100%); }
+  #world:global(.item-view) .scene { min-height: min(80vh, 780px); }
+  /* This line describes the category scene; the item stage has its own words. */
+  #world:global(.item-view) .lesson-cue { display: none; }
   .next {
     display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap;
     margin: 0 0 0.7rem; padding: 0.6rem 0.9rem; border-radius: 12px;
@@ -1299,6 +1309,14 @@ const schema = [
        before the overlays, so the model became a thumbnail between the lesson
        cue and controls. The extra height makes the entrance and reveal legible. */
     .scene { min-height: min(160vw, 620px); }
+    #world:global(.item-view) .scene { min-height: clamp(540px, 82svh, 700px); margin-top: 0.6rem; }
+    /* The model used to start two thirds of the way down the first screen. */
+    .stage { position: relative; }
+    .stage-h { padding: 0.7rem 1rem 0.5rem; }
+    .stage-h .eyebrow, .stage-h .tag { display: none; }
+    .stage-h h1 { font-size: 24px; line-height: 1.4; }
+    .progress-drawer:not([open]) { position: absolute; top: 0.6rem; right: 0.6rem; margin: 0; }
+    .next { margin-inline: 0.6rem; }
     #world[data-slug="food"] .hint { display: none; }
     .model-note { max-width: calc(100% - 24px); }
     .actions { justify-content: flex-start; overflow-x: auto; }
@@ -1328,6 +1346,7 @@ const schema = [
   import { track, trackItem, trackCategory, trackDepth, trackPlay } from '../../lib/track';
   import { setProgressScope } from '../../lib/progress';
   import { syncWorld, pushSeen } from '../../lib/sync';
+  import type { StageHandle } from '../../components/explorer/items/stage';
   import type { HeroHandle, HeroSpec } from '../../components/explorer/heroes';
   import type { ItemDetail } from '../../data/explorer-types';
   import type { ReferencePhoto } from '../../data/reference-photos';
@@ -1627,10 +1646,54 @@ const schema = [
     heroInitPromise = null;
     spinBtn.hidden = true; resetBtn.hidden = true; ctl.closest('label')!.hidden = true; ctlX.closest('label')!.hidden = true;
   });
+  /* ---- the item stage: the chosen item's own model, over the category scene ----
+   *
+   * Picking an item used to move an emoji badge around a scene the whole
+   * category shared. Now the item's own experiment opens, and the category
+   * scene (with its badges and the finding game) waits behind ⌂ পুরো বিভাগ.
+   * The category engine is only downloaded when somebody goes there.
+   */
+  const istEl = root.querySelector<HTMLElement>('#item-stage')!;
+  let itemStage: StageHandle | null = null, itemStagePromise: Promise<StageHandle> | null = null;
+  let itemView = !(slug === 'nature' && !focusParams.has('item'));
+  const initItemStage = () => itemStagePromise ??= import('../../components/explorer/items/stage').then(({ mountItemStage }) => {
+    itemStage = mountItemStage(istEl, {
+      onStep: (d) => step(d),
+      onPlay: () => countPlay(),
+      onWin: () => { floatXp(5); renderPlayer(); renderChips(); checkGoal(); checkAwards(); },
+    });
+    return itemStage;
+  });
+  istEl.querySelector('.ist-back')!.addEventListener('click', () => showOverview());
+  function showOverview() {
+    itemView = false; root.classList.remove('item-view'); istEl.hidden = true; itemStage?.setActive(false);
+    renderCrumbs();
+    const start = root.querySelector<HTMLButtonElement>('#world-start'); if (start) start.hidden = true;
+    void initHero();
+  }
+  async function showItemStage() {
+    itemView = true; root.classList.add('item-view'); istEl.hidden = false;
+    const c = cats[curCat], ci = curCat, ii = curItem;
+    try {
+      const st = await initItemStage(); st.setActive(true);
+      const ok = await st.show({ world: slug, cat: ci, catName: c.n, name: c.items[ii]!, index: ii, total: c.items.length });
+      if (!ok && itemView && ci === curCat && ii === curItem) showOverview();
+    } catch (error) {
+      console.error(`[Posora 3D] ${slug} item stage failed`, error);
+      itemStagePromise = null; showOverview();
+    }
+  }
   // Don't build heavy procedural 3D scenes during a phone's initial page load.
   // Visitors explicitly opt in to the model; desktop behavior stays unchanged.
   const worldStart = root.querySelector<HTMLButtonElement>('#world-start');
-  if (window.matchMedia('(max-width: 700px)').matches) {
+  if (itemView) {
+    // The reading paints first; the model follows as soon as the page is idle.
+    root.classList.add('item-view');
+    const go = () => { if (itemView && !itemStage) void showItemStage(); };
+    if ('requestIdleCallback' in window) window.requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 400);
+  } else istEl.hidden = true;
+  if (itemView) { /* the category engine waits until it is asked for */ }
+  else if (window.matchMedia('(max-width: 700px)').matches) {
     worldStart?.addEventListener('click', () => {
       worldStart.disabled = true;
       worldStart.querySelector('b')!.textContent = 'দৃশ্য তৈরি হচ্ছে…';
@@ -2317,7 +2380,7 @@ const schema = [
     if (hero) hero.focus(ii);
     else pendingHeroFocus = ii;
     syncGrove(ii);
-    syncGrove(ii);
+    void showItemStage();
     renderRead(); renderCrumbs();
     // the reading arrives, it does not just swap
     if (!reduced) $('#read').animate([{ opacity: 0.2, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
@@ -2366,7 +2429,7 @@ const schema = [
     trackCategory(slug, c.n);
     $('#c-no').textContent = pad2(i + 1);
     $('#c-name').textContent = c.n;
-    $('#c-play').innerHTML = '<b>পর্দায়</b>';
+    $('#c-play').innerHTML = '<b>পুরো বিভাগের দৃশ্যে</b>';
     $('#c-play').append(c.play);
     $('#lesson-cue').textContent = c.play;
     if (hero) {
@@ -2380,6 +2443,7 @@ const schema = [
       // say which, or it offers to stop something that was never moving.
       syncSpin(hero.isAuto());
     } else pendingHeroFocus = curItem;
+    void showItemStage();
     renderChips(); renderRead(); renderCrumbs(); renderProgress(); renderGlance(); renderRecords();
     if (readable(c)) { if (markSeen(slug, keyOf(i, curItem))) { if (childId) pushSeen(slug, keyOf(i, curItem)); noteItem(slug); renderProgress(); renderGlance(); renderRecords(); renderChips(); checkGoal(); } }
     // After the arrival has been marked read, not before: the line names what
@@ -2443,6 +2507,11 @@ const schema = [
     if (di !== undefined) { selectItem(+di); return; }
     if (key === undefined) return;
     starItem(key, b.textContent!.replace('★', '').trim(), b);
+  });
+  // Deep way in, used by scripts/item-scene-audit.mjs to walk every item.
+  root.addEventListener('posora:open-item', (e) => {
+    const { cat, item } = (e as CustomEvent<{ cat: number; item: number }>).detail;
+    if (cat !== curCat) showCat(cat, item); else { curItem = item; if (readable(cats[cat])) selectItem(item); else void showItemStage(); }
   });
   root.querySelectorAll<HTMLButtonElement>('.key-jump').forEach((b) => b.addEventListener('click', () => {
     showCat(+b.dataset.cat!);
