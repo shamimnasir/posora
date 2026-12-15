@@ -65,6 +65,7 @@ const data = worlds.map((w) => ({ slug: w.slug, bn: w.bn, hue: w.hue, open: w.op
   }
 
   function draw(now: number) {
+    if (size < 60) return; // hidden on phones
     const t = reduced ? 0 : (now - t0) / 1000;
     const c = size / 2, R = size / 2 - 58, k = size < 430 ? 0.78 : 1; // tighter on phones
     const isDark = dark();

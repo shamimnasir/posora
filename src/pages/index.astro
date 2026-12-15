@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import HeroOrbit from '../components/HeroOrbit.astro';
 import ShopOffer from '../components/ShopOffer.astro';
 import WorldCard from '../components/WorldCard.astro';
+import PlayNow from '../components/explorer/PlayNow.astro';
+import { showcase } from '../data/showcase';
 import { getWorlds, getBody, computeTotals } from '../lib/content';
 import { isLoggedIn } from '../lib/auth';
 import { bn, bnNum } from '../lib/bn';
@@ -18,6 +20,7 @@ const preview = wantsPreview && (await isLoggedIn(Astro));
 
 const worlds = await getWorlds({ includeDrafts: preview, fresh: preview });
 const totals = computeTotals(worlds);
+const picks = showcase(worlds);
 const saturn = (await getBody('saturn'))!;
 
 Astro.response.headers.set(
@@ -108,11 +111,20 @@ const homeSchema = [
     <HeroOrbit />
   </section>
 
+  {/* The page says "learning like play", so there is something to play with
+      before anything else is said. */}
+  {picks.length > 0 && (
+    <section class="wrap play" id="play">
+      <div class="sec-h"><h2>এখনই হাতে নাও</h2><p>স্লাইডার টানো, মডেল ছুঁয়ে দেখো, হলুদ ঘরের ধাঁধাটা মেলাও।</p></div>
+      <PlayNow id="home-play" picks={picks} />
+    </section>
+  )}
+
   <section class="stats wrap" id="stats">
     {[
       [totals.worlds, 'ভুবন'], [totals.cats, 'বিভাগ'], [totals.items, 'ক্লিকযোগ্য জিনিস'], [3, 'পড়ার গভীরতা'],
     ].map(([n, l]) => (
-      <div class="stat"><b class="num" data-count={n}>০</b><span class="lbl">{l}</span></div>
+      <div class="stat"><b class="num" data-count={n}>{bn(n)}</b><span class="lbl">{l}</span></div>
     ))}
   </section>
 
@@ -121,7 +133,7 @@ const homeSchema = [
   <section class="sec wrap" id="worlds">
     <div class="sec-h">
       <h2>{bn(totals.worlds)}টি ভুবন</h2>
-      <p>প্রতিটি ভুবনের প্রতিটি বিভাগে একটি জীবন্ত থ্রিডি দৃশ্য আর পড়ার বাইরে করার মতো একটি কাজ আছে।{' '}
+      <p>প্রতিটি জিনিসের নিজের থ্রিডি মডেল আছে, সঙ্গে নেড়ে মেলানোর ধাঁধা।{' '}
         {COVERAGE.uncovered === 0
           ? `${bn(COVERAGE.readable)}টি বিষয়ের পুরো কথা তিন গভীরতায় পড়া যায়; সঙ্গে ${bn(COVERAGE.labs)}টি হাতে-কলমে ল্যাব আর ${bn(COVERAGE.missions)}টি খেলার মিশন - কিছুই বাকি নেই।`
           : `${bn(COVERAGE.readable)}টি বিষয়ের পুরো কথা তিন গভীরতায় পড়া যায়, সঙ্গে ${bn(COVERAGE.labs)}টি হাতে-কলমে ল্যাব আর ${bn(COVERAGE.missions)}টি মিশন; ${bn(COVERAGE.uncovered)}টি লেখা হচ্ছে।`}</p>
@@ -235,6 +247,7 @@ const homeSchema = [
   .cta { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .hint { font-size: 13px; color: var(--muted); }
   .parent-link { font-size: 14px; font-weight: 700; color: var(--sun); text-decoration: underline; text-underline-offset: 3px; }
+  .play { margin-top: 2rem; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-top: 1rem; }
   .stat { position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.1rem; box-shadow: 4px 4px 0 color-mix(in oklab, var(--brand) 35%, transparent); }
   .stat:nth-child(2) { box-shadow-color: color-mix(in oklab, var(--pink) 45%, transparent); }
@@ -260,9 +273,13 @@ const homeSchema = [
   .cbox { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.75rem 2rem; background: linear-gradient(125deg,var(--brand-soft),color-mix(in oklab,var(--panel) 76%,var(--pink))); border-color: var(--line); }
   .cbox h2 { font-size: 1.5rem; margin-bottom: 0.3rem; }
   .cbox p { color: var(--ink-2); max-width: 44ch; }
+  /* On a phone eleven labelled planets land on top of each other. The real
+     models right below say it better. */
+  @media (max-width: 620px) { .hero :global(.orbit) { display: none; } }
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; text-align: center; border-radius: 24px; }
     .copy { align-items: center; }
+    .play { margin-top: 1.2rem; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .steps { grid-template-columns: 1fr; }
     .cbox { flex-direction: column; align-items: flex-start; }

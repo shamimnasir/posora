@@ -8,7 +8,7 @@
 import ItemStage from './ItemStage.astro';
 import { itemThumb } from '../../lib/item-thumb';
 import { label } from '../../lib/bn';
-export type Pick = { w: string; wn: string; hue: string; c: number; cn: string; i: number; n: string; href: string };
+import type { Pick } from '../../data/showcase';
 interface Props { picks: Pick[]; id: string }
 const { picks, id } = Astro.props;
 const first = picks[0]!;
@@ -30,7 +30,7 @@ const first = picks[0]!;
 <script>
   import { trackPlay, track } from '../../lib/track';
   import type { StageHandle } from './items/stage';
-  type Pick = { w: string; wn: string; hue: string; c: number; cn: string; i: number; n: string; href: string };
+  import type { Pick } from '../../data/showcase';
   document.querySelectorAll<HTMLElement>('[data-play-now]').forEach((root) => {
     const picks: Pick[] = JSON.parse(root.dataset.picks!); let j = 0, st: Promise<StageHandle> | null = null;
     const stageEl = root.querySelector<HTMLElement>('.ist')!, more = root.querySelector<HTMLAnchorElement>('.pn-more a')!;

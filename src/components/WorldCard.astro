@@ -2,14 +2,19 @@
 import type { World } from '../data/worlds';
 import { itemCount } from '../data/worlds';
 import { bn, pad2 } from '../lib/bn';
+import { showcaseOf } from '../data/showcase';
+import { itemThumb } from '../lib/item-thumb';
 import { coverageFor, doableFor } from '../lib/coverage';
 interface Props { w: World; i: number }
 const { w, i } = Astro.props;
+const show = showcaseOf(w);
 const { items, covered } = coverageFor(w.slug);
 const { labs, missions } = doableFor(w.slug);
 ---
 <a class="wcard" href={`/${w.slug}/`} style={`--w:${w.hue}`} data-tilt>
-  <span class="orb" style="width:52px;height:52px"></span>
+  {show
+    ? <img class="orb pic" src={itemThumb(show.w, show.c, show.i)} alt="" width="176" height="132" loading="lazy" decoding="async" />
+    : <span class="orb" style="width:52px;height:52px"></span>}
   <span class="no lbl">{pad2(i + 1)}</span>
   <span class="name">{w.bn}</span>
   <span class="tag">{w.tag}</span>
@@ -34,6 +39,7 @@ const { labs, missions } = doableFor(w.slug);
   }
   .wcard:hover { box-shadow: 3px 8px 0 color-mix(in oklab, var(--w) 55%, transparent), var(--shadow-lg); border-color: color-mix(in oklab, var(--w) 68%, var(--line)); }
   .orb { grid-row: 1 / 4; align-self: start; transition: transform 0.25s ease; }
+  .pic { width: 92px; height: 78px; object-fit: contain; border-radius: 16px; box-shadow: none; background: radial-gradient(ellipse at 50% 45%, color-mix(in oklab, var(--w) 55%, #1a2440), #10183a 85%); }
   .wcard:hover .orb { transform: scale(1.08) rotate(-6deg); }
   .no { position: absolute; top: 0.9rem; right: 1rem; }
   .name { font-family: var(--font-display); font-weight: 800; font-size: 20px; line-height: 1.25; color: var(--ink); }
