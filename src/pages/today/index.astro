@@ -133,7 +133,7 @@ const schema = [
             {dayPick && <div class="th-play"><PlayNow id="day-play" picks={[dayPick]} /></div>}
             <p class="th-fun"><span class="lbl">মজার তথ্য</span>{item.d.fun}</p>
             <div class="th-go">
-              <a class="btn btn-primary" href={item.w === 'space' ? `/space/${item.key}/` : dayPick?.href ?? `/${item.w}/?cat=${item.ci}`}>
+              <a class="btn btn-primary" href={item.w === 'space' ? item.href : dayPick?.href ?? `/${item.w}/?cat=${item.ci}`}>
                 {item.w === 'space' ? 'মডেল দেখো' : 'ভুবনে গিয়ে দেখো'} →
               </a>
               {world && <span class="th-note">{bn(world.cats.length)} বিভাগ, {bn(world.cats.reduce((s, c) => s + c.items.length, 0))} আইটেম</span>}

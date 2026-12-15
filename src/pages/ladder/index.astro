@@ -352,7 +352,7 @@ const schema = [{
     $('#rd-name').textContent = r.n;
     $('#rd-where').textContent = r.wn;
     $('#rd-text').textContent = 'লেখাটা আসছে…';
-    $<HTMLAnchorElement>('#rd-link').href = r.w === 'space' ? '/space/' : `/${r.w}/?cat=${r.ci}`;
+    $<HTMLAnchorElement>('#rd-link').href = `/${r.w}/?cat=${r.ci}`;
     $<HTMLAnchorElement>('#rd-link').textContent = `${r.wn} ভুবনে গিয়ে দেখো →`;
     try {
       const res = await fetch(`/api/read?w=${encodeURIComponent(r.w)}&c=${r.ci}&i=${r.ii}`);

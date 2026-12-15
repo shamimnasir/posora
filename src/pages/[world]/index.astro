@@ -1357,7 +1357,7 @@ const schema = [
   import { beginSession, noteItem, noteAct, goalJustMet, reachedMilestone } from '../../lib/session';
   import { makeSpeaker, type Speaker } from '../../lib/speak';
   import { bn, pad2, bnAt, label } from '../../lib/bn';
-  import { hasScenes, itemThumb } from '../../lib/item-thumb';
+  import { hasScenes, itemThumb, showPoster } from '../../lib/item-thumb';
   import { chipsFor } from '../../lib/chips';
   import { track, trackItem, trackCategory, trackDepth, trackPlay } from '../../lib/track';
   import { setProgressScope } from '../../lib/progress';
@@ -1671,7 +1671,7 @@ const schema = [
    */
   const istEl = root.querySelector<HTMLElement>('#item-stage')!;
   let itemStage: StageHandle | null = null, itemStagePromise: Promise<StageHandle> | null = null;
-  let itemView = !(slug === 'nature' && !focusParams.has('item')) && focusParams.get('view') !== 'overview';
+  let itemView = focusParams.get('view') !== 'overview';
   const initItemStage = () => itemStagePromise ??= import('../../components/explorer/items/stage').then(({ mountItemStage }) => {
     itemStage = mountItemStage(istEl, {
       onStep: (d) => step(d),
@@ -1682,6 +1682,8 @@ const schema = [
     return itemStage;
   });
   istEl.querySelector('.ist-back')!.addEventListener('click', () => showOverview());
+  /** The picture and the name stand in the frame while the engine downloads. */
+  const firstPicture = () => { showPoster(istEl.querySelector<HTMLImageElement>('.ist-poster'), { world: slug, cat: curCat, index: curItem }); istEl.querySelector('.ist-title')!.textContent = label(cats[curCat].items[curItem]!); };
   function showOverview() {
     itemView = false; root.classList.remove('item-view'); istEl.hidden = true; itemStage?.setActive(false);
     renderCrumbs();
@@ -1710,6 +1712,7 @@ const schema = [
     renderRun();
     itemView = true; root.classList.add('item-view'); istEl.hidden = false;
     const c = cats[curCat], ci = curCat, ii = curItem;
+    if (!itemStage) firstPicture();
     try {
       const st = await initItemStage(); st.setActive(true);
       const ok = await st.show({ world: slug, cat: ci, catName: c.n, name: c.items[ii]!, index: ii, total: c.items.length });
@@ -1724,7 +1727,7 @@ const schema = [
   const worldStart = root.querySelector<HTMLButtonElement>('#world-start');
   if (itemView) {
     // The reading paints first; the model follows as soon as the page is idle.
-    root.classList.add('item-view');
+    root.classList.add('item-view'); firstPicture();
     const go = () => { if (itemView && !itemStage) void showItemStage(); };
     if ('requestIdleCallback' in window) window.requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 400);
   } else istEl.hidden = true;

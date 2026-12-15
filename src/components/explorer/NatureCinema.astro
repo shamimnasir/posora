@@ -34,6 +34,9 @@ import { natureSources } from '../../data/nature-cinema';
   #world[data-slug="nature"] .rail-list .nm { font-size:13px; }
   #world[data-slug="nature"] .stage-h { padding-bottom:14px; }
   #world[data-slug="nature"] .top-chips, #world[data-slug="nature"] .lesson-cue, #world[data-slug="nature"] .progress-drawer, #world[data-slug="nature"] #next-up { display:none; }
+  /* One item is open: the landscape and its tools wait, so the stage keeps the height it has in every world. */
+  #world[data-slug="nature"].item-view .scene > :not(.ist) { display:none; }
+
   #world[data-slug="nature"] .scene { display:flex; flex-direction:column; min-height:0; margin-top:0; background:#edf1e6; color:#233f34; }
   #world[data-slug="nature"] .scene .zoombar, #world[data-slug="nature"] .scene #hero-hint { display:none; }
   #world[data-slug="nature"] #hero-host { position:relative; inset:auto; width:100%; height:clamp(440px,54vw,640px); flex:none; background:radial-gradient(ellipse at 50% 45%,#f9faf2 0%,#e3ebde 65%,#d7e4d9 100%); touch-action:pan-y; }

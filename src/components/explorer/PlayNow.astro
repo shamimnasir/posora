@@ -23,7 +23,7 @@ const first = picks[0]!;
       ))}
     </div>
   )}
-  <div class="pn-stage"><ItemStage id={`${id}-stage`} /></div>
+  <div class="pn-stage"><ItemStage id={`${id}-stage`} poster={itemThumb(first.w, first.c, first.i)} name={label(first.n)} /></div>
   <p class="pn-more"><a href={first.href}>{first.wn} ভুবনে এমন আরও আছে →</a></p>
 </div>
 

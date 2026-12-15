@@ -47,8 +47,8 @@ export async function buildCorpus(worlds?: World[]): Promise<{ entries: Entry[];
 
   for (const w of ws) {
     if (w.open) {
-      // Space. The tracked unit is a body, so those are the entries; the
-      // explorer's deeper categories still feed the question pool.
+      // Space. Its first shelf is the bodies, each with its own page; the moon,
+      // the stars, the galaxies and the missions open on the hub's own stage.
       bodies.forEach((b, ii) => {
         entries.push({
           w: w.slug, wn: w.bn, hue: w.hue, c: SPACE_CAT, ci: 0, n: b.bn, ii,
@@ -65,6 +65,10 @@ export async function buildCorpus(worlds?: World[]): Promise<{ entries: Entry[];
         const d = spaceExplorer[ci];
         if (!d || d.length !== c.items.length) return;
         cats.push({ w: w.slug, wn: w.bn, hue: w.hue, ci, c: c.n, items: c.items, detail: d });
+        c.items.forEach((n, ii) => entries.push({
+          w: w.slug, wn: w.bn, hue: w.hue, c: c.n, ci, n, ii, d: d[ii]!, key: itemKey(c.n, n),
+          emoji: emojiFor(w.slug, n), href: `/${w.slug}/?cat=${ci}&item=${ii}`,
+        }));
       });
       continue;
     }

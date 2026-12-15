@@ -295,8 +295,8 @@ const first = shelves[0];
     // A picture of each thing: in colour once opened, faint and grey until then.
     // Every one is a link, so a gap is one tap from being filled.
     s.slots.forEach((it, n) => {
-      const a = document.createElement('a'), at = s.w === 'space' ? spaceItems.indexOf(it[0]) : n;
-      a.className = got(s, it) ? 'li got' : 'li'; a.href = s.w === 'space' ? `/space/${it[3]}/` : `/${s.w}/?cat=${s.ci}&item=${n}`;
+      const a = document.createElement('a'), body = s.w === 'space' && it[3], at = body ? spaceItems.indexOf(it[0]) : n;
+      a.className = got(s, it) ? 'li got' : 'li'; a.href = body ? `/space/${it[3]}/` : `/${s.w}/?cat=${s.ci}&item=${n}`;
       const t = document.createElement('span'); t.textContent = label(it[0]);
       if (at >= 0 && hasScenes(s.w, s.ci)) { const im = new Image(176, 132); im.alt = ''; im.loading = 'lazy'; im.src = itemThumb(s.w, s.ci, at); im.onerror = () => im.remove(); a.append(im); }
       else { const e = document.createElement('span'); e.className = 'lie'; e.setAttribute('aria-hidden', 'true'); e.textContent = it[2] || '·'; a.append(e); }
@@ -319,7 +319,7 @@ const first = shelves[0];
     $('#pick').textContent = n === s.slots.length
       ? 'এই তাক ভরা। একটা জিনিসে ক্লিক করো, নাম দেখাবে।'
       : 'একটা জিনিসে ক্লিক করো, নাম দেখাবে। ফাঁকা জায়গাগুলো এখনো দেখা হয়নি।';
-    const href = s.w === 'space' ? '/space/' : `/${s.w}/?cat=${s.ci}`;
+    const href = s.w === 'space' && s.ci === 0 ? '/space/' : `/${s.w}/?cat=${s.ci}`;
     $<HTMLAnchorElement>('#sh-go').href = href;
     $<HTMLAnchorElement>('#sh-go').textContent = `${s.wn} ভুবনে যাও →`;
     $('#snote').textContent = n === s.slots.length ? 'সব দেখা হয়ে গেছে' : `${bn(s.slots.length - n)}টা এখনো ফাঁকা`;

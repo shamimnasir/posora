@@ -35,7 +35,7 @@ const startItem = startCat === 0 && body ? cats[0]!.items.indexOf(body!) : 0;
     {cats.map((c, i) => ready.includes(i) && <button type="button" data-c={i} aria-pressed={i === startCat ? 'true' : 'false'}>{c.n} <small>{bn(c.items.length)}</small></button>)}
   </div>
   <div class="sl-grid">
-    <div class="sl-stage"><ItemStage /></div>
+    <div class="sl-stage"><ItemStage poster={hasScenes('space', startCat) ? itemThumb('space', startCat, startItem) : undefined} name={label(cats[startCat]!.items[startItem]!)} /></div>
     <div class="sl-side">
       <div class="sl-chips" id="sl-chips">{cats[startCat]!.items.map((it, j) => <button type="button" data-i={j} aria-pressed={j === startItem ? 'true' : 'false'}>{hasScenes('space', startCat) && <img src={itemThumb('space', startCat, j)} alt="" width="176" height="132" loading="lazy" decoding="async" />}{label(it)}</button>)}</div>
       <button type="button" class="sl-run" id="sl-run"><span aria-hidden="true">🏁</span><span><b>ধাঁধার দৌড়</b><small>এই বিভাগের ৫টা ধাঁধা। কত কম ভুলে পারো?</small></span><i id="sl-run-s" aria-hidden="true">☆☆☆</i></button>

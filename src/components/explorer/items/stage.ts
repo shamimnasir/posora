@@ -17,6 +17,7 @@ import { creditFor } from '../../../data/model-credits';
 import { getProgress, setBest, addXp, finishTask } from '../../../lib/progress';
 import { chime, confetti } from '../../../lib/game';
 import { bn, label as show } from '../../../lib/bn';
+import { showPoster } from '../../../lib/item-thumb';
 
 export type StageItem = { world: string; cat: number; catName: string; name: string; index: number; total: number; emoji?: string };
 export type StageHooks = {
@@ -53,7 +54,7 @@ export function mountItemStage(el: HTMLElement, hooks: StageHooks = {}): StageHa
   const host = $('.ist-host'), canvas = $<HTMLCanvasElement>('.ist-host canvas'), say = $('.ist-say'), ctl = $<HTMLInputElement>('.ist-ctl');
   const title = $('.ist-title'), count = $('.ist-count'), ctlName = $('.ist-ctl-n'), lo = $('.ist-lo'), hi = $('.ist-hi');
   const tap = $<HTMLButtonElement>('.ist-tap'), goal = $('.ist-goal'), goalAsk = $('.ist-ask'), goalStars = $('.ist-stars'), goalNext = $<HTMLButtonElement>('.ist-next');
-  const credit = $('.ist-credit'), busy = $('.ist-busy'), fxCanvas = $<HTMLCanvasElement>('.ist-fx');
+  const credit = $('.ist-credit'), busy = $('.ist-busy'), poster = $<HTMLImageElement>('.ist-poster'), fxCanvas = $<HTMLCanvasElement>('.ist-fx');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fx = confetti(fxCanvas);
 
@@ -277,7 +278,7 @@ export function mountItemStage(el: HTMLElement, hooks: StageHooks = {}): StageHa
   async function showItem(it: StageItem): Promise<boolean> {
     const mine = ++token; item = it;
     title.textContent = show(it.name); count.textContent = `${bn(it.index + 1)} / ${bn(it.total)}`;
-    if (!kit) busy.hidden = false;
+    if (!kit) { busy.hidden = false; showPoster(poster, it); }
     el.dataset.ready = ''; el.dataset.item = it.name;
     let scenes: CategoryScenes | null = null;
     try { scenes = await loadItemScenes(it.world, it.cat); } catch (err) { console.error('[Posora item] could not load', it.world, it.cat, err); }
@@ -308,7 +309,7 @@ export function mountItemStage(el: HTMLElement, hooks: StageHooks = {}): StageHa
       credit.append(credit.childNodes.length ? ' · ' : '৩ডি মডেল: ', a, ` (${c.lic})`);
     }
     hooks.onCredit?.(urls);
-    sayNow(); busy.hidden = true; el.dataset.ready = '1'; wake(); return true;
+    sayNow(); busy.hidden = true; poster.classList.add('gone'); el.dataset.ready = '1'; wake(); return true;
   }
 
   /** For the audit script: put the stage in an exact state and draw it once. */

@@ -6,13 +6,13 @@
  * controls over the canvas, so on a phone the writing covered the model.
  * Everything here is server-rendered and filled by items/stage.ts.
  */
-interface Props { id?: string; back?: string }
-const { id = 'item-stage', back } = Astro.props;
+interface Props { id?: string; back?: string; /** The first item's picture and name, so there is something to look at before the engine arrives. */ poster?: string; name?: string }
+const { id = 'item-stage', back, poster, name } = Astro.props;
 ---
 <div class="ist" id={id}>
   <div class="ist-top">
     {back && <button type="button" class="ist-back" aria-label={back}>{back}</button>}
-    <b class="ist-title"></b>
+    <b class="ist-title">{name}</b>
     <span class="ist-walk"><button type="button" class="ist-nav ist-prev" aria-label="আগেরটা">‹</button><span class="ist-count"></span><button type="button" class="ist-nav ist-fwd" aria-label="পরেরটা">›</button></span>
   </div>
   <div class="ist-goal" role="status" aria-live="polite">
@@ -23,6 +23,7 @@ const { id = 'item-stage', back } = Astro.props;
   <div class="ist-host">
     <canvas tabindex="0" aria-label="থ্রিডি মডেল: পাশে টেনে ঘোরাও, চাপলে সাড়া দেয়"></canvas>
     <canvas class="ist-fx" aria-hidden="true"></canvas>
+    <img class="ist-poster" src={poster} alt="" width="176" height="132" decoding="async" hidden={!poster} />
     <p class="ist-busy">মডেল আসছে…</p>
     <div class="ist-result" hidden>
       <p class="ist-r-stars">★★★</p><p class="ist-r-text"></p>
@@ -60,7 +61,11 @@ const { id = 'item-stage', back } = Astro.props;
   .ist-host > canvas:first-child:focus-visible { outline: 2px solid var(--w); outline-offset: -4px; }
   .ist-host:global(.dragging) > canvas:first-child { cursor: grabbing; }
   .ist-host > .ist-fx { pointer-events: none; }
-  .ist-busy { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: rgba(214, 228, 244, 0.75); font-size: 14px; pointer-events: none; }
+  .ist-poster { position: absolute; inset: 0; margin: auto; width: min(78%, 420px); height: auto; max-height: 82%; object-fit: contain; opacity: 0.85; pointer-events: none; transition: opacity 0.35s ease; animation: ist-wait 1.6s ease-in-out infinite alternate; }
+  .ist-poster.gone { opacity: 0; animation: none; }
+  @keyframes ist-wait { to { transform: scale(1.03); } }
+  @media (prefers-reduced-motion: reduce) { .ist-poster { animation: none; transition: none; } }
+  .ist-busy { position: absolute; inset: auto 0 0.7rem; display: grid; place-items: center; text-align: center; color: rgba(214, 228, 244, 0.75); font-size: 14px; pointer-events: none; }
   .ist-nav { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(9, 14, 24, 0.5); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
   .ist-nav:hover { background: var(--w); }
   .ist-quit { display: none; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.35); color: #fff; font-size: 14px; cursor: pointer; }
