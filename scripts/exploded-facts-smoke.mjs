@@ -50,7 +50,8 @@ try {
         await page.waitForFunction(() => (document.querySelector('#explode-note-fun')?.textContent?.trim().length ?? 0) > 12, null, { timeout: 3000 }).catch(() => {});
         const noteVisible = await note.isVisible();
         check(noteVisible, `${world}/${cat.n}/${item}: exploded-view fact panel is hidden`);
-        check((await page.locator('#explode-note-title').innerText()).includes(item), `${world}/${cat.n}/${item}: fact panel title does not name the selected item`);
+        check((await page.locator('#explode-note-title').innerText()).replaceAll('\u25CC', '').includes(item), // vowel signs are shown on a dotted circle
+          `${world}/${cat.n}/${item}: fact panel title does not name the selected item`);
         check((await page.locator('#explode-note-copy').innerText()).trim().length > 20, `${world}/${cat.n}/${item}: fact panel explanation is empty`);
         check((await page.locator('#explode-note-fun').innerText()).trim().length > 12, `${world}/${cat.n}/${item}: fact panel interesting fact is empty`);
         checkedItems++;

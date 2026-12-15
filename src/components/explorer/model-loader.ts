@@ -16,7 +16,10 @@ export function loadLicensedModel(
   options: { height?: number; fitAxis?: 'x' | 'y' | 'z' | 'longest'; position?: Vector3; rotationX?: number; rotationY?: number; rotationZ?: number; colorBoost?: number; colorTint?: string; leafShadows?: boolean; centerOnFloor?: boolean; playAnimations?: boolean; animationClip?: string; accept?: () => boolean } = {},
 ): Promise<Group | null> {
   return new Promise((resolve) => {
-    loader.load(url, (gltf) => {
+    // A dropped connection or one bad answer from the server must not cost the
+    // child the model: ask twice more before giving up.
+    let tries = 0;
+    const ask = (): void => loader.load(url, (gltf) => {
       const model = gltf.scene;
       if (options.accept && !options.accept()) { resolve(null); return; }
       // Apply the presentation orientation before measuring. That way a
@@ -107,8 +110,10 @@ export function loadLicensedModel(
       }));
       resolve(model);
     }, undefined, (error) => {
+      if (++tries < 3) { setTimeout(ask, 700 * tries); return; }
       console.warn(`[Posora 3D] Could not load ${url}`, error);
       resolve(null);
     });
+    ask();
   });
 }
