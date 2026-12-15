@@ -19,16 +19,21 @@ for (const w of worlds) {
     if (!existsSync(file)) { problems.push(`${w.slug}-${ci}.ts is missing (${c.n}, ${c.items.length} items)`); return; }
     const text = readFileSync(file, 'utf8'), src = ts.createSourceFile(file.pathname, text, ts.ScriptTarget.Latest, true);
     // The scenes are the object literals typed CategoryScenes, or exported as default.
-    const keys = new Set(); const dupes = [];
-    const named = new Map(); const collect = (o) => { for (const p of o.properties) if (p.name) { const k = p.name.text ?? p.name.getText(); if (keys.has(k)) dupes.push(k); keys.add(k); } };
+    const keys = new Set(); const dupes = [], drafts = new Set(), bodies = new Map();
+    const named = new Map(); const collect = (o) => { for (const p of o.properties) if (p.name) { const k = p.name.text ?? p.name.getText(); if (keys.has(k)) dupes.push(k); keys.add(k);
+      // A draft has one-letter words, or is another item's scene with only the text changed.
+      const code = p.getText().slice(p.name.getText().length), strip = code.replace(/'[^']*'|"[^"]*"|`[^`]*`/g, '""').replace(/\s+/g, ' ');
+      if (/\b(ctl|ask|yes): '.?'/.test(code)) drafts.add(k);
+      if (strip.length > 160) { const twin = bodies.get(strip); if (twin) { drafts.add(k); drafts.add(twin); } else bodies.set(strip, k); }
+    } };
     src.forEachChild((s) => {
       if (ts.isVariableStatement(s)) for (const d of s.declarationList.declarations) { let i = d.initializer; while (i && (ts.isSatisfiesExpression(i) || ts.isAsExpression(i))) i = i.expression; if (i && ts.isObjectLiteralExpression(i)) named.set(d.name.getText(), i); }
       if (ts.isExportAssignment(s)) { let e = s.expression; while (ts.isSatisfiesExpression(e) || ts.isAsExpression(e)) e = e.expression; if (ts.isIdentifier(e)) e = named.get(e.text); if (e && ts.isObjectLiteralExpression(e)) collect(e); }
     });
-    for (const it of c.items) { if (keys.has(it)) ok++; else problems.push(`${w.slug}-${ci} ${c.n}: no scene for ${it}`); }
+    for (const it of c.items) { if (drafts.has(it)) problems.push(`${w.slug}-${ci} ${c.n}: the scene for ${it} is a draft or a copy of another`); else if (keys.has(it)) ok++; else problems.push(`${w.slug}-${ci} ${c.n}: no scene for ${it}`); }
     for (const k of keys) if (!c.items.includes(k)) problems.push(`${w.slug}-${ci} ${c.n}: scene "${k}" matches no item`);
     for (const k of dupes) problems.push(`${w.slug}-${ci}: "${k}" is defined twice`);
-    if (/[–—]/.test(text)) problems.push(`${w.slug}-${ci}: contains an en or em dash`);
+    if (/[–—]/.test(c.items.reduce((t, it) => t.replaceAll(it, ""), text))) problems.push(`${w.slug}-${ci}: contains an en or em dash`);
   });
   total += n; have += ok; rows.push(`${w.slug.padEnd(11)} ${String(ok).padStart(3)} / ${n}`);
 }

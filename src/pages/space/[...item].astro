@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SpaceExplorer from '../../components/explorer/SpaceExplorer.astro';
+import { hasScenes } from '../../lib/item-thumb';
 import SpaceLab from '../../components/explorer/SpaceLab.astro';
 import { DEFAULT_BODY, branchesFor } from '../../data/space';
 import { getBodies, getWorld } from '../../lib/content';
@@ -73,7 +74,7 @@ const schema = [
   <div class="wrap page">
     {/* The four categories the planet explorer never shows, one tap away. */}
     <nav class="space-jump" aria-label="মহাকাশের আরও বিভাগ">
-      {spaceCats.slice(1).map((c, i) => <a href="#space-world" data-space-cat={i + 1}>{c.n}</a>)}
+      {spaceCats.slice(1).map((c, i) => hasScenes('space', i + 1) && <a href="#space-world" data-space-cat={i + 1}>{c.n}</a>)}
     </nav>
     <SpaceExplorer current={cur} />
     <SpaceLab bodies={bodies} current={isHub ? undefined : cur.id} />
