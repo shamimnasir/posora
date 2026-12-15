@@ -211,7 +211,7 @@ try {
           if (pathname.startsWith('/models/')) assetResponses.set(pathname, response.status());
         });
         currentWorld = test.world;
-        await page.goto(`${base}/${currentWorld}/`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        await page.goto(`${base}/${currentWorld}/?view=overview`, { waitUntil: 'domcontentloaded', timeout: 30000 });
         await page.locator('#hero-host').waitFor({ state: 'attached', timeout: 45000 }).catch(async (error) => {
           console.error(`HERO HOST DEBUG ${viewport.name} ${test.world}/${test.shot}: ${JSON.stringify(await page.evaluate(() => ({
             url: location.href,

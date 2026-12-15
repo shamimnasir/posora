@@ -15,6 +15,10 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
+# item pictures carry a version in their address (src/lib/item-thumb.ts)
+/items/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # home-screen icons: not hashed, so a week rather than a year, which is still
 # far longer than the number of times they will ever change
 /icons/*

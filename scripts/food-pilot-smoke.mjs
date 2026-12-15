@@ -45,7 +45,7 @@ try {
       const telemetryNoise = text.includes('google.com/g/collect') || text.includes('google-analytics.com/g/collect');
       if (message.type() === 'error' && !telemetryNoise && !text.includes('Executing inline script violates the following Content Security Policy')) errors.push(`console: ${text}`);
     });
-    const response = await page.goto(`${base}/food/`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    const response = await page.goto(`${base}/food/?view=overview`, { waitUntil: 'domcontentloaded', timeout: 30000 });
     // Viewing every lesson can legitimately grant awards and fire confetti.
     // Suppress only that transient celebration in captures so the 3D model,
     // crop and control clearance remain assessable; no production source or

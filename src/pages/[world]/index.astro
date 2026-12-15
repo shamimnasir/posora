@@ -23,6 +23,7 @@ import { AWARDS, awardKey } from '../../lib/game';
 import { missionSpec } from '../../data/missions';
 import { sheets } from '../../data/printables';
 import MissionPanel from '../../components/explorer/MissionPanel.astro';
+import { itemThumb } from '../../lib/item-thumb';
 import ItemStage from '../../components/explorer/ItemStage.astro';
 import NatureCinema from '../../components/explorer/NatureCinema.astro';
 import RelatedReading from '../../components/RelatedReading.astro';
@@ -412,7 +413,10 @@ const schema = [
               </div>
               <span class="cat-prog" id="cat-prog"><b id="cat-prog-n">০</b> / {bn(first.items.length)} দেখা</span>
             </div>
-            <p class="items-h-s" id="items-h-s">নিচের যেকোনোটিতে ক্লিক করো - ডানে তার পুরো কথা খুলবে</p>
+            <button type="button" class="run-go" id="run-go" hidden>
+              <span class="run-i" aria-hidden="true">🏁</span><span><b>ধাঁধার দৌড়</b><small>এই বিভাগের ৫টা ধাঁধা। কত কম ভুলে পারো?</small></span><span class="run-s" id="run-s"></span>
+            </button>
+            <p class="items-h-s" id="items-h-s">একটা ছবি চাপো। তার মডেল আর পুরো কথা খুলবে</p>
             <div class="extras" id="extras" hidden={!firstReadable && !first.lab && catMission[0] === null}>
               <a class="xbtn" id="x-quiz" href={`/${w.slug}/quiz/0/`} hidden={!firstReadable}>যাচাই দাও{plan ? '' : ' · পরিবার'}</a>
               <a class="xbtn" id="x-ws" href={`/${w.slug}/worksheet/0/`} hidden={!firstReadable}>অনুশীলনী ছাপাও{plan ? '' : ' · পরিবার'}</a>
@@ -427,7 +431,7 @@ const schema = [
                 to do, and per item from the reading panel. */}
             <div class="chips" id="chips">
               {firstReadable
-                ? first.items.map((it, j) => <button type="button" class="chip" data-di={j} aria-pressed={j === 0 ? 'true' : 'false'}>{label(it)}</button>)
+                ? first.items.map((it, j) => <button type="button" class="chip pic" data-di={j} aria-pressed={j === 0 ? 'true' : 'false'}><img src={itemThumb(w.slug, 0, j)} alt="" width="176" height="132" loading="lazy" decoding="async" /><span class="chip-t">{label(it)}</span></button>)
                 : first.lab
                   ? first.items.map((it, j) => <a class="chip chip-real" href={`${first.lab}#${first.labAnchors![j]}`}><span class="check" aria-hidden="true">✓</span>{label(it)}</a>)
                   : first.items.map((it) => <button type="button" class="chip" data-key={`${w.slug}:${first.n}:${it}`} aria-pressed="false"><span class="star" aria-hidden="true">★</span>{label(it)}</button>)}
@@ -867,7 +871,7 @@ const schema = [
    * screen that takes the canvas from 709x646 to about 990x760: two and a half
    * times the area, for two numbers.
    */
-  .scene { position: relative; flex: 1; min-height: min(86vh, 980px); overflow: hidden; margin-top: 1rem;
+  .scene { scroll-margin-top: 76px; position: relative; flex: 1; min-height: min(86vh, 980px); overflow: hidden; margin-top: 1rem;
     background: radial-gradient(circle at 82% 14%,rgba(255,111,189,.14),transparent 24%), radial-gradient(ellipse at 50% 42%, color-mix(in oklab, var(--w) 24%, #141c2e) 0%, #0c122d 52%, #05070e 100%); }
   /* Nothing but the model. The engine's own ResizeObserver refits the camera,
      so going full screen costs no extra code on the 3D side. */
@@ -878,7 +882,7 @@ const schema = [
     background: radial-gradient(ellipse at 50% 40%, color-mix(in oklab, var(--w) 34%, #1a2440) 0%, #10183a 55%, #080b1c 100%); }
   #world:global(.item-view) .scene { min-height: min(80vh, 780px); }
   /* This line describes the category scene; the item stage has its own words. */
-  #world:global(.item-view) .lesson-cue { display: none; }
+  #world:global(.item-view) .lesson-cue, #world:global(.item-view) #c-play { display: none; }
   .next {
     display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap;
     margin: 0 0 0.7rem; padding: 0.6rem 0.9rem; border-radius: 12px;
@@ -987,6 +991,17 @@ const schema = [
   .play :global(b) { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--w); }
   .cat-prog { flex: none; font-size: 12px; color: var(--w); background: color-mix(in oklab, var(--w) 12%, var(--panel)); border: 1px solid color-mix(in oklab, var(--w) 34%, var(--line)); border-radius: 999px; padding: 0.3rem 0.7rem; white-space: nowrap; }
   .cat-prog b { font-family: var(--font-display); font-size: 14px; }
+  .run-go { display: flex; align-items: center; gap: 0.8rem; width: 100%; margin-top: 0.9rem; padding: 0.7rem 1rem; min-height: 60px; text-align: left; border-radius: 16px; cursor: pointer; color: var(--ink);
+    background: linear-gradient(100deg, color-mix(in oklab, var(--w) 42%, var(--panel)), var(--panel)); border: 1px solid color-mix(in oklab, var(--w) 55%, transparent); transition: transform 0.15s ease; }
+  .run-go:hover { transform: translateY(-2px); }
+  .run-go b { display: block; font-family: var(--font-display); font-size: 17px; } .run-go small { font-size: 13px; color: var(--ink-2); }
+  .run-i { font-size: 24px; } .run-s { margin-left: auto; color: #ffd76a; letter-spacing: 2px; white-space: nowrap; }
+  #chips:has(> :global(.pic)) { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 9px; }
+  .chips :global(.chip.pic) { position: relative; flex-direction: column; justify-content: flex-start; gap: 0.2rem; padding: 6px 6px 9px; border-radius: 16px; text-align: center; min-width: 0; }
+  .chips :global(.pic img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 11px; background: radial-gradient(ellipse at 50% 45%, color-mix(in oklab, var(--w) 46%, #1a2440), #10183a 78%); }
+  .chips :global(.chip-t) { font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+  .chips :global(.pic.done::before) { position: absolute; top: 9px; left: 11px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: rgba(8, 14, 26, 0.8); }
+  .chips :global(.chip-star) { position: absolute; top: 8px; right: 12px; color: #ffd76a; text-shadow: 0 1px 4px #000; }
   .items-h-s { font-size: 12.5px; color: var(--muted); margin: 0.85rem 0 0.6rem; }
   .extras { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 0.75rem; }
   .extras[hidden] { display: none; }
@@ -1342,6 +1357,7 @@ const schema = [
   import { beginSession, noteItem, noteAct, goalJustMet, reachedMilestone } from '../../lib/session';
   import { makeSpeaker, type Speaker } from '../../lib/speak';
   import { bn, pad2, bnAt, label } from '../../lib/bn';
+  import { itemThumb } from '../../lib/item-thumb';
   import { chipsFor } from '../../lib/chips';
   import { track, trackItem, trackCategory, trackDepth, trackPlay } from '../../lib/track';
   import { setProgressScope } from '../../lib/progress';
@@ -1655,10 +1671,11 @@ const schema = [
    */
   const istEl = root.querySelector<HTMLElement>('#item-stage')!;
   let itemStage: StageHandle | null = null, itemStagePromise: Promise<StageHandle> | null = null;
-  let itemView = !(slug === 'nature' && !focusParams.has('item'));
+  let itemView = !(slug === 'nature' && !focusParams.has('item')) && focusParams.get('view') !== 'overview';
   const initItemStage = () => itemStagePromise ??= import('../../components/explorer/items/stage').then(({ mountItemStage }) => {
     itemStage = mountItemStage(istEl, {
       onStep: (d) => step(d),
+      onRunEnd: (stars, last) => { renderPlayer(); renderRun(); checkGoal(); if (last && last.cat === curCat && last.index !== curItem) { curItem = last.index; renderChips(); renderRead(); renderCrumbs(); } if (stars) track('puzzle_run', { world: slug, category: cats[curCat].n, stars }); },
       onPlay: () => countPlay(),
       onWin: () => { floatXp(5); renderPlayer(); renderChips(); checkGoal(); checkAwards(); },
     });
@@ -1671,7 +1688,25 @@ const schema = [
     const start = root.querySelector<HTMLButtonElement>('#world-start'); if (start) start.hidden = true;
     void initHero();
   }
+  /* ---- ধাঁধার দৌড়: five of this category's challenges, shuffled, scored on tries ---- */
+  const runGo = $<HTMLButtonElement>('#run-go');
+  function renderRun() {
+    const c = cats[curCat]; runGo.hidden = !readable(c) || c.items.length < 3;
+    const best = getProgress().best[`run:${slug}:${c.n}`] ?? 0; $('#run-s').textContent = best ? starText(best) : '☆☆☆';
+  }
+  runGo.addEventListener('click', async () => {
+    const c = cats[curCat];
+    itemView = true; root.classList.add('item-view'); istEl.hidden = false;
+    const st = await initItemStage(); st.setActive(true);
+    $('.scene').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    void st.run(c.items.map((name, index) => ({ world: slug, cat: curCat, catName: c.n, name, index, total: c.items.length })), `run:${slug}:${c.n}`);
+    track('puzzle_run_start', { world: slug, category: c.n });
+  });
+  /** ?view=overview keeps the category scene open, for the scripts that test it. */
+  const stay = focusParams.get('view') === 'overview';
   async function showItemStage() {
+    if (stay) return;
+    renderRun();
     itemView = true; root.classList.add('item-view'); istEl.hidden = false;
     const c = cats[curCat], ci = curCat, ii = curItem;
     try {
@@ -2175,12 +2210,17 @@ const schema = [
     const c = cats[curCat], seen = new Set(seenList());
     if (readable(c)) {
       if (curItem >= c.items.length) curItem = 0;
-      $('#items-h-s').textContent = 'নিচের যেকোনোটিতে ক্লিক করো - ডানে তার পুরো কথা খুলবে';
+      $('#items-h-s').textContent = 'একটা ছবি চাপো। তার মডেল আর পুরো কথা খুলবে';
       chips.replaceChildren(...c.items.map((it, j) => {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'chip'; b.dataset.di = String(j);
+        b.type = 'button'; b.className = 'chip pic'; b.dataset.di = String(j);
         b.classList.toggle('done', seen.has(keyOf(curCat, j)));
-        b.append(label(it));
+        // A picture first: a five year old chooses by looking, not by reading.
+        const im = new Image(176, 132); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = itemThumb(slug, curCat, j); im.onerror = () => im.remove();
+        const t = document.createElement('span'); t.className = 'chip-t'; t.textContent = label(it);
+        b.append(im, t);
+        const stars = getProgress().best[`goal:${slug}:${c.n}:${it}`] ?? 0;
+        if (stars) { const s = document.createElement('span'); s.className = 'chip-star'; s.textContent = '★'; s.title = 'ধাঁধা মিলেছে'; b.append(s); }
         b.setAttribute('aria-pressed', String(j === curItem));
         return b;
       }));
@@ -2504,7 +2544,13 @@ const schema = [
   chips.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.chip'); if (!b) return;
     const di = b.dataset.di, key = b.dataset.key;
-    if (di !== undefined) { selectItem(+di); return; }
+    if (di !== undefined) {
+      selectItem(+di);
+      // On a phone the picture is below the stage it opens, so go up to it.
+      const r = scene.getBoundingClientRect();
+      if (r.bottom < innerHeight * 0.55) scene.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
     if (key === undefined) return;
     starItem(key, b.textContent!.replace('★', '').trim(), b);
   });

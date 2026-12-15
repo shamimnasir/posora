@@ -11,6 +11,7 @@
  * The goal is three small things and then it says stop. That is deliberate.
  */
 import Base from '../../layouts/Base.astro';
+import PlayNow from '../../components/explorer/PlayNow.astro';
 import { getWorlds } from '../../lib/content';
 import { buildCorpus } from '../../lib/corpus';
 import { dhakaDay, dayLabel, dailyItem, dailyPool, oddRounds, MILESTONES, DAILY_QUIZ_LENGTH } from '../../lib/daily';
@@ -35,6 +36,13 @@ const plan = hasPlan(member);
 const child = plan ? activeChild(Astro, member) : null;
 
 const world = item ? worlds.find((w) => w.slug === item.w) : null;
+// The day's item as a model to play with. Space counts bodies, and one of them
+// (the moon) is not in the সৌরজগৎ list, so it is looked up by name.
+const dayCat = world && item ? world.cats[item.ci] : undefined;
+const dayIndex = item && dayCat ? dayCat.items.indexOf(item.n) : -1;
+const dayPick = item && dayCat && dayIndex >= 0
+  ? { w: item.w, wn: item.wn, hue: item.hue, c: item.ci, cn: dayCat.n, i: dayIndex, n: item.n, href: item.w === 'space' ? item.href : `/${item.w}/?cat=${item.ci}&item=${dayIndex}` }
+  : null;
 const bootstrap = { key, w: item?.w ?? '', k: item?.key ?? '', quiz: pool, odd: odds };
 
 const pageUrl = new URL('/today/', Astro.site ?? 'https://posora.com').href;
@@ -121,9 +129,10 @@ const schema = [
             </div>
             <div class="th-chips">{item.d.chips.map((c) => <span class="pill">{c}</span>)}</div>
             <p class="th-text">{item.d.l1}</p>
+            {dayPick && <div class="th-play"><PlayNow id="day-play" picks={[dayPick]} /></div>}
             <p class="th-fun"><span class="lbl">মজার তথ্য</span>{item.d.fun}</p>
             <div class="th-go">
-              <a class="btn btn-primary" href={item.w === 'space' ? `/space/${item.key}/` : `/${item.w}/?cat=${item.ci}`}>
+              <a class="btn btn-primary" href={item.w === 'space' ? `/space/${item.key}/` : dayPick?.href ?? `/${item.w}/?cat=${item.ci}`}>
                 {item.w === 'space' ? 'মডেল দেখো' : 'ভুবনে গিয়ে দেখো'} →
               </a>
               {world && <span class="th-note">{bn(world.cats.length)} বিভাগ, {bn(world.cats.reduce((s, c) => s + c.items.length, 0))} আইটেম</span>}
@@ -326,6 +335,7 @@ const schema = [
   .th-top h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); }
   .th-c { font-size: 13px; color: var(--muted); margin-top: 0.15rem; }
   .th-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.4rem 1.1rem 0; }
+  .th-play { margin: 0.9rem 1rem 0.2rem; }
   .th-text { padding: 0.8rem 1.1rem 0; font-size: 16px; line-height: 1.75; color: var(--ink-2); }
   .th-fun { margin: 0.9rem 1.1rem 0; padding: 0.7rem 0.9rem; border-radius: var(--r-sm); background: color-mix(in oklab, var(--sun) 12%, var(--panel-2)); font-size: 14.5px; display: flex; flex-direction: column; gap: 0.2rem; }
   .th-go { display: flex; gap: 0.9rem; align-items: center; flex-wrap: wrap; padding: 1.1rem; }

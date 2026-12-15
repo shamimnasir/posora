@@ -18,6 +18,8 @@
     "test:licensed-models": "node scripts/licensed-models-smoke.mjs",
     "audit:model-test-coverage": "node --experimental-strip-types scripts/model-test-coverage-audit.mjs",
     "audit:model-coverage": "node --experimental-strip-types scripts/model-coverage-audit.mjs",
+    "audit:item-scenes": "node --experimental-strip-types scripts/item-scene-coverage.mjs",
+    "test:item-scenes": "node scripts/item-scene-audit.mjs",
     "audit:model-rights": "node scripts/audit-model-rights.mjs",
     "audit:d1-drift": "node scripts/d1-content-drift.mjs",
     "assets:polyhaven": "node scripts/download-polyhaven-models.mjs",

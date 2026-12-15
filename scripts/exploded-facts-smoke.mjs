@@ -21,7 +21,7 @@ let checkedItems = 0;
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   for (const world of worlds) {
-    await page.goto(`${base}/${world}/`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.goto(`${base}/${world}/?view=overview`, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForSelector('#world-data', { state: 'attached' });
     const cats = await page.locator('#world-data').evaluate((node) => JSON.parse(node.textContent ?? '[]'));
     for (const [index, cat] of cats.entries()) {

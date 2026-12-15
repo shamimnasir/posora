@@ -13,7 +13,7 @@ try {
   page.on('request', (request) => {
     if (request.url().includes('nature-viewer')) natureViewerRequested = true;
   });
-  await page.goto(`${base}/nature/?cat=1&item=1#model-stage`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await page.goto(`${base}/nature/`, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await page.waitForTimeout(500);
   check(await page.locator('canvas').count() > 0, 'nature: canvas missing');
   check(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), 'reduced-motion: media preference missing');

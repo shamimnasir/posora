@@ -18,11 +18,16 @@ const { id = 'item-stage', back } = Astro.props;
   <div class="ist-goal" role="status" aria-live="polite">
     <span class="ist-stars" role="img"></span><span class="ist-ask"></span>
     <button type="button" class="ist-next" hidden>পরেরটা →</button>
+    <button type="button" class="ist-quit" aria-label="ধাঁধার দৌড় বন্ধ করো">✕</button>
   </div>
   <div class="ist-host">
     <canvas tabindex="0" aria-label="থ্রিডি মডেল: পাশে টেনে ঘোরাও, চাপলে সাড়া দেয়"></canvas>
     <canvas class="ist-fx" aria-hidden="true"></canvas>
     <p class="ist-busy">মডেল আসছে…</p>
+    <div class="ist-result" hidden>
+      <p class="ist-r-stars">★★★</p><p class="ist-r-text"></p>
+      <div><button type="button" class="ist-r-again">আবার দৌড়াই</button><button type="button" class="ist-r-done">মডেল দেখি</button></div>
+    </div>
   </div>
   <div class="ist-panel">
     <p class="ist-say" aria-live="off"></p>
@@ -58,6 +63,15 @@ const { id = 'item-stage', back } = Astro.props;
   .ist-busy { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: rgba(214, 228, 244, 0.75); font-size: 14px; pointer-events: none; }
   .ist-nav { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(9, 14, 24, 0.5); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
   .ist-nav:hover { background: var(--w); }
+  .ist-quit { display: none; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.35); color: #fff; font-size: 14px; cursor: pointer; }
+  .ist:global(.running) .ist-quit { display: block; }
+  .ist:global(.running) .ist-walk, .ist:global(.running) .ist-back { visibility: hidden; }
+  .ist-result { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; padding: 1rem; text-align: center; background: rgba(8, 11, 28, 0.86); }
+  .ist-r-stars { font-size: 44px; line-height: 1; color: #ffd76a; letter-spacing: 4px; }
+  .ist-r-text { font-size: 16px; line-height: 1.7; max-width: 30ch; }
+  .ist-result div { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+  .ist-result button { font: inherit; font-size: 14.5px; font-weight: 700; min-height: 44px; padding: 0.4rem 1.2rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; }
+  .ist-result .ist-r-again { background: var(--w); border-color: transparent; }
   .ist-panel { padding: 0.55rem 0.9rem 0.8rem; background: linear-gradient(to top, rgba(5, 7, 14, 0.82), rgba(5, 7, 14, 0.5)); }
   /* Two lines held open, so the model above does not jump as the sentence changes. */
   .ist-say { min-height: 3.2em; font-size: 15px; line-height: 1.6; color: #fff; display: flex; align-items: center; }

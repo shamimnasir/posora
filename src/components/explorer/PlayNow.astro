@@ -1,0 +1,65 @@
+---
+/**
+ * A model to play with on a page that is not a world: the home page's
+ * "এখনই হাতে নাও" and the day's own item. One stage, one or more picks.
+ *
+ * The engine is downloaded only when this comes near the screen.
+ */
+import ItemStage from './ItemStage.astro';
+import { itemThumb } from '../../lib/item-thumb';
+import { label } from '../../lib/bn';
+export type Pick = { w: string; wn: string; hue: string; c: number; cn: string; i: number; n: string; href: string };
+interface Props { picks: Pick[]; id: string }
+const { picks, id } = Astro.props;
+const first = picks[0]!;
+---
+<div class:list={["pn", { one: picks.length === 1 }]} id={id} data-play-now data-picks={JSON.stringify(picks)} style={`--w:${first.hue}`}>
+  {picks.length > 1 && (
+    <div class="pn-picks" role="group" aria-label="কোনটা নিয়ে খেলবে">
+      {picks.map((p, j) => (
+        <button type="button" data-j={j} aria-pressed={j === 0 ? 'true' : 'false'} style={`--w:${p.hue}`}>
+          <img src={itemThumb(p.w, p.c, p.i)} alt="" width="176" height="132" loading="lazy" decoding="async" /><span>{label(p.n)}</span>
+        </button>
+      ))}
+    </div>
+  )}
+  <div class="pn-stage"><ItemStage id={`${id}-stage`} /></div>
+  <p class="pn-more"><a href={first.href}>{first.wn} ভুবনে এমন আরও আছে →</a></p>
+</div>
+
+<script>
+  import { trackPlay, track } from '../../lib/track';
+  import type { StageHandle } from './items/stage';
+  type Pick = { w: string; wn: string; hue: string; c: number; cn: string; i: number; n: string; href: string };
+  document.querySelectorAll<HTMLElement>('[data-play-now]').forEach((root) => {
+    const picks: Pick[] = JSON.parse(root.dataset.picks!); let j = 0, st: Promise<StageHandle> | null = null;
+    const stageEl = root.querySelector<HTMLElement>('.ist')!, more = root.querySelector<HTMLAnchorElement>('.pn-more a')!;
+    const boot = () => st ??= import('./items/stage').then(({ mountItemStage }) => mountItemStage(stageEl, {
+      onStep: picks.length > 1 ? (d) => void open((j + d + picks.length) % picks.length) : undefined,
+      onPlay: (x) => { trackPlay(x.world, x.catName); track('play_now', { page: location.pathname, item: x.name }); },
+    }));
+    async function open(n: number) {
+      j = n; const p = picks[n]!; root.style.setProperty('--w', p.hue);
+      root.querySelectorAll<HTMLButtonElement>('.pn-picks button').forEach((b) => { const on = +b.dataset.j! === n; b.setAttribute('aria-pressed', String(on)); if (on && st) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+      more.href = p.href; more.textContent = `${p.wn} ভুবনে এমন আরও আছে →`;
+      try { const s = await boot(); const ok = await s.show({ world: p.w, cat: p.c, catName: p.cn, name: p.n, index: n, total: picks.length }); if (!ok) root.hidden = true; }
+      catch (error) { st = null; console.error('[Posora 3D] play-now stage failed', error); stageEl.querySelector('.ist-busy')!.textContent = 'থ্রিডি মডেলটা এই যন্ত্রে খোলা যায়নি।'; }
+    }
+    root.querySelector('.pn-picks')?.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button'); if (b) void open(+b.dataset.j!); });
+    new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { o.disconnect(); const go = () => void open(0); if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 300); } }, { rootMargin: '150px' }).observe(root);
+  });
+</script>
+
+<style>
+  .pn-stage { border-radius: 22px; overflow: hidden; border: 1px solid color-mix(in oklab, var(--w) 45%, var(--line)); background: radial-gradient(ellipse at 50% 40%, color-mix(in oklab, var(--w) 36%, #1a2440) 0%, #10183a 55%, #080b1c 100%); }
+  .pn-stage > :global(.ist) { height: clamp(520px, 78svh, 640px); }
+  .pn-stage :global(.ist:not([data-ready="1"]) .ist-goal), .pn-stage :global(.ist:not([data-ready="1"]) .ist-panel) { visibility: hidden; }
+  .pn-picks { display: flex; gap: 9px; overflow-x: auto; padding: 2px 2px 0.8rem; -webkit-overflow-scrolling: touch; }
+  .pn-picks button { flex: 0 0 118px; padding: 6px 6px 8px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); font: inherit; font-size: 13px; line-height: 1.35; text-align: center; cursor: pointer; }
+  .pn-picks button[aria-pressed="true"] { background: var(--w); border-color: transparent; color: #fff; font-weight: 700; }
+  .pn-picks img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 11px; background: radial-gradient(ellipse at 50% 45%, color-mix(in oklab, var(--w) 46%, #1a2440), #10183a 78%); margin-bottom: 4px; }
+  .pn.one :global(.ist-walk) { display: none; }
+  .pn-more { text-align: center; margin-top: 0.7rem; }
+  .pn-more a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--brand-ink); }
+  @media print { .pn { display: none; } }
+</style>

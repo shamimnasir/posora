@@ -31,7 +31,16 @@ try {
         if (message.type() === 'error' && !message.text().includes('Content Security Policy')) errors.push(message.text());
       });
       try {
-        const response = await page.goto(`${base}/${slug}/`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        // The page opens on one item with its own model; the category scene is
+        // behind ⌂. Check the first, then load the second for the older checks.
+        if (slug !== 'space') {
+          await page.goto(`${base}/${slug}/?cat=0&item=0`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+          await page.waitForFunction(() => document.querySelector('#item-stage')?.getAttribute('data-ready') === '1', null, { timeout: 30000 })
+            .catch(() => failures.push(`${viewport.name} /${slug}/: the first item's own model did not open`));
+          const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+          if (wide > 2) failures.push(`${viewport.name} /${slug}/: page is ${wide}px too wide`);
+        }
+        const response = await page.goto(`${base}/${slug}/${slug === 'space' ? '' : '?view=overview'}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
         if (!response?.ok()) failures.push(`${viewport.name} /${slug}/: HTTP ${response?.status() ?? 0}`);
         const host = slug === 'space' ? '#planet-host' : '#hero-host';
         await page.evaluate((selector) => document.querySelector(selector)?.scrollIntoView({ block: 'center' }), host);
