@@ -416,7 +416,7 @@ const schema = [
             <button type="button" class="run-go" id="run-go" hidden>
               <span class="run-i" aria-hidden="true">🏁</span><span><b>ধাঁধার দৌড়</b><small>এই বিভাগের ৫টা ধাঁধা। কত কম ভুলে পারো?</small></span><span class="run-s" id="run-s"></span>
             </button>
-            <p class="items-h-s" id="items-h-s">একটা ছবি চাপো। তার মডেল আর পুরো কথা খুলবে</p>
+            <p class="items-h-s" id="items-h-s">{hasScenes(w.slug, 0) ? 'একটা ছবি চাপো। তার মডেল আর পুরো কথা খুলবে' : 'একটা নাম চাপো। তার পুরো কথা খুলবে'}</p>
             <div class="extras" id="extras" hidden={!firstReadable && !first.lab && catMission[0] === null}>
               <a class="xbtn" id="x-quiz" href={`/${w.slug}/quiz/0/`} hidden={!firstReadable}>যাচাই দাও{plan ? '' : ' · পরিবার'}</a>
               <a class="xbtn" id="x-ws" href={`/${w.slug}/worksheet/0/`} hidden={!firstReadable}>অনুশীলনী ছাপাও{plan ? '' : ' · পরিবার'}</a>
@@ -1691,6 +1691,7 @@ const schema = [
   /* ---- ধাঁধার দৌড়: five of this category's challenges, shuffled, scored on tries ---- */
   const runGo = $<HTMLButtonElement>('#run-go');
   function renderRun() {
+    if (!hasScenes(slug, curCat)) { runGo.hidden = true; return; }
     const c = cats[curCat]; runGo.hidden = !readable(c) || c.items.length < 3;
     const best = getProgress().best[`run:${slug}:${c.n}`] ?? 0; $('#run-s').textContent = best ? starText(best) : '☆☆☆';
   }
@@ -2210,7 +2211,7 @@ const schema = [
     const c = cats[curCat], seen = new Set(seenList());
     if (readable(c)) {
       if (curItem >= c.items.length) curItem = 0;
-      $('#items-h-s').textContent = 'একটা ছবি চাপো। তার মডেল আর পুরো কথা খুলবে';
+      $('#items-h-s').textContent = hasScenes(slug, curCat) ? 'একটা ছবি চাপো। তার মডেল আর পুরো কথা খুলবে' : 'একটা নাম চাপো। তার পুরো কথা খুলবে';
       chips.replaceChildren(...c.items.map((it, j) => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = hasScenes(slug, curCat) ? 'chip pic' : 'chip'; b.dataset.di = String(j);

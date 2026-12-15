@@ -1,5 +1,7 @@
 import { chromium } from 'playwright-core';
+import { readFileSync } from 'node:fs';
 
+const ready = JSON.parse(readFileSync(new URL('../src/data/ready-scenes.json', import.meta.url), 'utf8'));
 const base = (process.env.WORLD_SMOKE_BASE ?? 'https://posora.com').replace(/\/$/, '');
 const executablePath = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const allWorlds = ['space', 'physics', 'chemistry', 'life', 'nature', 'food', 'math', 'money', 'language', 'social', 'discovery'];
@@ -33,7 +35,7 @@ try {
       try {
         // The page opens on one item with its own model; the category scene is
         // behind ⌂. Check the first, then load the second for the older checks.
-        if (slug !== 'space') {
+        if (slug !== 'space' && ready[slug]?.includes(0)) {
           await page.goto(`${base}/${slug}/?cat=0&item=0`, { waitUntil: 'domcontentloaded', timeout: 30000 });
           await page.waitForFunction(() => document.querySelector('#item-stage')?.getAttribute('data-ready') === '1', null, { timeout: 30000 })
             .catch(() => failures.push(`${viewport.name} /${slug}/: the first item's own model did not open`));
