@@ -10,6 +10,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { worlds } from '../src/data/worlds.ts';
 
 const dir = new URL('../src/components/explorer/items/', import.meta.url);
+const ready = JSON.parse(readFileSync(new URL('../src/data/ready-scenes.json', import.meta.url), 'utf8'));
 const problems = []; const rows = []; let total = 0, have = 0;
 for (const w of worlds) {
   let n = 0, ok = 0;
@@ -17,6 +18,9 @@ for (const w of worlds) {
     n += c.items.length;
     const file = new URL(`${w.slug}-${ci}.ts`, dir);
     if (!existsSync(file)) { problems.push(`${w.slug}-${ci}.ts is missing (${c.n}, ${c.items.length} items)`); return; }
+    // Its picture is on the chips, the album and the world cards, and its category must be offered.
+    c.items.forEach((it, i) => { if (!existsSync(new URL(`../public/items/${w.slug}-${ci}-${i}.webp`, import.meta.url))) problems.push(`${w.slug}-${ci} ${c.n}: no picture for ${it}`); });
+    if (!ready[w.slug]?.includes(ci)) problems.push(`${w.slug}-${ci} ${c.n}: not listed in ready-scenes.json, so nobody sees it`);
     const text = readFileSync(file, 'utf8'), src = ts.createSourceFile(file.pathname, text, ts.ScriptTarget.Latest, true);
     // The scenes are the object literals typed CategoryScenes, or exported as default.
     const keys = new Set(); const dupes = [], drafts = new Set(), bodies = new Map();

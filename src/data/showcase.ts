@@ -14,7 +14,7 @@ export function showcaseOf(w: World): Pick | null {
   const n = SHOW[w.slug];
   for (let c = 0; c < w.cats.length; c++) {
     const i = w.cats[c]!.items.indexOf(n ?? '');
-    if (i >= 0 && hasScenes(w.slug, c)) return { w: w.slug, wn: w.bn, hue: w.hue, c, cn: w.cats[c]!.n, i, n: n!, href: w.slug === 'space' ? '/space/#space-world' : `/${w.slug}/?cat=${c}&item=${i}` };
+    if (i >= 0 && hasScenes(w.slug, c)) return { w: w.slug, wn: w.bn, hue: w.hue, c, cn: w.cats[c]!.n, i, n: n!, href: w.slug === 'space' ? `/space/?cat=${c}&item=${i}` : `/${w.slug}/?cat=${c}&item=${i}` };
   }
   return null;
 }

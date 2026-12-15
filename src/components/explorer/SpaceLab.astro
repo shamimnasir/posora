@@ -93,6 +93,9 @@ const startItem = startCat === 0 && body ? cats[0]!.items.indexOf(body!) : 0;
     });
     root.addEventListener('posora:open-item', (e) => { const d = (e as CustomEvent<{ cat: number; item: number }>).detail; void open(d.cat, d.item, false); });
     document.querySelectorAll<HTMLAnchorElement>('a[data-space-cat]').forEach((a) => a.addEventListener('click', () => { if (ready.includes(+a.dataset.spaceCat!)) void open(+a.dataset.spaceCat!, 0, true); }));
+    // /space/?cat=2&item=1 opens that item here, the same link the other worlds take.
+    const q = new URLSearchParams(location.search), qc = Number(q.get('cat') ?? NaN), qi = Number(q.get('item') ?? 0);
+    if (ready.includes(qc) && cats[qc]?.items[qi]) { void open(qc, qi, true); $('.sl-stage').scrollIntoView({ block: 'start' }); }
     // Two renderers on one page: the second one waits until it is nearly on screen.
     new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { o.disconnect(); if (!st) void open(cat, item, false); } }, { rootMargin: '300px' }).observe(root);
   }

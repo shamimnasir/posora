@@ -124,13 +124,25 @@ export function fish(k: Kit, pos: V3 = [0, 0, 0], len = 0.8, c = '#c9d3dc', back
   }, pos);
 }
 
-/** A sun that glows, kept out of the framing. */
+/** Hair, ears, eyes and brows for a big head of radius r at pos, looking a little to the right. */
+export function face(k: Kit, pos: V3, r: number) {
+  return k.group(() => {
+    const hair = k.ball('#1f1a1c', r * 1.04, [-r * 0.06, r * 0.28, -r * 0.16]); hair.scale.set(1, 0.98, 0.92);
+    for (const x of [-0.12, 0.56]) {
+      k.ball('#ffffff', r * 0.13, [x * r, r * 0.16, r * (x > 0.3 ? 0.76 : 0.89)]).scale.set(1, 1.1, 0.5);
+      k.ball('#1a1a22', r * 0.075, [(x + 0.03) * r, r * 0.15, r * (x > 0.3 ? 0.83 : 0.96)]).scale.set(1, 1.1, 0.5);
+      k.box('#1f1a1c', r * 0.26, r * 0.045, r * 0.05, [x * r, r * 0.38, r * (x > 0.3 ? 0.76 : 0.88)]);
+    }
+  }, pos);
+}
+
+/** A sun that glows. It counts for the framing, so it never hangs half out of the picture. */
 export function sun(k: Kit, pos: V3 = [0, 3, -1], r = 0.35) {
   const g = k.group(() => {
     k.ball(glow('#ffd54a'), r);
     k.ball(glow('#ffe9a0', 0.35), r * 1.45);
   }, pos);
-  return k.nofit(g);
+  return g;
 }
 /** A soft cloud. */
 export function cloud(k: Kit, pos: V3 = [0, 3, -1], s = 1, c = '#f4f7fb') {

@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro build && wrangler dev",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "npm run audit:item-scenes && astro build && wrangler deploy",
     "check": "astro check",
     "audit": "node scripts/audit-content.mjs",
     "audit:seo": "node scripts/seo-audit.mjs",
