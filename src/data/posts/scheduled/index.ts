@@ -35,6 +35,13 @@ import b5Science from './b5-science';
 import b5Life from './b5-life';
 import b5Earth from './b5-earth';
 import b5Health from './b5-health';
+import b6Grammar from './b6-grammar';
+import b6Writing from './b6-writing';
+import b6Math from './b6-math';
+import b6Science from './b6-science';
+import b6Life from './b6-life';
+import b6Earth from './b6-earth';
+import b6Health from './b6-health';
 
 /**
  * The publishing calendar for the articles written from the 2026-12-16 gap
@@ -235,12 +242,49 @@ export const SCHEDULE: Record<string, string> = {
   'abedonpotro-lekhar-niyom': '2028-02-08',
   'english-tense-bangla': '2028-02-10',
   'ekushey-vasha-andolon': '2028-02-13',
+  'dhoni-o-borno-kake-bole': '2028-02-15',
+  'onucched-o-rochona-lekhar-niyom': '2028-02-17',
+  'choturbhuj-koto-prokar': '2028-02-20',
+  'alor-protisoron-kake-bole': '2028-02-22',
+  'kosh-bibhajon-kake-bole': '2028-02-24',
+  'mousumi-bayu-kake-bole': '2028-02-27',
+  'diarrhea-o-khabar-saline': '2028-02-29',
+  'shobder-shrenibibhag-utso': '2028-03-02',
+  'saransho-o-sarmormo': '2028-03-05',
+  'set-kake-bole': '2028-03-07',
+  'gotishokti-o-bibhobshokti': '2028-03-09',
+  'vitamin-er-obhabjonito-rog': '2028-03-12',
+  'kuasha-o-shishir': '2028-03-14',
+  'kukurer-kamor-jolatonko': '2028-03-16',
+  'dhatu-kake-bole': '2028-03-19',
+  'english-parts-of-speech': '2028-03-21',
+  'bijgoniter-borger-sutro': '2028-03-23',
+  'shadhinota-o-bijoy-dibosh': '2028-03-26',
+  'chumbok-kake-bole-dhormo': '2028-03-28',
+  'pakhir-boishishtyo': '2028-03-30',
+  'bidyutsprishto-hole-koronio': '2028-04-02',
+  'bachyo-kake-bole': '2028-04-04',
+  'a-an-the-er-niyom': '2028-04-06',
+  'utpadok-bishleshon': '2028-04-09',
+  'pohela-boishakh-itihas': '2028-04-11',
+  'moulik-podartho-o-protik': '2028-04-13',
+  'chhotrak-o-shoibal': '2028-04-16',
+  'heat-stroke-protirodh': '2028-04-18',
+  'golay-khabar-atke-gele': '2028-04-20',
+  'ukti-poriborton': '2028-04-23',
+  'in-on-at-preposition': '2028-04-25',
+  'somantoral-rekha-o-kon': '2028-04-27',
+  'byapon-o-obhisrobon': '2028-04-30',
+  'ilish-macher-jiboncokro': '2028-05-02',
+  'royal-bengal-tiger': '2028-05-04',
+  'ayoton-o-prishthotol-sutro': '2028-05-07',
+  'rasta-par-howar-niyom': '2028-05-09',
 };
 
 const guides: Guide[] = [...physics, ...spaceNature, ...chemistryDiscovery, ...lifeFood, ...math, ...moneySocial, ...language,
   ...b2Physics, ...b2SpaceNature, ...b2ChemistryDiscovery, ...b2LifeFood, ...b2Math, ...b2MoneySocial, ...b2Language,
   ...b3PhysicsSpace, ...b3ChemistryDiscovery, ...b3LifeFood, ...b3NatureMath, ...b3Money, ...b3Language, ...b3Social,
-  ...b4PhysicsSpace, ...b4ChemistryDiscovery, ...b4Life, ...b4FoodSocial, ...b4NatureMoney, ...b4Math, ...b4Language, ...b5Grammar, ...b5Writing, ...b5Math, ...b5Science, ...b5Life, ...b5Earth, ...b5Health];
+  ...b4PhysicsSpace, ...b4ChemistryDiscovery, ...b4Life, ...b4FoodSocial, ...b4NatureMoney, ...b4Math, ...b4Language, ...b5Grammar, ...b5Writing, ...b5Math, ...b5Science, ...b5Life, ...b5Earth, ...b5Health, ...b6Grammar, ...b6Writing, ...b6Math, ...b6Science, ...b6Life, ...b6Earth, ...b6Health];
 
 for (const guide of guides) {
   if (!SCHEDULE[guide.slug]) throw new Error(`scheduled article without a date: ${guide.slug}`);
