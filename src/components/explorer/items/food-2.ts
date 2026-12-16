@@ -26,6 +26,9 @@ function cane(k: Kit, pos: V3, h = 1.6, tilt = 0) {
   }, pos);
 }
 
+/** A farm hen lays most days but not all: in the egg scene the fifth day is her day off. */
+const laid = (day: number): number => (day < 5 ? day : day - 1);
+
 const scenes: CategoryScenes = {
   'ধান → চাল → ভাত': {
     ctl: 'কোন ধাপে আছ', ends: ['খেতে ধান', 'থালায় ভাত'], start: 0, steps: 4,
@@ -167,11 +170,12 @@ const scenes: CategoryScenes = {
   'ডিম': {
     ctl: 'কত দিন পেরোল', ends: ['এক দিন', 'সাত দিন'], start: 0, steps: 7, tap: 'একটা ডিম ভাঙো',
     say: (p) => { const d = Math.round(p * 6) + 1;
-      return d < 7 ? `${num(d)} দিনে ঝুড়িতে ${num(d)}টা ডিম। ভালো খাবার আর পরিবেশ পেলে মুরগি প্রায় রোজ একটা ডিম পাড়ে।`
-        : 'এক সপ্তাহে প্রায় সাতটা! ডিমে বাচ্চা হওয়ার সব পুষ্টি থাকে, তাই এটা এত পুষ্টিকর।'; },
+      return d === 5 ? 'আজ ডিম নেই! একটা ডিম তৈরি হতে এক দিনের একটু বেশি লাগে, তাই মাঝে মাঝে এক দিন বাদ যায়।'
+        : d < 7 ? `${num(d)} দিনে ঝুড়িতে ${num(laid(d))}টা ডিম। ভালো খাবার আর পরিবেশ পেলে খামারের মুরগি বেশির ভাগ দিনই একটা ডিম পাড়ে।`
+        : 'এক সপ্তাহে ছয়টা! দেশি মুরগি পাড়ে অনেক কম। ডিমে বাচ্চা হওয়ার সব পুষ্টি থাকে, তাই এটা এত পুষ্টিকর।'; },
     goals: [
-      { ask: 'তিন দিনে ঝুড়িতে কয়টা ডিম জমবে?', at: [0.3, 0.36], yes: 'প্রায় রোজ একটা করে, তাই তিন দিনে তিনটা।' },
-      { ask: 'এক সপ্তাহের ডিম জমাও।', at: [1, 1], yes: 'এক মুরগি সপ্তাহে প্রায় সাতটা। বাজারের বেশির ভাগ ডিম থেকে কখনো বাচ্চা ফোটে না।' },
+      { ask: 'তিন দিনে ঝুড়িতে কয়টা ডিম জমবে?', at: [0.3, 0.36], yes: 'পরপর তিন দিন একটা করে, তাই তিনটা।' },
+      { ask: 'এক সপ্তাহের ডিম জমাও।', at: [1, 1], yes: 'খামারের এক মুরগি সপ্তাহে পাঁচ-ছয়টা। বাজারের বেশির ভাগ ডিম থেকে কখনো বাচ্চা ফোটে না।' },
     ],
     build(k) {
       k.box('#b99a62', 3.4, 0.08, 1.3, [0, -0.04, 0]);
@@ -185,8 +189,8 @@ const scenes: CategoryScenes = {
       return {
         update(p, t, dt) {
           const d = Math.round(p * 6) + 1; crack = Math.max(0, crack - dt * 0.4);
-          eggs.forEach((e, i) => { e.visible = i < d; });
-          days.forEach((g, i) => { g.scale.setScalar(i < d ? 1 : 0.7); g.position.y = 1.55 + (i === d - 1 ? 0.08 + Math.sin(t * 3) * 0.03 : 0); });
+          eggs.forEach((e, i) => { e.visible = i < laid(d); });
+          days.forEach((g, i) => { g.scale.setScalar(i === 4 ? 0.55 : i < d ? 1 : 0.7); g.position.y = 1.55 + (i === d - 1 ? 0.08 + Math.sin(t * 3) * 0.03 : 0); });
           h.position.y = 0.1 + Math.abs(Math.sin(t * 1.6)) * 0.03; h.rotation.y = Math.sin(t * 0.7) * 0.2;
           cracked.visible = crack > 0;
         },
