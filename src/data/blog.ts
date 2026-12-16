@@ -22,6 +22,7 @@ import discovery from './posts/discovery';
 import searchQuestions from './posts/search-questions';
 import topicGapGuides from './posts/topic-gaps';
 import chapterGapGuides from './posts/chapter-gaps';
+import scheduledGuides from './posts/scheduled';
 import legacyFeaturedAnswers from './posts/legacy-featured-answers';
 import { EDITORIAL_SOURCES } from './posts/editorial-sources';
 
@@ -99,10 +100,11 @@ export const CLUSTERS: Cluster[] = [
 const articleDrafts: Post[] = [
   ...physics, ...nature, ...language, ...money,
   ...space, ...chemistry, ...life, ...food, ...math, ...social, ...discovery,
-  ...searchQuestions, ...topicGapGuides, ...chapterGapGuides,
+  ...searchQuestions, ...topicGapGuides, ...chapterGapGuides, ...scheduledGuides,
 ];
 
-export const POSTS: Post[] = articleDrafts.map((post) => {
+/** Every article, including those scheduled for a later day. Visitors only ever see `livePosts()`. */
+export const ALL_POSTS: Post[] = articleDrafts.map((post) => {
   const featuredAnswer = post.featuredAnswer ?? legacyFeaturedAnswers[post.slug];
   if (!featuredAnswer) throw new Error(`missing direct answer for blog article: ${post.slug}`);
   const source = EDITORIAL_SOURCES[post.cluster];
@@ -114,19 +116,35 @@ export const POSTS: Post[] = articleDrafts.map((post) => {
 
 {
   const seen = new Set<string>();
-  for (const p of POSTS) {
+  for (const p of ALL_POSTS) {
     if (seen.has(p.slug)) throw new Error(`duplicate blog slug: ${p.slug}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.updated)) throw new Error(`blog article ${p.slug} has a malformed date: ${p.updated}`);
     seen.add(p.slug);
   }
   for (const cluster of CLUSTERS) {
-    const count = POSTS.filter((post) => post.cluster === cluster.id).length;
+    const count = ALL_POSTS.filter((post) => post.cluster === cluster.id).length;
     if (count < 10) throw new Error(`blog coverage incomplete for ${cluster.id}: ${count} posts`);
   }
 }
 
-export const postBySlug = (slug: string): Post | undefined => POSTS.find((p) => p.slug === slug);
+/*
+ * Scheduled publishing. An article whose `updated` date is still in the
+ * future (Asia/Dhaka, the site's day everywhere) does not exist yet for
+ * visitors: it is not listed, linked, put in the sitemap or feed, and its URL
+ * is a 404. Every blog route renders per request, so the article appears at
+ * Dhaka midnight on its day with no deploy. The calendar is in
+ * ./posts/scheduled/index.ts.
+ */
+const DHAKA_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' });
+/** Today in Dhaka as YYYY-MM-DD. */
+export const blogToday = (now: Date = new Date()): string => DHAKA_DAY.format(now);
+export const isPublished = (p: Post, today: string = blogToday()): boolean => p.updated <= today;
+/** The articles visitors can see today. */
+export const livePosts = (today: string = blogToday()): Post[] => ALL_POSTS.filter((p) => isPublished(p, today));
+
+export const postBySlug = (slug: string): Post | undefined => livePosts().find((p) => p.slug === slug);
 export const postsIn = (cluster: string): Post[] =>
-  POSTS.filter((p) => p.cluster === cluster).sort((a, b) => Number(!!b.pillar) - Number(!!a.pillar));
+  livePosts().filter((p) => p.cluster === cluster).sort((a, b) => Number(!!b.pillar) - Number(!!a.pillar));
 export const clusterOf = (id: string): Cluster | undefined => CLUSTERS.find((c) => c.id === id);
 /** The accent colour of the world a cluster belongs to, so the two match. */
 export const clusterHue = (c: Cluster): string => worlds.find((w) => w.slug === c.world)?.hue ?? '#2E7EA8';
@@ -165,7 +183,7 @@ export function relatedPostsForTopic(worldSlug: string, categoryName: string, it
   const curated = CHAPTER_ARTICLES[`${worldSlug}:${categoryName}`] ?? [];
   const topic = normalizeTopic(categoryName);
   const topicWords = meaningfulWords(topic);
-  const ranked = POSTS
+  const ranked = livePosts()
     .filter((post) => post.cluster === worldSlug)
     .map((post) => {
       const title = normalizeTopic(post.title);
@@ -203,7 +221,7 @@ export function topicForPost(post: Post) {
     .map((category, index) => ({
       category,
       index,
-      match: relatedPostsForTopic(world.slug, category.n, category.items, POSTS.length)
+      match: relatedPostsForTopic(world.slug, category.n, category.items, ALL_POSTS.length)
         .find((entry) => entry.post.slug === post.slug),
     }))
     .filter((entry) => !!entry.match && !entry.match.isOverview)

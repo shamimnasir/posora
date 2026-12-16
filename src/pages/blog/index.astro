@@ -8,7 +8,8 @@
  * question, and the rest go deeper.
  */
 import Base from '../../layouts/Base.astro';
-import { CLUSTERS, POSTS, postsIn, clusterHue, readMinutes, postImage, postImageAlt } from '../../data/blog';
+import { CLUSTERS, livePosts, postsIn, clusterHue, readMinutes, postImage, postImageAlt } from '../../data/blog';
+const POSTS = livePosts();
 import { bn, pad2 } from '../../lib/bn';
 
 export const prerender = false;

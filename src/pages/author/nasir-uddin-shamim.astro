@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { POSORA_AUTHOR } from '../../data/authors';
-import { POSTS } from '../../data/blog';
+import { livePosts } from '../../data/blog';
 
-const articles = POSTS;
+const articles = livePosts();
 const schema = [{
   '@type': 'Person',
   '@id': 'https://posora.com/author/nasir-uddin-shamim/#person',

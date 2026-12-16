@@ -1,6 +1,6 @@
 /** A machine-readable, human-subscribeable feed for the Bangla article library. */
 import type { APIRoute } from 'astro';
-import { POSTS } from '../../data/blog';
+import { livePosts } from '../../data/blog';
 
 export const prerender = false;
 
@@ -11,7 +11,7 @@ const escapeXml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
 export const GET: APIRoute = ({ site }) => {
   const origin = (site ?? new URL('https://posora.com')).origin;
   const feedUrl = `${origin}/blog/rss.xml`;
-  const sorted = [...POSTS].sort((a, b) => b.updated.localeCompare(a.updated) || a.slug.localeCompare(b.slug));
+  const sorted = livePosts().sort((a, b) => b.updated.localeCompare(a.updated) || a.slug.localeCompare(b.slug));
   const items = sorted.slice(0, 40).map((post) => {
     const url = `${origin}/blog/${post.slug}/`;
     const pubDate = new Date(`${post.updated}T00:00:00Z`).toUTCString();

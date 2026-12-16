@@ -13,9 +13,37 @@
 import { handle } from '@astrojs/cloudflare/handler';
 import { runWeekly, type Mail } from './lib/weekly';
 import { reconcileBkash } from './lib/bkash';
+import { livePosts, blogToday } from './data/blog';
 
 /** Must match the second entry of `triggers.crons` in wrangler.jsonc. */
 const RECONCILE_CRON = '*/5 * * * *';
+
+/** Proved by public/<key>.txt, which must stay deployed (see scripts/indexnow.mjs). */
+const INDEXNOW_KEY = '6fc9b1bc20ca1b4afd300367602abc68';
+
+/**
+ * Scheduled articles appear at Dhaka midnight with no deploy (see
+ * src/data/blog.ts), so nobody runs scripts/indexnow.mjs for them. The first
+ * five-minute run of each Dhaka day tells IndexNow (Bing, Yandex and others)
+ * about that day's new articles and the blog index. A run that fires twice
+ * repeats a harmless notice; a day with no new article sends nothing. Google
+ * reads the sitemap, whose <lastmod> is the article's day.
+ */
+async function announceTodaysArticles(scheduledTime: number, origin: string): Promise<void> {
+  const now = new Date(scheduledTime);
+  const dhakaMinute = (now.getUTCHours() * 60 + now.getUTCMinutes() + 6 * 60) % (24 * 60);
+  if (dhakaMinute >= 5) return;
+  const today = blogToday(now);
+  const fresh = livePosts(today).filter((p) => p.updated === today);
+  if (!fresh.length) return;
+  const urlList = [`${origin}/blog/`, ...fresh.map((p) => `${origin}/blog/${p.slug}/`)];
+  const res = await fetch('https://api.indexnow.org/indexnow', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ host: new URL(origin).host, key: INDEXNOW_KEY, keyLocation: `${origin}/${INDEXNOW_KEY}.txt`, urlList }),
+  });
+  console.log(`IndexNow ${today}: ${res.status} for ${fresh.length} new article(s)`);
+}
 
 type Env = {
   EMAIL?: Mail;
@@ -67,6 +95,8 @@ export default {
       ctx.waitUntil(reconcileBkash(origin)
         .then((r) => { if (r.checked) console.log(`bKash reconcile: checked ${r.checked}, paid ${r.paid}, closed ${r.failed}`); })
         .catch((err) => console.error('bKash reconcile failed', err)));
+      ctx.waitUntil(announceTodaysArticles(event.scheduledTime, origin)
+        .catch((err) => console.error('IndexNow announce failed', err)));
       return;
     }
     ctx.waitUntil((async () => {

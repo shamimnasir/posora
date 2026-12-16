@@ -31,6 +31,7 @@
     "test:exploded-facts": "node scripts/exploded-facts-smoke.mjs",
     "test:space-interaction": "node scripts/space-selection-smoke.mjs",
     "test:food": "node scripts/food-pilot-smoke.mjs",
+    "test:blog-schedule": "node --test scripts/blog-schedule.test.mjs",
     "test:nature": "node --experimental-transform-types --test scripts/nature-cinema.test.mjs",
     "admin:hash": "node scripts/hash-password.mjs",
     "db:create": "wrangler d1 create posora",
