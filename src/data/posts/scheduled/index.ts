@@ -42,6 +42,13 @@ import b6Science from './b6-science';
 import b6Life from './b6-life';
 import b6Earth from './b6-earth';
 import b6Health from './b6-health';
+import b7Grammar from './b7-grammar';
+import b7Writing from './b7-writing';
+import b7Math from './b7-math';
+import b7Science from './b7-science';
+import b7Life from './b7-life';
+import b7Earth from './b7-earth';
+import b7Health from './b7-health';
 
 /**
  * The publishing calendar for the articles written from the 2026-12-16 gap
@@ -91,6 +98,43 @@ export const SCHEDULE: Record<string, string> = {
   'rastar-khabar-nirapod-kina': '2027-02-28',
   'shishur-doinik-rutin': '2027-03-02',
   'bojropat-keno-hoy-koroniyo': '2027-03-04',
+  'ovidhan-dekhar-niyom': '2028-05-11',
+  'bhab-somprosaron-lekhar-niyom': '2028-05-14',
+  'porisonkhyan-gonosonkhya-sarani': '2028-05-16',
+  'tap-e-podarther-proshoron': '2028-05-18',
+  'moumachi-o-modhu': '2028-05-21',
+  'manchitro-porar-niyom': '2028-05-23',
+  'krimi-protirodh': '2028-05-25',
+  'biram-chihno-koyti': '2028-05-28',
+  'active-passive-voice-bangla': '2028-05-30',
+  'sthanangko-kake-bole': '2028-06-01',
+  'lobon-o-proshomon-bikria': '2028-06-04',
+  'pipra-somaj-jibon': '2028-06-06',
+  'haor-baor-beel-parthokko': '2028-06-08',
+  'shishur-jor-hole-koronio': '2028-06-11',
+  'somuchcharito-bhinnarthok-shobdo': '2028-06-13',
+  'direct-indirect-narration-bangla': '2028-06-15',
+  'logarithm-kake-bole': '2028-06-18',
+  'isotope-kake-bole': '2028-06-20',
+  'moshar-jiboncokro': '2028-06-22',
+  'prakritik-gas-bangladesh': '2028-06-25',
+  'kata-o-nak-diye-rokto': '2028-06-27',
+  'dirukto-shobdo-kake-bole': '2028-06-29',
+  'rabindranath-thakur-jiboni': '2028-07-02',
+  'somantor-dhara-kake-bole': '2028-07-04',
+  'khor-pani-mridu-pani': '2028-07-06',
+  'pat-sonali-ansh': '2028-07-09',
+  'chokher-jotno-o-myopia': '2028-07-11',
+  'protibedon-lekhar-niyom': '2028-07-13',
+  'begum-rokeya-jiboni': '2028-07-16',
+  'sorbosomo-o-sodrish-tribhuj': '2028-07-18',
+  'hormone-o-ontokkhora-gronthi': '2028-07-20',
+  'cha-kibhabe-toiri-hoy': '2028-07-23',
+  'bullying-protirodh': '2028-07-25',
+  'somoy-kaj-doratto-onko': '2028-07-27',
+  'peshi-tontro-kake-bole': '2028-07-30',
+  'ghore-agun-lagle-koronio': '2028-08-01',
+  'password-nirapotta': '2028-08-03',
   // Second batch, written the same day, continuing the rhythm after 4 March.
   'dhatu-o-odhatu-kake-bole': '2027-03-07',
   'koshh-kake-bole-udbhid-o-prani-kosh': '2027-03-09',
@@ -284,7 +328,7 @@ export const SCHEDULE: Record<string, string> = {
 const guides: Guide[] = [...physics, ...spaceNature, ...chemistryDiscovery, ...lifeFood, ...math, ...moneySocial, ...language,
   ...b2Physics, ...b2SpaceNature, ...b2ChemistryDiscovery, ...b2LifeFood, ...b2Math, ...b2MoneySocial, ...b2Language,
   ...b3PhysicsSpace, ...b3ChemistryDiscovery, ...b3LifeFood, ...b3NatureMath, ...b3Money, ...b3Language, ...b3Social,
-  ...b4PhysicsSpace, ...b4ChemistryDiscovery, ...b4Life, ...b4FoodSocial, ...b4NatureMoney, ...b4Math, ...b4Language, ...b5Grammar, ...b5Writing, ...b5Math, ...b5Science, ...b5Life, ...b5Earth, ...b5Health, ...b6Grammar, ...b6Writing, ...b6Math, ...b6Science, ...b6Life, ...b6Earth, ...b6Health];
+  ...b4PhysicsSpace, ...b4ChemistryDiscovery, ...b4Life, ...b4FoodSocial, ...b4NatureMoney, ...b4Math, ...b4Language, ...b5Grammar, ...b5Writing, ...b5Math, ...b5Science, ...b5Life, ...b5Earth, ...b5Health, ...b6Grammar, ...b6Writing, ...b6Math, ...b6Science, ...b6Life, ...b6Earth, ...b6Health, ...b7Grammar, ...b7Writing, ...b7Math, ...b7Science, ...b7Life, ...b7Earth, ...b7Health];
 
 for (const guide of guides) {
   if (!SCHEDULE[guide.slug]) throw new Error(`scheduled article without a date: ${guide.slug}`);
