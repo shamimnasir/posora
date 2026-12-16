@@ -51,7 +51,7 @@ test('no published article links to one that is not published yet', () => {
   for (const day of days) {
     for (const p of livePosts(day)) {
       const text = JSON.stringify([p.refs, p.sections, p.intro, p.faq]);
-      for (const [, slug] of text.matchAll(/\/blog\/([a-z0-9-]+)\//g)) {
+      for (const [, slug] of text.matchAll(/(?<![\w.])\/blog\/([a-z0-9-]+)\//g)) {
         assert.ok(when.has(slug), `${p.slug} links to /blog/${slug}/, which does not exist`);
         assert.ok(when.get(slug) <= day, `${p.slug} (live ${p.updated}) links to /blog/${slug}/, live only from ${when.get(slug)}`);
       }

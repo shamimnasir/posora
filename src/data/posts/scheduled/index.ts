@@ -7,6 +7,13 @@ import lifeFood from './life-food';
 import math from './math';
 import moneySocial from './money-social';
 import language from './language';
+import b2Physics from './b2-physics';
+import b2SpaceNature from './b2-space-nature';
+import b2ChemistryDiscovery from './b2-chemistry-discovery';
+import b2LifeFood from './b2-life-food';
+import b2Math from './b2-math';
+import b2MoneySocial from './b2-money-social';
+import b2Language from './b2-language';
 
 /**
  * The publishing calendar for the articles written from the 2026-12-16 gap
@@ -56,9 +63,48 @@ export const SCHEDULE: Record<string, string> = {
   'rastar-khabar-nirapod-kina': '2027-02-28',
   'shishur-doinik-rutin': '2027-03-02',
   'bojropat-keno-hoy-koroniyo': '2027-03-04',
+  // Second batch, written the same day, continuing the rhythm after 4 March.
+  'dhatu-o-odhatu-kake-bole': '2027-03-07',
+  'koshh-kake-bole-udbhid-o-prani-kosh': '2027-03-09',
+  'ghori-dekhe-somoy-bola': '2027-03-11',
+  'protidhwoni-kake-bole-shobder-boishishto': '2027-03-14',
+  'notto-o-shotto-bidhan': '2027-03-16',
+  'james-webb-o-hubble-telescope': '2027-03-18',
+  'mati-kake-bole-matir-stor': '2027-03-21',
+  'binimoy-har-dollarer-dam-keno-bodlay': '2027-03-23',
+  'rinatmok-songkha-o-songkha-rekha': '2027-03-25',
+  'prossedon-o-gacher-pani-tana': '2027-03-28',
+  'baking-soda-o-vinegar-bikriya': '2027-03-30',
+  'harle-mon-kharap-shishuke-shekhano': '2027-04-01',
+  'tarit-chumbok-o-motor': '2027-04-04',
+  'penicillin-abishkar-o-antibiotic': '2027-04-06',
+  'banglar-ancholik-bhasha': '2027-04-08',
+  'barga-o-borgomul': '2027-04-11',
+  'daater-jotno-chini-o-shishu': '2027-04-13',
+  'mongol-grohe-rover-o-pran': '2027-04-15',
+  'remittance-o-rotani-bangladesh': '2027-04-18',
+  'potongo-kake-bole-boishishto': '2027-04-20',
+  'bostu-bhashe-keno-arkimidis': '2027-04-22',
+  'thakurmar-jhuli-o-rupkotha': '2027-04-25',
+  'udojahaj-kibhabe-ore': '2027-04-27',
+  'shishuke-bishkriya-theke-rokkha': '2027-04-29',
+  'akh-theke-chini-o-gur': '2027-05-02',
+  'recycling-o-3r': '2027-05-04',
+  'namta-mone-rakhar-koushol': '2027-05-06',
+  'kelas-kibhabe-toiri-hoy': '2027-05-09',
+  'freelancing-ki-pesha-porichiti': '2027-05-11',
+  'rashichokrer-taramondol-jyotirbidya': '2027-05-13',
+  'souro-shokti-solar-panel': '2027-05-16',
+  'english-phonics-bangla-shishu': '2027-05-18',
+  'koyla-tel-gas-kibhabe-toiri': '2027-05-20',
+  'shishuke-shobar-samne-kotha-bola': '2027-05-23',
+  'fridge-e-khabar-rakhar-niyom': '2027-05-25',
+  'saint-martin-probal-dwip': '2027-05-27',
+  'abdullah-al-muti-biggan-lekhok': '2027-05-30',
 };
 
-const guides: Guide[] = [...physics, ...spaceNature, ...chemistryDiscovery, ...lifeFood, ...math, ...moneySocial, ...language];
+const guides: Guide[] = [...physics, ...spaceNature, ...chemistryDiscovery, ...lifeFood, ...math, ...moneySocial, ...language,
+  ...b2Physics, ...b2SpaceNature, ...b2ChemistryDiscovery, ...b2LifeFood, ...b2Math, ...b2MoneySocial, ...b2Language];
 
 for (const guide of guides) {
   if (!SCHEDULE[guide.slug]) throw new Error(`scheduled article without a date: ${guide.slug}`);
