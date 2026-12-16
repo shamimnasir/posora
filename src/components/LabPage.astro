@@ -32,6 +32,8 @@ const c = w.cats[cat]!;
 const lab = labFor(w.slug, cat)!;
 
 const title = lab.n ?? c.n;
+/** The other hands-on pages of this world, so a lab is never a dead end. */
+const otherLabs = w.cats.map((x, i) => ({ x, i })).filter(({ x, i }) => i !== cat && x.lab).map(({ x }) => ({ href: x.lab!, n: x.n }));
 const covered = labItems(lab);
 const modelHref = w.slug === 'space' ? '/space/' : `/${w.slug}/?cat=${cat}&item=0#model-stage`;
 
@@ -61,7 +63,7 @@ const schema = [{
 }];
 ---
 <Base
-  title={title}
+  title={`${title}: ${w.bn} হাতে-কলমে ল্যাব`}
   description={`${w.bn} - ${c.n}: ${bn(lab.cards.length)}টি কার্ডে নিজের হাতে নেড়ে দেখার জিনিস। ${lab.lede.slice(0, 110)}`}
   hue={w.hue}
   schema={schema}
@@ -102,6 +104,13 @@ const schema = [{
 
     <RelatedReading world={w.slug} worldName={w.bn} category={c.n} items={c.items} />
 
+    {otherLabs.length > 0 && (
+      <nav class="more-labs" aria-labelledby="more-labs-h">
+        <h2 id="more-labs-h">{w.bn} ভুবনের আরও হাতে-কলমে</h2>
+        <p>{otherLabs.map((l) => <a class="pill pill-w" href={l.href}>{l.n}</a>)}</p>
+      </nav>
+    )}
+
     <p class="back">
       <a href={modelHref}>← {c.n} মডেলে ফিরে যাও</a> · <a href="/#worlds">সব ভুবন</a>
     </p>
@@ -131,6 +140,11 @@ const schema = [{
   .tool :global([role='button']:focus-visible), .tool :global(button:focus-visible), .tool :global(input:focus-visible) {
     outline: 2px solid var(--w); outline-offset: 2px;
   }
+
+  .more-labs { margin-top: 2rem; }
+  .more-labs h2 { font-size: 18px; margin-bottom: 0.6rem; }
+  .more-labs p { display: flex; flex-wrap: wrap; gap: 8px; }
+  .more-labs .pill { font-size: 14px; min-height: 40px; display: inline-flex; align-items: center; }
 
   .back { margin-top: 2rem; font-size: 14px; color: var(--muted); }
   .back a:hover { color: var(--brand-ink); }

@@ -30,7 +30,7 @@ const FOODS = [
 ];
 const MEALS = [
   { k: 'sushom', n: 'সারা দিনের থালা', want: { carb: 2, protein: 2, veg: 2, fruit: 1, dairy: 1 }, note: 'দিনে সব মিলিয়ে পাঁচ ভাগের খাবারই কিছু না কিছু থাকা চাই।' },
-  { k: 'nashta', n: 'সকালের নাশতা', want: { carb: 1, protein: 1, veg: 0, fruit: 1, dairy: 1 }, note: 'নাশতা বাদ দিলে সারা সকাল মাথা কাজ করে না। ভারী হওয়ার দরকার নেই, কিন্তু আমিষ একটা থাকা চাই।' },
+  { k: 'nashta', n: 'সকালের নাশতা', want: { carb: 1, protein: 1, veg: 0, fruit: 1, dairy: 1 }, note: 'নাশতা বাদ দিলে সকালে মন দিতে কষ্ট হতে পারে। ভারী হওয়ার দরকার নেই, কিন্তু আমিষ একটা থাকা চাই।' },
   { k: 'dupur', n: 'দুপুরের খাবার', want: { carb: 2, protein: 1, veg: 2, fruit: 0, dairy: 0 }, note: 'দিনের সবচেয়ে বড় খাবার। অর্ধেক থালা শাকসবজি হলে সবচেয়ে ভালো।' },
   { k: 'raat', n: 'রাতের খাবার', want: { carb: 1, protein: 1, veg: 2, fruit: 0, dairy: 0 }, note: 'রাতে হালকা - ঘুমানোর অন্তত দুই ঘণ্টা আগে খেয়ে নেওয়া ভালো।' },
   { k: 'tiffin', n: 'টিফিন', want: { carb: 1, protein: 0, veg: 0, fruit: 1, dairy: 1 }, note: 'টিফিন ছোট খাবার। একটা ফল আর একটা কিছু - ভাজাপোড়া নয়।' },
@@ -455,7 +455,7 @@ const payload = { groups: GROUPS, foods: FOODS, meals: MEALS };
         + `<span class="cost">${n <= 2
           ? 'দুবারে ফাঁক অনেক বড় হয়ে যায় - মাঝে খুব খিদে পায়, আর তখন একবারে বেশি খাওয়া হয়ে যায়।'
           : n >= 6
-            ? 'এত ঘন ঘন খেলে পেট বিশ্রাম পায় না, আর দাঁতেরও ক্ষতি।'
+            ? 'এত ঘন ঘন খেলে পেট বিশ্রাম পায় না, আর দাঁতেরও ক্ষতি হতে পারে।'
             : 'তিনবেলা বড় খাবার (🍽) আর মাঝে ছোট কিছু (🍎) - এই ছন্দটাই বেশিরভাগের জন্য ভালো।'}</span>`;
       credit('দিনে কয়বার');
     }
@@ -481,8 +481,9 @@ const payload = { groups: GROUPS, foods: FOODS, meals: MEALS };
     function render() {
       const kg = +kgIn.value, had = +drunkIn.value;
       kgV.textContent = bn(kg); drunkV.textContent = bn(had);
-      // about 35 ml per kilo, in 250 ml glasses
-      const ml = kg * 35;
+      // What a body turns over in a day: 100 ml a kilo for the first ten, 50 for
+      // the next ten, 20 after that. A fifth comes with food, the rest is drunk.
+      const ml = 0.8 * (Math.min(kg, 10) * 100 + Math.min(Math.max(kg - 10, 0), 10) * 50 + Math.max(kg - 20, 0) * 20);
       const need = Math.max(4, Math.round(ml / 250));
       glasses.replaceChildren();
       const show = Math.max(need, had);

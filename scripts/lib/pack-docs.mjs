@@ -36,7 +36,7 @@ export function buildWorldDoc(pack, world, data) {
     previewSection = 'sp-clock';
   } else if (world.slug === 'space') {
     css += SPACE_CSS;
-    special.push(...spaceSections(data.bodies, data.beltExtras, keys));
+    special.push(...spaceSections(data.bodies, data.beltExtras, keys, world.catItems[0]));
     sp('sp-bodies', `সৌরজগতের ${bn(data.bodies.length + data.beltExtras.length)}টি তথ্য-কার্ড`);
     sp('sp-order', 'দূরত্ব, ওজন আর চাঁদ: আসল সংখ্যা দিয়ে সাজাও');
     sp('sp-quiz', 'সৌরজগৎ যাচাই: সংখ্যা দেখে চিনে নাও');

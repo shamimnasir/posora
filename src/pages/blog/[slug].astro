@@ -26,6 +26,13 @@ Astro.response.headers.set('cache-control', 'public, s-maxage=600, stale-while-r
 
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const siblings = postsIn(p.cluster).filter((x) => x.slug !== p.slug);
+// The next articles in the same world, going round, so every article is linked
+// from its neighbours instead of the first three collecting all the links.
+const ring = postsIn(p.cluster);
+const spot = ring.findIndex((x) => x.slug === p.slug);
+const nextReads = siblings.length ? Array.from({ length: Math.min(4, siblings.length) }, (_, i) => ring[(spot + i + 1) % ring.length]!) : [];
+// A very short description gets the opening line of the answer after it.
+const metaText = p.description.length < 90 ? `${p.description} ${p.featuredAnswer ?? ''}`.trim() : p.description;
 // Curated cross-world paths turn each article into a useful next step rather
 // than a dead end. Every destination resolves through the live cluster list.
 const relatedWorldIds: Record<string, string[]> = {
@@ -45,7 +52,7 @@ const relatedWorlds = (relatedWorldIds[p.cluster] ?? [])
   .map((id) => CLUSTERS.find((cluster) => cluster.id === id))
   .filter((cluster): cluster is NonNullable<typeof cluster> => !!cluster);
 const relatedArticles = (relatedWorldIds[p.cluster] ?? [])
-  .flatMap((id) => postsIn(id).filter((post) => post.slug !== p.slug).slice(0, 1));
+  .flatMap((id) => { const all = postsIn(id); return all.length ? [all[spot % all.length]!] : []; });
 const ownWorld = CLUSTERS.find((cluster) => cluster.id === p.cluster)!;
 const worldHref = (world: (typeof CLUSTERS)[number]) => `/${world.world}/${world.world === 'space' ? '' : '#all'}`;
 const matchedTopic = topicForPost(p);
@@ -107,7 +114,7 @@ if (p.faq?.length) {
 ---
 <Base
   title={p.title}
-  description={p.description}
+  description={metaText}
   hue={clusterHue(c)}
   schema={schema}
   image={postImage(p)}
@@ -210,7 +217,7 @@ if (p.faq?.length) {
     {sourceRefs.length > 0 && <section class="sec sources" aria-labelledby="sources-title">
       <h2 id="sources-title">আরও যাচাই করে পড়ো</h2>
       <p>নিচের সূত্রগুলো বিষয়টি আরও গভীরভাবে বুঝতে সাহায্য করবে। জরুরি, স্বাস্থ্য বা নিরাপত্তার সিদ্ধান্তে প্রযোজ্য স্থানীয় সরকারি নির্দেশও দেখো।</p>
-      <ul>{sourceRefs.map((r) => <li><a href={r.href} target="_blank" rel="noopener noreferrer"><b>{r.label}</b></a><span> – {r.note}</span></li>)}</ul>
+      <ul>{sourceRefs.map((r) => <li><a href={r.href} target="_blank" rel="noopener noreferrer"><b>{r.label}</b></a><span> - {r.note}</span></li>)}</ul>
     </section>}
 
     <ShopOffer placement="blog" world={ownWorld.world} />
@@ -244,13 +251,13 @@ if (p.faq?.length) {
       {siblings.length > 0 && (
         <div class="related-reading">
           <h3>এই বিষয়ের আরও লেখা</h3>
-          <ul class="more">{siblings.slice(0, 3).map((s) => <li><a href={`/blog/${s.slug}/`}>{s.title}</a></li>)}</ul>
+          <ul class="more">{nextReads.map((s) => <li><a href={`/blog/${s.slug}/`}>{s.title}</a></li>)}</ul>
         </div>
       )}
       {relatedArticles.length > 0 && (
         <div class="related-reading">
           <h3>পাশের ভুবনের লেখা</h3>
-          <ul class="more">{relatedArticles.slice(0, 3).map((post) => <li><a href={`/blog/${post.slug}/`}>{post.title}</a></li>)}</ul>
+          <ul class="more">{relatedArticles.map((post) => <li><a href={`/blog/${post.slug}/`}>{post.title}</a></li>)}</ul>
         </div>
       )}
     </section>

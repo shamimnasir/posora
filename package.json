@@ -52,6 +52,7 @@
     "@types/three": "^0.185.4",
     "meshoptimizer": "^1.1.1",
     "playwright-core": "^1.63.0",
+    "qrcode-generator": "^2.0.4",
     "typescript": "^6.0.3",
     "wrangler": "^4.131.0"
   }

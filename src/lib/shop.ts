@@ -209,7 +209,7 @@ async function sendReceipt(order: OrderRow, origin: string): Promise<void> {
       <p style="margin:0 0 6px;font-size:12px;color:#6b7987">পসরা · পেমেন্টের রসিদ</p>
       <p style="margin:0 0 14px;font-size:22px;font-weight:800;color:#111820">${family ? 'পসরা পরিবার চালু হয়েছে' : 'আপনার ডাউনলোড তৈরি'}</p>
       <p style="margin:0 0 18px;font-size:15px;color:#3c4854">${esc(lines[0]!)}</p>
-      <p style="margin:0 0 18px"><a href="${esc(link)}" style="display:inline-block;background:#15544c;color:#f4fbf9;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:700;font-size:15px">সব ফাইল ডাউনলোড করো</a></p>
+      <p style="margin:0 0 18px"><a href="${esc(link)}" style="display:inline-block;background:#15544c;color:#f4fbf9;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:700;font-size:15px">সব ফাইল ডাউনলোড করুন</a></p>
       <p style="margin:0 0 8px;font-size:13px;color:#6b7987">লিংকটি ${bn(DOWNLOAD_KEY_DAYS)} দিন কাজ করবে। পরে <a href="${origin}/account/">অ্যাকাউন্ট</a> পাতায় ${esc(order.customer_email)} দিয়ে ঢুকলেও ফাইলগুলো পাবেন${family ? ', আর সেখান থেকেই সন্তানের প্রোফাইল যোগ করবেন' : ''}।</p>
       <p style="margin:0;font-size:12px;color:#6b7987;font-family:ui-monospace,Menlo,monospace">${esc(lines[7]!)}</p>
     </div>

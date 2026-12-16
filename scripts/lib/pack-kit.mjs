@@ -10,6 +10,8 @@
  * page and fills the table of contents from where each section really landed.
  */
 import path from 'node:path';
+import fs from 'node:fs';
+import qrcode from 'qrcode-generator';
 
 export const esc = (value) => String(value ?? '')
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -59,6 +61,26 @@ export function shuffleMoved(arr, seed) {
     if (s.some((v, i) => v !== arr[i])) return s;
   }
   return arr.slice().reverse();
+}
+
+/**
+ * The item's own 3D model, photographed by scripts/make-print-art.mjs: a
+ * colour picture for the cards and an outline for the colouring pages.
+ */
+export const ART_DIR = 'private-downloads/print-art';
+const artRoot = path.resolve(ART_DIR);
+const artUrl = (key, ext) => { const f = path.join(artRoot, `${key}${ext}`); if (!fs.existsSync(f)) throw new Error(`no print picture ${key}${ext}: run scripts/make-print-art.mjs`); return `file://${f}`; };
+export const picture = (key, cls = 'pic') => `<img class="${cls}" src="${artUrl(key, '.jpg')}" alt="">`;
+export const outline = (key, cls = 'line') => `<img class="${cls}" src="${artUrl(key, '.line.png')}" alt="">`;
+let inkTable = null;
+export const inkOf = (key) => (inkTable ??= JSON.parse(fs.readFileSync(path.join(artRoot, 'ink.json'), 'utf8')))[key] ?? 0;
+
+/** A QR code as one SVG path, so a phone camera can open the page the sheet belongs to. */
+export function qr(url, mm = 19) {
+  const q = qrcode(0, 'M'); q.addData(url); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  return `<svg class="qr" viewBox="0 0 ${n} ${n}" width="${mm}mm" height="${mm}mm" shape-rendering="crispEdges"><path d="${d}" fill="#141b2b"/></svg>`;
 }
 
 /* ---------- document model ----------
@@ -120,10 +142,11 @@ window.__paginate = function () {
   const tpl = document.getElementById('tpl-page');
   const toc = {};
   const errors = [];
-  let page = null, body = null;
+  let page = null, body = null, zoom = 1;
   const fits = () => body.scrollHeight <= body.clientHeight + 1 && body.scrollWidth <= body.clientWidth + 1;
   function newPage(cont) {
     page = tpl.content.firstElementChild.cloneNode(true);
+    if (zoom < 1) page.style.setProperty('--fit', zoom), page.classList.add('fit');
     body = page.querySelector('.body');
     page.querySelector('.run-r').textContent = cont || '';
     out.append(page);
@@ -135,14 +158,9 @@ window.__paginate = function () {
     while (last && last.classList.contains('keep') && last !== body.firstElementChild) { moved.unshift(last); last.remove(); last = body.lastElementChild; }
     return moved;
   }
-  for (const sec of Array.from(src.children)) {
-    const id = sec.dataset.id;
-    if (sec.dataset.cover) {
-      const p = document.createElement('div'); p.className = 'page cover-page'; p.innerHTML = sec.innerHTML; out.append(p);
-      page = null; body = null; toc[id] = out.children.length; continue;
-    }
-    const cont = sec.dataset.cont;
-    if (!page || sec.dataset.flow !== '1') newPage(cont);
+  function lay(sec, fresh) {
+    const id = sec.dataset.id, cont = sec.dataset.cont;
+    if (!page || fresh) newPage(cont);
     toc[id] = out.children.length;
     for (const part of Array.from(sec.children)) {
       if (part.classList.contains('grp')) {
@@ -157,7 +175,10 @@ window.__paginate = function () {
             b.remove(); count--;
             let carried = [];
             if (count === 0) { wrap.remove(); carried = carry(); }
+            // The section's own heading moved on: that is where the section starts.
+            const moves = carried.length && carried[0] === sec.firstHead;
             newPage(cont);
+            if (moves) toc[id] = out.children.length;
             for (const c of carried) body.append(c);
             wrap = mk(); body.append(wrap); wrap.append(b); count = 1;
             if (!fits()) errors.push('block too tall in ' + id + ': ' + b.textContent.slice(0, 60));
@@ -169,13 +190,47 @@ window.__paginate = function () {
         if (!fits()) {
           part.remove();
           const carried = carry();
+          const moves = part === sec.firstHead || (carried.length && carried.includes(sec.firstHead));
           newPage(cont);
+          if (moves) toc[id] = out.children.length;
           for (const c of carried) body.append(c);
           body.append(part);
           if (!fits()) errors.push('block too tall in ' + id + ': ' + part.textContent.slice(0, 60));
         }
       }
     }
+  }
+  for (const orig of Array.from(src.children)) {
+    const id = orig.dataset.id;
+    if (orig.dataset.cover) {
+      const p = document.createElement('div'); p.className = 'page cover-page'; p.innerHTML = orig.innerHTML; out.append(p);
+      page = null; body = null; toc[id] = out.children.length; continue;
+    }
+    const copy = () => { const c = orig.cloneNode(true); c.firstHead = Array.from(c.children).find((x) => !x.querySelector(':scope > .sep')); return c; };
+    // How much of the page in hand is used, 0 to 1.
+    const used = () => { const last = body.lastElementChild; return last ? (last.getBoundingClientRect().bottom - body.getBoundingClientRect().top) / body.clientHeight : 0; };
+    if (!page || orig.dataset.flow !== '1') {
+      const before = out.children.length, errs = errors.length, kept = { page, body };
+      const wipe = () => { while (out.children.length > before) out.lastElementChild.remove(); errors.length = errs; page = kept.page; body = kept.body; };
+      lay(copy(), true);
+      // A few lines alone on a last page: set the section a little smaller instead.
+      const pages = out.children.length - before;
+      if (pages > 1 && id !== 'key' && used() < 0.4) {
+        for (const z of [0.95, 0.9, 0.86, 0.81]) { wipe(); zoom = z; lay(copy(), true); if (out.children.length - before < pages) break; }
+        zoom = 1;
+        if (out.children.length - before >= pages) { wipe(); lay(copy(), true); }
+      }
+      continue;
+    }
+    // A section that may share a page: try it here, then on a page of its own,
+    // and keep its own page whenever that costs no extra paper.
+    const at = { page, body, pages: out.children.length, kids: body.children.length, errs: errors.length };
+    const undo = () => { while (out.children.length > at.pages) out.lastElementChild.remove(); page = at.page; body = at.body; while (body.children.length > at.kids) body.lastElementChild.remove(); errors.length = at.errs; };
+    lay(copy(), false);
+    const spill = out.children.length - at.pages;
+    if (!spill || toc[id] > at.pages) continue;
+    undo(); lay(copy(), true);
+    if (out.children.length - at.pages > spill) { undo(); lay(copy(), false); }
   }
   src.remove();
   const pages = Array.from(out.children);
@@ -207,6 +262,7 @@ html,body{margin:0;padding:0;background:#fff;color:#1d2433;font-family:PosoraBan
 .body{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:3.2mm;min-height:0}
 .foot{display:flex;justify-content:space-between;font-size:9pt;color:#5b6475;border-top:.6pt solid #d7dbe3;padding-top:1.6mm;margin-top:3mm}
 .blk{break-inside:avoid}
+.fit .body>*{zoom:var(--fit)}
 .body>*{flex-shrink:0}
 h1,h2,h3,p{margin:0}
 .eyebrow{font-size:10pt;font-weight:700;color:var(--c);letter-spacing:.02em}
@@ -218,6 +274,7 @@ h1,h2,h3,p{margin:0}
 .small{font-size:10pt}
 .tint{background:color-mix(in srgb,var(--c) 9%,#fff)}
 .sec-head{border-left:2.4mm solid var(--c);padding:1mm 0 1mm 4mm;display:flex;flex-direction:column;gap:1mm}
+.sec-head+.namebar{margin-top:3mm}
 .namebar{display:flex;gap:6mm;font-size:10.5pt;color:#3a4356;align-items:flex-end}
 .namebar span{flex:1;display:flex;gap:2mm;align-items:flex-end}
 .namebar i{flex:1;border-bottom:.8pt solid #9aa3b3;height:5mm}
@@ -254,6 +311,9 @@ h1,h2,h3,p{margin:0}
 .score{display:flex;justify-content:flex-end;gap:2mm;font-weight:700;align-items:center}
 .score i{display:inline-block;width:22mm;border-bottom:1pt solid #4c5568;height:6mm}
 .box{display:inline-block;width:9mm;height:9mm;border:1.2pt solid #4c5568;border-radius:1.6mm;vertical-align:middle;flex:none}
+.sec-head.hasqr{display:grid;grid-template-columns:1fr auto;column-gap:5mm;align-items:center}
+.sec-head .htxt{display:flex;flex-direction:column;gap:1mm}
+.qrbox{display:flex;flex-direction:column;align-items:center;gap:.8mm;font-size:8.5pt;line-height:1.25;color:#3a4356;text-align:center;width:27mm}
 .inst{font-size:11pt;color:#3a4356;background:#f5f6f8;border-radius:2mm;padding:1.8mm 3mm}
 /* tables */
 table{border-collapse:collapse;width:100%}

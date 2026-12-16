@@ -11,10 +11,11 @@ import type { APIRoute } from 'astro';
 import { getWorlds, getBodies } from '../lib/content';
 import { sheets } from '../data/printables';
 import { POSTS } from '../data/blog';
+import { POSORA_AUTHOR } from '../data/authors';
 
 export const prerender = false;
 
-type Entry = { loc: string };
+type Entry = { loc: string; lastmod?: string };
 
 export const GET: APIRoute = async ({ site }) => {
   const origin = (site ?? new URL('https://posora.com')).origin;
@@ -29,6 +30,7 @@ export const GET: APIRoute = async ({ site }) => {
     { loc: '/printables/' },
     { loc: '/blog/' },
     { loc: '/contact/' },
+    { loc: POSORA_AUTHOR.profile },
     { loc: '/privacy/' },
     { loc: '/terms/' },
     // Public product landing page; checkout and confirmation are intentionally
@@ -45,7 +47,7 @@ export const GET: APIRoute = async ({ site }) => {
     for (const b of bodies) entries.push({ loc: `/space/${b.id}/` });
 
     for (const s of sheets) entries.push({ loc: `/printables/${s.slug}/` });
-    for (const p of POSTS) entries.push({ loc: `/blog/${p.slug}/` });
+    for (const p of POSTS) entries.push({ loc: `/blog/${p.slug}/`, lastmod: p.updated });
 
     /**
      * Every hands-on lab, derived rather than listed.
@@ -65,8 +67,8 @@ export const GET: APIRoute = async ({ site }) => {
     // above are still worth serving.
   }
 
-  // Deliberately omit lastmod: the content sources do not expose trustworthy
-  // per-page edit dates. A sitemap request time is not a content update time.
+  // Only articles carry lastmod: they store a real edit date. The other sources
+  // have none, and a sitemap request time is not a content update time.
   // URLs are canonicalized and deduplicated before output in case a lab is
   // also listed as a bespoke route.
   const uniqueEntries = [...new Map(entries.map((entry) => [entry.loc, entry])).values()];
@@ -74,7 +76,7 @@ export const GET: APIRoute = async ({ site }) => {
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${uniqueEntries
-  .map((e) => `  <url><loc>${origin}${e.loc}</loc></url>`)
+  .map((e) => `  <url><loc>${origin}${e.loc}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}</url>`)
   .join('\n')}
 </urlset>
 `;

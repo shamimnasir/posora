@@ -5,11 +5,13 @@
  * then the world's missions on paper, and every answer collected at the end.
  * All content comes from the snapshot; this file only lays it out.
  */
-import { esc, escName, bn, fromBn, OPT, shuffle, shuffleMoved, block, keep, group, cutFrame } from './pack-kit.mjs';
+import { esc, escName, bn, fromBn, OPT, shuffle, shuffleMoved, block, keep, group, cutFrame, picture, outline, inkOf, qr, rng } from './pack-kit.mjs';
 
 const BLANK = '______';
 
 export const secHead = (eyebrow, title, lede = '', extra = '') => keep(`<div class="sec-head"><span class="eyebrow">${esc(eyebrow)}</span><span class="h1">${esc(title)}</span>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div>${extra}`);
+/** A section heading with a QR code beside it: the same chapter, live on the site. */
+const qrHead = (eyebrow, title, lede, url) => keep(`<div class="sec-head hasqr"><div class="htxt"><span class="eyebrow">${esc(eyebrow)}</span><span class="h1">${esc(title)}</span><p class="lede">${esc(lede)}</p></div><div class="qrbox">${qr(url)}<span>থ্রিডিতে দেখতে ফোনের ক্যামেরা ধরো</span></div></div>`);
 export const nameBar = () => `<div class="namebar"><span>নাম <i></i></span><span style="flex:.6">তারিখ <i></i></span></div>`;
 const subHead = (t, inst = '') => keep(`<p class="h2">${esc(t)}</p>${inst ? `<p class="inst">${esc(inst)}</p>` : ''}`);
 
@@ -20,13 +22,15 @@ const subHead = (t, inst = '') => keep(`<p class="h2">${esc(t)}</p>${inst ? `<p 
  * cell instead of being clipped; `w` is only the minimum width.
  */
 export function traceGlyph(text, { w = 19, h = 19, size = 16, solid = false } = {}) {
-  return `<span class="tg${solid ? ' solid' : ''}" style="min-width:${w}mm;height:${h}mm;font-size:${(size * 2.2).toFixed(1)}pt">${esc(text)}</span>`;
+  // Chandrabindu sits above its letter, so alone it needs headroom.
+  const high = /^[◌ঁ]+$/u.test(text);
+  return `<span class="tg${solid ? ' solid' : ''}" style="min-width:${w}mm;height:${h}mm;font-size:${(size * (high ? 1.6 : 2.2)).toFixed(1)}pt${high ? ';padding-top:5mm' : ''}">${esc(text)}</span>`;
 }
 
 /* ---------------- category pages ---------------- */
 function factCard(it) {
   const chips = (it.chips ?? []).filter((c) => c && c !== it.name).slice(0, 3);
-  return `<div class="blk card">${cutFrame}<span class="snip">✂</span><div class="nm">${it.emoji ? `<span class="em" aria-hidden="true">${esc(it.emoji)}</span>` : ''}${escName(it.name)}</div>${chips.length ? `<div class="chips">${chips.map((c) => `<span class="pill">${esc(c)}</span>`).join('')}</div>` : ''}<p class="l1">${esc(it.l1)}</p>${it.fun ? `<p class="fun"><b>মজার তথ্য:</b> ${esc(it.fun)}</p>` : ''}</div>`;
+  return `<div class="blk card">${cutFrame}<span class="snip">✂</span><div class="ctop">${picture(it.art)}<div><div class="nm">${escName(it.name)}</div>${chips.length ? `<div class="chips">${chips.map((c) => `<span class="pill">${esc(c)}</span>`).join('')}</div>` : ''}</div></div><p class="l1">${esc(it.l1)}</p>${it.fun ? `<p class="fun"><b>মজার তথ্য:</b> ${esc(it.fun)}</p>` : ''}</div>`;
 }
 
 /** A blank card to finish the set: the child adds one thing this topic left out. */
@@ -46,10 +50,12 @@ export function categorySections(world, cat, n, keys) {
   sections.push({
     id: `rd-${cat.index}`, cont: `${cat.name} · পড়ো`,
     parts: [
-      secHead(`${label} · পড়ো`, cat.name, `${bn(cat.items.length)}টি কার্ড। জোরে পড়ো, তারপর দাগ ধরে কেটে নাও। কার্ড উল্টে রেখে একজন নাম বলবে, আরেকজন মনে করে বলবে কার্ডে কী লেখা ছিল।`),
+      qrHead(`${label} · পড়ো`, cat.name, `${bn(cat.items.length)}টি কার্ড। জোরে পড়ো, তারপর দাগ ধরে কেটে নাও। কার্ড উল্টে রেখে একজন নাম বলবে, আরেকজন মনে করে বলবে কার্ডে কী লেখা ছিল।`, `https://posora.com/${world.slug}/?cat=${cat.index}`),
       group('cards', [...cat.items.map(factCard), ...(cat.items.length % 2 ? [ownCard()] : [])]),
     ],
   });
+  const col = colouring(cat);
+  if (col) sections.push({ id: `cl-${cat.index}`, cont: `${cat.name} · রং করো`, parts: [secHead(`${label} · রং করো`, cat.name, 'ছবিগুলো এই বিভাগের মডেল থেকে আঁকা। আগে রং করো, তারপর ধূসর নামের ওপর পেন্সিল বুলিয়ে লেখো। আসল রং দেখতে কার্ডের ছবি মেলাও।', nameBar()), group('colour', col)] });
   const ws = cat.worksheet;
   if (ws) {
     const blanks = ws.blanks.map((b) => {
@@ -75,6 +81,11 @@ export function categorySections(world, cat, n, keys) {
       ],
     });
   }
+  const search = wordSearch(world, cat);
+  if (search) {
+    sections.push({ id: `wz-${cat.index}`, cont: `${cat.name} · শব্দ খোঁজা`, flow: true, parts: [block('<div class="sep"></div>'), ...search.parts] });
+    keys.push({ title: `${label} · ${cat.name} · শব্দ খোঁজা`, ref: `wz-${cat.index}`, rows: [search.key] });
+  }
   // The paper quiz asks about the cards' মজার তথ্য, not the sentences the
   // অনুশীলনী already blanked; the site's quiz is the fallback for a category
   // whose facts all name their own item.
@@ -83,18 +94,16 @@ export function categorySections(world, cat, n, keys) {
     const facts = quiz === cat.factQuiz;
     const qs = quiz.map((q, i) => {
       const p = promptHtml(q.prompt);
-      return block(`<div class="q"><span class="num">${bn(i + 1)}.</span><div><div>${p.html}</div><div class="opts">${q.options.map((o, k) => `<span class="opt"><span class="o">${OPT[k]}</span>${escName(o)}</span>`).join('')}</div></div></div>`);
+      return block(`<div class="q"><span class="num">${bn(i + 1)}.</span><div><div>${p.html}</div><div class="opts${q.options.every((o) => Array.from(o).length <= 13) ? ' four' : ''}">${q.options.map((o, k) => `<span class="opt"><span class="o">${OPT[k]}</span>${escName(o)}</span>`).join('')}</div></div></div>`);
     });
     sections.push({
-      id: `qz-${cat.index}`, cont: `${cat.name} · যাচাই`, flow: !!ws,
+      id: `qz-${cat.index}`, cont: `${cat.name} · যাচাই`, flow: false,
       parts: [
-        ...(ws ? [block('<div class="sep"></div>')] : []),
         secHead(`${label} · যাচাই`, cat.name, facts
-          ? 'প্রতিটি মজার তথ্য কোন কার্ডের? চারটি নামের মধ্য থেকে বেছে গোলটা ভরাট করো। আগে কার্ড না দেখে চেষ্টা করো, তারপর কার্ড উল্টে মিলিয়ে নাও।'
-          : 'প্রতিটি বর্ণনা কোনটির, চারটি নামের মধ্য থেকে বেছে গোলটা ভরাট করো। আগে কার্ড না দেখে চেষ্টা করো।', ws ? '' : nameBar()),
+          ? 'প্রতিটি মজার তথ্য কোন কার্ডের? ঠিক নামের গোলটা ভরাট করো। আগে কার্ড না দেখে চেষ্টা করো।'
+          : 'প্রতিটি বর্ণনা কোনটির, চারটি নামের মধ্য থেকে বেছে গোলটা ভরাট করো। আগে কার্ড না দেখে চেষ্টা করো।', nameBar()),
         group('mcq', qs),
-        block(`<div class="score">পেলাম <i></i> / ${bn(quiz.length)}</div>`),
-        block(`<div class="reflect"><p class="h3">আমার খাতা</p><div class="rl"><span>আজ নতুন শিখলাম</span><i></i></div><div class="rl"><span>সবচেয়ে মজার কার্ড</span><i></i></div><div class="rl"><span>আমার একটা প্রশ্ন, যার উত্তর খুঁজব</span><i></i></div><div class="rl stars"><span>কেমন লাগল? রং করো</span>${'<b>★</b>'.repeat(5)}</div></div>`),
+        block(`<div class="reflect"><b>পেলাম <i class="sc"></i> / ${bn(quiz.length)}</b><span class="rl">আজ নতুন শিখলাম <i></i></span><span class="stars">☆☆☆☆☆</span></div>`),
       ],
     });
     keys.push({
@@ -103,6 +112,59 @@ export function categorySections(world, cat, n, keys) {
     });
   }
   return sections;
+}
+
+/** Six outlines to colour, the ones that are neither bare nor too busy. */
+function colouring(cat) {
+  // Stars and galaxies are light, not shapes: their outlines are scribbles.
+  if (/^space-[23]-/.test(cat.items[0]?.art ?? '')) return null;
+  const good = cat.items.map((it) => ({ it, ink: inkOf(it.art) })).filter((x) => x.ink > 0.016 && x.ink < 0.1);
+  if (good.length < 4) return null;
+  const take = new Set(good.slice().sort((a, b) => Math.abs(a.ink - 0.045) - Math.abs(b.ink - 0.045)).slice(0, good.length >= 6 ? 6 : 4));
+  return good.filter((x) => take.has(x)).map(({ it }) => block(`<div class="colc${take.size < 6 ? ' big' : ''}">${outline(it.art)}<div class="coln">${traceGlyph(escPlain(it.name), { w: 60, h: 12, size: Array.from(it.name).length > 18 ? 6 : 8 })}</div></div>`));
+}
+const escPlain = (name) => String(name).replace(/(^|[\s,(])([ঁ-ঃা-ৄেৈোৌৗ])/gu, '$1◌$2');
+
+/** Bangla letters as a reader counts them: a conjunct with its vowel sign is one square. */
+const clusters = (w) => w.match(/(?:[ক-হড়ঢ়য়ৎ]়?(?:্[ক-হড়ঢ়য়]়?)*|[অ-ঔ](?:্য)?)[া-ৌৗ]*[ঁ-ঃ]*/gu) ?? [];
+
+/**
+ * A word search made from the cards' own names. Every word is placed once,
+ * left to right, downwards or on the diagonal, and the grid is refused if the
+ * filling happens to spell a word a second time.
+ */
+function wordSearch(world, cat) {
+  const N = 9, words = new Map(); let least = 3;
+  const ok = (w) => { const c = clusters(w); return c.length >= least && c.length <= 7 && c.join('') === w ? c : null; };
+  const names = cat.items.map((it) => it.name.replace(/\(.*?\)/g, '').trim());
+  for (const n of names) { const c = ok(n); if (c) words.set(n, c); }
+  if (words.size < 7) for (const n of names) for (const w of n.split(/[\s,-]+/)) { if (words.size >= 8) break; const c = ok(w); if (c && ![...words.keys()].some((x) => x.includes(w) || w.includes(x))) words.set(w, c); }
+  // A chapter of short names (মূল, ফুল, পাতা) still gets its grid.
+  if (words.size < 5) { least = 2; for (const n of names) { const c = ok(n); if (c && words.size < 8) words.set(n, c); } }
+  let list = [...words]; list = list.filter(([w]) => !list.some(([x]) => x !== w && x.includes(w)));
+  if (list.length < 5) return null;
+  list = shuffle(list, `${world.slug}:${cat.index}:wz`).slice(0, 8).sort((a, b) => b[1].length - a[1].length);
+  const DIR = [[0, 1], [1, 0], [1, 1]], common = list.flatMap(([, c]) => c).filter((c) => Array.from(c).length < 4);
+  for (let attempt = 0; attempt < 400; attempt++) {
+    const r = rng(`${world.slug}:${cat.index}:wz:${attempt}`), grid = Array.from({ length: N }, () => Array(N).fill('')), at = [];
+    const put = list.every(([w, c], k) => {
+      for (let t = 0; t < 80; t++) {
+        const [dy, dx] = DIR[(k + Math.floor(r() * 3)) % 3], y = Math.floor(r() * (N - dy * (c.length - 1))), x = Math.floor(r() * (N - dx * (c.length - 1)));
+        if (c.every((ch, i) => !grid[y + dy * i][x + dx * i] || grid[y + dy * i][x + dx * i] === ch)) { c.forEach((ch, i) => { grid[y + dy * i][x + dx * i] = ch; }); at.push({ w, y, x, dir: dy && dx ? 'কোনাকুনি' : dy ? 'নিচে' : 'ডানে' }); return true; }
+      }
+      return false;
+    });
+    if (!put) continue;
+    for (const row of grid) row.forEach((v, i) => { if (!v) row[i] = common[Math.floor(r() * common.length)]; });
+    const count = (c) => { let n = 0; for (const [dy, dx] of DIR) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (c.every((ch, i) => grid[y + dy * i]?.[x + dx * i] === ch)) n++; return n; };
+    if (!list.every(([, c]) => count(c) === 1)) continue;
+    const shown = shuffle(at, `${world.slug}:${cat.index}:wzl`);
+    return {
+      parts: [block(`<p class="h2">শব্দ খোঁজা</p><p class="inst">কার্ডের ${bn(list.length)}টি শব্দ ছকে লুকিয়ে আছে: ডানে, নিচে বা কোনাকুনি। পেলে গোল দাগ দাও, তারপর তালিকায় টিক দাও। যুক্তবর্ণ আর কারসহ বর্ণ এক ঘরেই বসে।</p><div class="wz"><div class="wzg">${grid.flat().map((v) => `<span>${esc(v)}</span>`).join('')}</div><div class="wzl">${shown.map((p) => `<span><i class="tick"></i>${esc(p.w)}</span>`).join('')}</div></div>`)],
+      key: shown.map((p) => `<b>${esc(p.w)}</b>: সারি ${bn(p.y + 1)}, ঘর ${bn(p.x + 1)} থেকে ${p.dir}`).join(' · '),
+    };
+  }
+  return null;
 }
 
 /**
@@ -115,16 +177,16 @@ export function categorySections(world, cat, n, keys) {
  * সূত্র"), which would be a giveaway rather than an exercise.
  */
 function matchExercise(cat, ws) {
-  const pics = cat.items.filter((it) => it.emoji).slice(0, 8);
+  const pics = shuffle(cat.items, `pp:${cat.name}`).slice(0, 5);
   if (pics.length >= 4) {
     const names = shuffleMoved(pics.map((it) => it.name), `pm:${cat.name}`);
-    const rows = pics.map((it, i) => `<div class="pmrow"><span class="pmpic">${esc(it.emoji)}</span><span class="dot"></span><span></span><span class="dot"></span><span class="pmname">${escName(names[i])}</span></div>`).join('');
+    const rows = pics.map((it, i) => `<div class="pmrow"><span class="pmpic"><b>${bn(i + 1)}</b>${picture(it.art)}</span><span class="dot"></span><span></span><span class="dot"></span><span class="pmname">${escName(names[i])}</span></div>`).join('');
     return {
       parts: [
-        keep(`<p class="h2">খ. কার্ডের ছবি মনে আছে?</p><p class="inst">পড়ো পাতার প্রতিটি কার্ডে একটা ছবি ছিল। কার্ড না দেখে বাঁয়ের ছবির বিন্দু থেকে ডানের ঠিক নামের বিন্দু পর্যন্ত দাগ টানো, তারপর কার্ড দেখে মিলিয়ে নাও। শেষে ছবিগুলোতে রং করো।</p>`),
+        keep(`<p class="h2">খ. কার্ডের ছবি মনে আছে?</p><p class="inst">পড়ো পাতার প্রতিটি কার্ডে একটা ছবি ছিল। কার্ড না দেখে বাঁয়ের ছবির বিন্দু থেকে ডানের ঠিক নামের বিন্দু পর্যন্ত দাগ টানো, তারপর কার্ড দেখে মিলিয়ে নাও।</p>`),
         block(`<div class="pm">${rows}</div>`),
       ],
-      key: pics.map((it) => `${esc(it.emoji)} → ${escName(it.name)}`).join(' · '),
+      key: pics.map((it, i) => `${bn(i + 1)}. ${escName(it.name)}`).join(' · '),
     };
   }
   const words = (t) => String(t).split(/[\s,()-]+/).filter((w) => Array.from(w).length >= 3);
@@ -264,7 +326,7 @@ export function tocSection(rows) {
     parts: [
       secHead('এই প্যাকে যা আছে', 'সূচিপত্র', 'সংখ্যাগুলো পৃষ্ঠা নম্বর। পুরো প্যাক একসঙ্গে ছাপার দরকার নেই, আজ যে পাতাগুলো লাগবে শুধু সেগুলো ছাপুন।'),
       group('toc', rows.map(row), `<div class="trow th"><b></b><span>অংশ</span><span class="pg">পড়ো / শুরু</span><span class="pg">অনুশীলনী</span><span class="pg">যাচাই</span></div>`),
-      block(`<div class="legend"><p class="h3">প্রতিটি বিভাগে যা থাকে</p><p><b>পড়ো:</b> আসল তথ্যের কার্ড। পড়ো, কেটে নাও, খেলো।</p><p><b>অনুশীলনী:</b> শব্দের ঝুড়ি থেকে শূন্যস্থান পূরণ, তারপর কার্ডের ছবির সঙ্গে নাম দাগ টেনে মেলানো।</p><p><b>যাচাই:</b> কার্ডের মজার তথ্যগুলো কোনটির, চারটি নাম থেকে বেছে নেওয়া। শেষে "আমার খাতা": কী শিখলাম, কী জানতে চাই। সব উত্তর প্যাকের শেষে উত্তরপত্রে, কাজের পাতার পেছনে নয়।</p><p><b>★ চিহ্নের পাতা</b> এই ভুবনের বিশেষ কাজ: ছবিতে নাম লেখা, রং করা, আঁকা আর মাপা। <b>ম</b> চিহ্নের পাতা কাগজে খেলার মিশন।</p></div>`),
+      block(`<p class="small muted"><b>পড়ো:</b> ছবিসহ কার্ড, তারপর রং করার পাতা। <b>অনুশীলনী:</b> শূন্যস্থান, ছবি মেলানো আর শব্দ খোঁজা। <b>যাচাই:</b> কার্ডের মজার তথ্য কোনটির। <b>★:</b> এই ভুবনের নিজস্ব পাতা।</p>`),
     ],
   };
 }
@@ -292,25 +354,44 @@ export const WORLD_CSS = String.raw`
 .cv-foot{display:flex;justify-content:space-between;font-size:9pt;color:#5b6475;padding:0 2mm;position:relative}
 .g.toc{display:flex;flex-direction:column;border:.8pt solid #d7dbe3;border-radius:2mm;overflow:hidden}
 .trow{display:grid;grid-template-columns:12mm 1fr 24mm 24mm 24mm;border-top:.8pt solid #e1e4ea;align-items:center}
-.trow>*{padding:1.6mm 2.4mm}
+.trow>*{padding:1mm 2.4mm}
 .trow b{color:var(--c);text-align:center}
 .trow .pg{text-align:center;font-weight:700;border-left:.8pt solid #e1e4ea}
 .trow.th{background:color-mix(in srgb,var(--c) 10%,#fff);font-weight:800;border-top:0;font-size:10.5pt}
 .legend{border:1pt solid #d7dbe3;border-radius:3mm;padding:3mm 4mm;display:flex;flex-direction:column;gap:1mm}
+.q .opts.four{grid-template-columns:repeat(4,1fr);gap:1mm 2mm}
+.q .opts.four .opt{font-size:11pt;gap:1.4mm;line-height:1.25}
+.g.mcq{gap:2.6mm}
 .sep{border-top:1.2pt solid #e1e4ea;margin:1mm 0 2mm}
 .card .nm{display:flex;align-items:center;gap:2.4mm}
 .card .nm .em{font-size:20pt;line-height:1;width:11mm;height:11mm;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff)}
+.ctop{display:grid;grid-template-columns:30mm 1fr;gap:3mm;align-items:center}
+.ctop .chips{margin-top:1.4mm}
+.pic{width:30mm;height:22.5mm;object-fit:contain;display:block}
+.g.colour{display:grid;grid-template-columns:1fr 1fr;gap:4mm 5mm}
+.colc{border:1pt solid #c9ced8;border-radius:3mm;padding:1.6mm;display:flex;flex-direction:column;align-items:center;gap:.6mm}
+.colc .line{width:64mm;height:47mm;object-fit:contain}
+.colc.big{padding:3mm}.colc.big .line{width:80mm;height:76mm}
+.coln .tg{border:0;background:none}
+.wz{display:grid;grid-template-columns:auto 1fr;gap:7mm;margin-top:3mm;align-items:start}
+.wzg{display:grid;grid-template-columns:repeat(9,11mm);border:1.2pt solid #4c5568;border-radius:1.6mm;overflow:hidden}
+.wzg span{height:11mm;border:.5pt solid #d7dbe3;display:flex;align-items:center;justify-content:center;font-size:13pt;font-weight:600}
+.wzl{display:flex;flex-direction:column;gap:2.4mm}
+.wzl span{display:flex;align-items:center;gap:2.4mm;font-weight:700}
 .mrow .em{font-size:13pt}
 .pm{display:flex;flex-direction:column;gap:1.6mm;padding:0 6mm}
-.pmrow{display:grid;grid-template-columns:12mm 3mm 1fr 3mm 56mm;align-items:center;gap:1.6mm;min-height:12.5mm}
+.pmrow{display:grid;grid-template-columns:34mm 3mm 1fr 3mm 62mm;align-items:center;gap:1.6mm}
 .card.own .ownpic{border:1pt dashed #c9ced8;border-radius:2mm;min-height:24mm}
 .card.own .ownl{display:flex;flex-direction:column;gap:1mm}
 .card.own .ownl i{display:block;border-bottom:1pt solid #8a93a3;height:6.5mm}
-.reflect{border:1.2pt dashed color-mix(in srgb,var(--c) 60%,#fff);border-radius:3mm;padding:2.6mm 4mm;display:flex;flex-direction:column;gap:2mm}
-.rl{display:flex;gap:2mm;align-items:flex-end;font-size:11pt;color:#3a4356}
+.reflect{border:1.2pt dashed color-mix(in srgb,var(--c) 60%,#fff);border-radius:3mm;padding:2mm 4mm 2.6mm;display:grid;grid-template-columns:auto 1fr auto;gap:6mm;align-items:end;font-size:11pt}
+.reflect .sc{display:inline-block;width:12mm;border-bottom:1pt solid #4c5568}
+.rl{display:flex;gap:2mm;align-items:flex-end;color:#3a4356}
 .rl i{flex:1;border-bottom:1pt solid #4c5568;height:7mm}
-.rl.stars b{font-size:17pt;color:#fff;-webkit-text-stroke:.9pt #4c5568;line-height:1}
-.pmpic{font-size:21pt;line-height:1;width:12mm;height:12mm;display:flex;align-items:center;justify-content:center;border:1pt solid #c9ced8;border-radius:2.4mm}
+.stars{font-size:15pt;line-height:1;letter-spacing:.6mm;color:#4c5568}
+.pmpic{display:flex;align-items:center;gap:2mm;border:1pt solid #c9ced8;border-radius:2.4mm;padding:.6mm 1.6mm}
+.pmpic b{color:var(--c)}
+.pmpic .pic{width:21mm;height:15mm}
 .pmrow .dot{width:2.6mm;height:2.6mm;border-radius:50%;background:#4c5568}
 .pmname{font-weight:700;border:1pt solid color-mix(in srgb,var(--c) 55%,#fff);border-radius:2mm;padding:1mm 2.6mm;min-width:22mm}
 .ord{display:flex;flex-wrap:wrap;gap:3mm 5mm;margin-top:1.6mm}

@@ -26,12 +26,12 @@ const MONTHS = [
   { n: 'আষাঢ়', slug: 'ashar', from: [5, 15], span: '১৫ জুন - ১৫ জুলাই' },
   { n: 'শ্রাবণ', slug: 'srabon', from: [6, 16], span: '১৬ জুলাই - ১৫ আগস্ট' },
   { n: 'ভাদ্র', slug: 'bhadro', from: [7, 16], span: '১৬ আগস্ট - ১৫ সেপ্টেম্বর' },
-  { n: 'আশ্বিন', slug: 'ashwin', from: [8, 16], span: '১৬ সেপ্টেম্বর - ১৫ অক্টোবর' },
-  { n: 'কার্তিক', slug: 'kartik', from: [9, 16], span: '১৬ অক্টোবর - ১৪ নভেম্বর' },
-  { n: 'অগ্রহায়ণ', slug: 'ogrohayon', from: [10, 15], span: '১৫ নভেম্বর - ১৪ ডিসেম্বর' },
-  { n: 'পৌষ', slug: 'poush', from: [11, 15], span: '১৫ ডিসেম্বর - ১৩ জানুয়ারি' },
-  { n: 'মাঘ', slug: 'magh', from: [0, 14], span: '১৪ জানুয়ারি - ১২ ফেব্রুয়ারি' },
-  { n: 'ফাল্গুন', slug: 'falgun', from: [1, 13], span: '১৩ ফেব্রুয়ারি - ১৪ মার্চ' },
+  { n: 'আশ্বিন', slug: 'ashwin', from: [8, 16], span: '১৬ সেপ্টেম্বর - ১৬ অক্টোবর' },
+  { n: 'কার্তিক', slug: 'kartik', from: [9, 17], span: '১৭ অক্টোবর - ১৫ নভেম্বর' },
+  { n: 'অগ্রহায়ণ', slug: 'ogrohayon', from: [10, 16], span: '১৬ নভেম্বর - ১৫ ডিসেম্বর' },
+  { n: 'পৌষ', slug: 'poush', from: [11, 16], span: '১৬ ডিসেম্বর - ১৪ জানুয়ারি' },
+  { n: 'মাঘ', slug: 'magh', from: [0, 15], span: '১৫ জানুয়ারি - ১৩ ফেব্রুয়ারি' },
+  { n: 'ফাল্গুন', slug: 'falgun', from: [1, 14], span: '১৪ ফেব্রুয়ারি - ১৪ মার্চ' },
   { n: 'চৈত্র', slug: 'choitro', from: [2, 15], span: '১৫ মার্চ - ১৩ এপ্রিল' },
 ];
 const payload = { seasons: SEASONS, months: MONTHS };
@@ -301,7 +301,7 @@ const payload = { seasons: SEASONS, months: MONTHS };
       return { i, at: new Date(y, mo, d) };
     });
     const past = opens.filter((o) => o.at <= now).sort((a, b) => b.at.getTime() - a.at.getTime());
-    const idx = past.length ? past[0]!.i : 8;   // before 14 January we are still in পৌষ
+    const idx = past.length ? past[0]!.i : 8;   // before 15 January we are still in পৌষ
     const m = data.months[idx]!, s = seasonOf(idx);
     const ENG = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
     const eng = `${bn(now.getDate())} ${ENG[now.getMonth()]}`;

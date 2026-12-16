@@ -8,7 +8,7 @@ import { labFor } from '../../data/labs';
 import MissionPanel from './MissionPanel.astro';
 interface Props { current: Body }
 const { current: cur } = Astro.props;
-const LEVELS = [['l1', 'ছোট', '৫–৮'], ['l2', 'মাঝারি', '৯–১২'], ['l3', 'বড়', '১৩+']] as const;
+const LEVELS = [['l1', 'ছোট', '৫-৮'], ['l2', 'মাঝারি', '৯-১২'], ['l3', 'বড়', '১৩+']] as const;
 const payload = bodies.map(({ id, bn, en, tagline, chips, stats, gravity, au, l1, l2, l3, fun, visual, moons }) =>
   ({ id, bn, en, tagline, chips, stats, gravity, au, l1, l2, l3, fun, visual, moons, branches: branchesFor(id), facts: FACTS[id] }));
 // The space page carries the same missions and the same player bar as every
@@ -146,7 +146,7 @@ const seedTravel = facts && facts.nearestKm > 0
         <div class="qres-card">
           <p class="lbl">খোঁজার খেলা শেষ</p>
           <p class="q-stars" id="q-stars" aria-label="তারা">★★★</p>
-          <h3 id="q-head">দারুণ!</h3>
+          <p class="q-head" id="q-head" role="heading" aria-level="2">দারুণ!</p>
           <p class="q-sum" id="q-sum"></p>
           <div class="q-btns">
             <button type="button" id="q-again">আবার খেলো</button>
@@ -577,7 +577,7 @@ const seedTravel = facts && facts.nearestKm > 0
   .qres-card { text-align: center; padding: 1.3rem 1.5rem 1.2rem; border-radius: 20px; background: var(--panel); border: 2px solid var(--brand); box-shadow: 6px 6px 0 var(--pink),0 20px 50px rgba(0,0,0,.4); max-width: 92%; width: 380px; animation: qpop 0.45s cubic-bezier(.2,.9,.3,1.3); }
   @keyframes qpop { from { transform: scale(0.7); opacity: 0; } to { transform: none; opacity: 1; } }
   .q-stars { font-size: 34px; letter-spacing: 0.1em; color: var(--sun); line-height: 1.1; margin-top: 0.3rem; }
-  .qres-card h3 { font-size: 1.5rem; font-weight: 800; margin-top: 0.2rem; }
+  .qres-card .q-head { font-size: 1.5rem; font-weight: 800; margin-top: 0.2rem; }
   .q-sum { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin-top: 0.4rem; }
   .q-btns { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 0.9rem; }
   .q-btns button { font-size: 13px; font-weight: 700; padding: 0.55rem 0.9rem; border-radius: 11px; border: 2px solid #070b2c; background: #f5f3ff; color: #172033; box-shadow: 3px 3px 0 #070b2c; transition: transform 0.15s ease,box-shadow .15s ease; }
@@ -710,7 +710,7 @@ const seedTravel = facts && facts.nearestKm > 0
     host.addEventListener('pointerdown', () => { $('#scene-hint').style.opacity = '0'; }, { once: true });
   }).catch(() => {
     const fallback = document.createElement('div'); fallback.className = 'model-fallback';
-    const title = document.createElement('p'); title.textContent = 'এই ফোনে থ্রিডি সৌরজগৎ খোলা যায়নি।';
+    const title = document.createElement('p'); title.textContent = 'এই যন্ত্রে থ্রিডি সৌরজগৎ খোলা যায়নি।';
     const help = document.createElement('p'); help.textContent = 'বাঁ পাশের গ্রহের নাম চাপলে তার সব তথ্য, তুলনা আর তিন গভীরতার পাঠ তবু পাওয়া যাবে।';
     fallback.append(title, help); host.replaceChildren(fallback);
   });
@@ -932,7 +932,7 @@ const seedTravel = facts && facts.nearestKm > 0
     });
     $('#gcap').textContent = m.compress
       ? 'সংখ্যাগুলো এত আলাদা যে বারগুলো চাপা স্কেলে আঁকা, নইলে ছোটগুলো দেখাই যেত না। আসল সংখ্যা ডান পাশে লেখা।'
-      : 'এখানে বারের লম্বা সরাসরি সংখ্যার অনুপাতে আঁকা।';
+      : 'এখানে বারের দৈর্ঘ্য সরাসরি সংখ্যার অনুপাতে আঁকা।';
   }
   function stopAuto() {
     if (!autoTimer) return;
@@ -1005,7 +1005,7 @@ const seedTravel = facts && facts.nearestKm > 0
     const kg = Math.max(0, +$<HTMLInputElement>('#kg').value || 0);
     const w = kg * cur.gravity;
     $('#kg-out').innerHTML = kg
-      ? `${cur.bn}${cur.id === 'moon' ? 'ে' : 'তে'} তোমার ওজন হবে <strong>${bn(w < 10 ? w.toFixed(1) : Math.round(w))} কেজি</strong>${cur.gravity < 1 ? ' - হালকা লাগবে!' : cur.gravity > 1.5 ? ' - উঠে দাঁড়ানোই কঠিন!' : ''}`
+      ? `${bnAt(cur.bn)} তোমার ওজন হবে <strong>${bn(w < 10 ? w.toFixed(1) : Math.round(w))} কেজি</strong>${cur.gravity < 1 ? ' - হালকা লাগবে!' : cur.gravity > 1.5 ? ' - উঠে দাঁড়ানোই কঠিন!' : ''}`
       : 'তোমার ওজন লেখো।';
     let lt: string;
     if (cur.au === null) lt = 'চাঁদ থেকে পৃথিবীতে আলো আসতে লাগে মাত্র <strong>১.৩ সেকেন্ড</strong>।';

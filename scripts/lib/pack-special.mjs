@@ -5,7 +5,7 @@
  * their real figures for space. Every figure and word comes from the snapshot
  * (language.ts, math.ts, space.ts); answers are computed, never typed.
  */
-import { esc, bn, fromBn, OPT, shuffle, shuffleMoved, block, keep, group, cutFrame } from './pack-kit.mjs';
+import { esc, bn, fromBn, OPT, shuffle, shuffleMoved, block, keep, group, cutFrame, picture } from './pack-kit.mjs';
 import { secHead, nameBar, traceGlyph } from './pack-world.mjs';
 
 const subHead = (t, inst = '') => keep(`<p class="h2">${esc(t)}</p>${inst ? `<p class="inst">${esc(inst)}</p>` : ''}`);
@@ -287,10 +287,11 @@ function bodyDot(b, size = 16) {
   return `<svg viewBox="0 0 40 40" width="${size}mm" height="${size}mm"><defs><radialGradient id="g-${b.id}" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>${b.ring ? `<ellipse cx="20" cy="20" rx="19" ry="5.5" fill="none" stroke="${c1}" stroke-width="1.6" transform="rotate(-18 20 20)"/>` : ''}<circle cx="20" cy="20" r="12" fill="url(#g-${b.id})"/></svg>`;
 }
 
-export function spaceSections(bodies, beltExtras, keys) {
+export function spaceSections(bodies, beltExtras, keys, arts = []) {
+  const art = (name) => { const a = arts.find((x) => x.name === name); return a ? picture(a.art) : ''; };
   const out = [];
-  const card = (b) => block(`<div class="bcard">${cutFrame}<div class="bhead">${bodyDot(b, 12)}<div><p class="nm">${esc(b.bn)} <span class="muted small">${esc(b.en)}</span></p><p class="small muted">${esc(b.tagline)}</p></div></div><div class="bst">${b.stats.map((s) => `<span><i>${esc(s.k)}</i><b>${esc(s.v)}</b></span>`).join('')}</div><p class="l1">${esc(b.l1)}</p><p class="fun"><b>মজার তথ্য:</b> ${esc(b.fun)}</p></div>`, 'card');
-  const extra = (e) => block(`<div class="bcard">${cutFrame}<p class="nm">${esc(e.name)}</p><div>${e.chips.map((c) => `<span class="pill">${esc(c)}</span>`).join('')}</div><p class="l1">${esc(e.l1)}</p><p class="fun"><b>মজার তথ্য:</b> ${esc(e.fun)}</p></div>`, 'card');
+  const card = (b) => block(`<div class="bcard">${cutFrame}<div class="bhead">${art(b.bn) || bodyDot(b, 12)}<div><p class="nm">${esc(b.bn)} <span class="muted small">${esc(b.en)}</span></p><p class="small muted">${esc(b.tagline)}</p></div></div><div class="bst">${b.stats.map((s) => `<span><i>${esc(s.k)}</i><b>${esc(s.v)}</b></span>`).join('')}</div><p class="l1">${esc(b.l1)}</p><p class="fun"><b>মজার তথ্য:</b> ${esc(b.fun)}</p></div>`, 'card');
+  const extra = (e) => block(`<div class="bcard">${cutFrame}<div class="bhead">${art(e.name)}<p class="nm">${esc(e.name)}</p></div><div>${e.chips.map((c) => `<span class="pill">${esc(c)}</span>`).join('')}</div><p class="l1">${esc(e.l1)}</p><p class="fun"><b>মজার তথ্য:</b> ${esc(e.fun)}</p></div>`, 'card');
   out.push({
     id: 'sp-bodies', cont: 'সৌরজগতের কার্ড',
     parts: [

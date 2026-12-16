@@ -72,7 +72,7 @@ const stack: { t: string; d: string; have: Have }[] = [
   { have: true,  t: `${bn(COVERAGE.cats)}টি বিভাগে জীবন্ত থ্রিডি মডেল`, d: 'ঢালু তল, দোলক, কেলাস, ঋতুচক্র, বর্ণমালা - টেনে ঘোরানো যায়, স্লাইডারে বদলায়। ভিডিও নয়, সত্যিকারের চালু মডেল।' },
   { have: true,  t: 'যেকোনো বিভাগ এক চাপে ছেপে নেওয়া', d: '“ছাপাও” চাপলেই পুরো বিভাগ কাগজে নেমে আসে - মডেল আর মেনু বাদ দিয়ে, আপনার বেছে নেওয়া গভীরতায়।' },
   { have: true,  t: `${bn(sheets.length)}টি ছাপার শিট`, d: 'বর্ণমালার হাতের লেখা, যুক্তবর্ণ ভাঙা চার্ট, কার চিহ্ন, সংখ্যা ০-১০০, সৌরজগৎ তথ্যপত্র, টাকা চেনা।' },
-  { have: true,  t: `${bn(KIDS)} জন সন্তান পর্যন্ত, প্রত্যেকের নিজের প্রোফাইল`, d: 'নিজের নাম, নিজের বয়স, নিজের গভীরতা। ভাইবোন আর যে কাজিন ট্যাবটা ভাগ করে নেয় - সবার জায়গা হবে।' },
+  { have: true,  t: `${bn(KIDS)} জন সন্তান পর্যন্ত, প্রত্যেকের নিজের প্রোফাইল`, d: 'নিজের ডাকনাম, নিজের পড়ার স্তর। ভাইবোন আর যে কাজিন ট্যাবটা ভাগ করে নেয় - সবার জায়গা হবে।' },
   { have: true,  t: 'যেকোনো ডিভাইসে অগ্রগতি', d: 'বাসার ফোন, স্কুলের ল্যাপটপ, দাদুর বাড়ির ট্যাব - একই সন্তানের হিসাব সব জায়গায় মিলে যায়। প্ল্যান ছাড়া হিসাবটা এক ব্রাউজারেই থাকে।' },
   { have: 'testing', t: 'প্রতি সপ্তাহে অভিভাবকের ইমেইল', d: 'কে কত দিন এসেছে, কী কী খুলেছে, কটা যাচাই দিয়েছে - আর রাতের খাবারে জিজ্ঞেস করার মতো কয়েকটা প্রশ্ন। যে সপ্তাহে কিছুই হয়নি, সে সপ্তাহে কোনো চিঠি যায় না।' },
   { have: true,t: 'যাচাই ও সার্টিফিকেট', d: 'প্রতি বিভাগের শেষে আটটি প্রশ্ন, পড়ার লেখা থেকেই বানানো, ফল সন্তানের নামে জমা থাকে। সব বিষয় দেখা আর সব যাচাই পাশ হলে ভুবনের সার্টিফিকেট, নাম-তারিখ সহ, ছাপার মতো।' },
@@ -131,13 +131,13 @@ const schema = [
       <div class="buybox">
         <div class="price-line"><strong>৳{bnNum(YEARLY_BDT)}</strong><span>বছরে, পুরো পরিবারের জন্য</span></div>
         <p class="unit">দিনে ৳{bn(perDay(YEARLY_BDT))} · {bn(KIDS)} জন সন্তান পর্যন্ত · অনলাইন কোচিংয়ের বছরে ২০-২৫ হাজারের বিশ ভাগের এক ভাগ</p>
-        <a class="btn btn-primary buy" data-buy-anchor href={buyHref}>{buyable ? `বিকাশে নিন · ৳${bnNum(YEARLY_BDT)} →` : 'প্রতিষ্ঠাতা তালিকায় নাম লেখাও →'}</a>
+        <a class="btn btn-primary buy" data-buy-anchor href={buyHref}>{buyable ? `বিকাশে নিন · ৳${bnNum(YEARLY_BDT)} →` : 'প্রতিষ্ঠাতা তালিকায় নাম লেখান →'}</a>
         <ul class="assure">
           <li><b>একবারের পেমেন্ট</b>, নিজে থেকে আর টাকা কাটবে না</li>
           <li><b>{bn(FAMILY_REFUND_DAYS)} দিনের শর্তহীন ফেরত</b>, এক লাইন লিখলেই</li>
           <li><b>{digitalPackOnSale() ? `৳${bn(DIGITAL_PACK_AMOUNT)}-এর ডাউনলোড বান্ডল` : 'ডাউনলোড বান্ডল'}</b> সঙ্গেই আসে</li>
         </ul>
-        <p class="ask"><a href="#compare">ফ্রি, বান্ডল আর প্ল্যানের তুলনা ↓</a> · <a href="/account/">আগেই সদস্য? ঢোকো</a></p>
+        <p class="ask"><a href="#compare">ফ্রি, বান্ডল আর প্ল্যানের তুলনা ↓</a> · <a href="/account/">আগেই সদস্য? ঢুকুন</a></p>
       </div>
     </header>
 
@@ -184,7 +184,7 @@ const schema = [
         {nextItems.map((s) => <li><b>{s.t}:</b> {s.d}</li>)}
       </ul>
       <div class="again">
-        <a class="btn btn-primary" data-buy-anchor href={buyHref}>{buyable ? `বিকাশে নিন · ৳${bnNum(YEARLY_BDT)} →` : 'প্রতিষ্ঠাতা তালিকায় নাম লেখাও →'}</a>
+        <a class="btn btn-primary" data-buy-anchor href={buyHref}>{buyable ? `বিকাশে নিন · ৳${bnNum(YEARLY_BDT)} →` : 'প্রতিষ্ঠাতা তালিকায় নাম লেখান →'}</a>
       </div>
     </section>
 
@@ -251,7 +251,7 @@ const schema = [
           <textarea name="message" required minlength="5" maxlength="2000" rows="4" placeholder="যেমন: অনুশীলনী প্যাক, কারণ বাচ্চা পর্দায় বেশি সময় কাটায়"></textarea>
         </label>
         <div class="hp"><label for="website-hp">Website</label><input id="website-hp" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-        <button class="btn btn-primary" type="submit">তালিকায় নাম লেখাও</button>
+        <button class="btn btn-primary" type="submit">তালিকায় নাম লেখান</button>
         <p class="fine">নাম লেখালে কোনো টাকা কাটা যাবে না, কার্ডও চাওয়া হবে না। যেকোনো সময় বলে দিলে নাম মুছে দেব।</p>
         <p class="msg" id="fmsg" role="status" aria-live="polite"></p>
       </form>

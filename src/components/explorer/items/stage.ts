@@ -9,7 +9,7 @@
  * The canvas sits between a title bar and a control panel instead of under
  * them, so nothing written on the page can ever cover the model.
  */
-import { WebGLRenderer, Scene, PerspectiveCamera, Group, Box3, Vector3, Mesh, Object3D, MathUtils, Sprite, MeshStandardMaterial, InstancedMesh } from 'three';
+import { WebGLRenderer, Scene, PerspectiveCamera, Group, Box3, Vector3, Mesh, Object3D, MathUtils, Sprite, MeshStandardMaterial, MeshNormalMaterial, DoubleSide, InstancedMesh } from 'three';
 import { dressScene, castShadows } from '../render';
 import { Kit, clamp, type CategoryScenes, type ItemScene } from './kit';
 import { loadItemScenes } from './load';
@@ -328,11 +328,19 @@ export function mountItemStage(el: HTMLElement, hooks: StageHooks = {}): StageHa
     },
     poke() { poke?.(); return !!poke; },
     /** The model alone, no words and no floor, for the little pictures on the chips. */
-    portrait(q: number) {
+    // `shape` draws the same view as surface directions only: the print tools
+    // (scripts/make-print-art.mjs) trace their colouring pages from it.
+    portrait(q: number, shape = false) {
       if (!kit) return null;
       (this as { at(a: number, b?: number): unknown }).at(q, 1.1);
       const off: Object3D[] = []; kit.root.traverse((o) => { if ((o as Sprite).isSprite && o.userData.text && o.visible) { o.visible = false; off.push(o); } });
+      const glass: Object3D[] = [];
+      if (shape) {
+        kit.root.traverse((o) => { const m = (o as Mesh).material; if (m && o.visible && (Array.isArray(m) ? m : [m]).every((x) => x.transparent && x.opacity < 0.5)) { o.visible = false; glass.push(o); } });
+        scene.overrideMaterial = new MeshNormalMaterial({ side: DoubleSide });
+      }
       stage.ground.visible = false; renderer.render(scene, camera); const png = canvas.toDataURL('image/png');
+      scene.overrideMaterial?.dispose(); scene.overrideMaterial = null; glass.forEach((o) => { o.visible = true; });
       stage.ground.visible = true; off.forEach((o) => { o.visible = true; }); return png;
     },
     info() { return def && { ctl: def.ctl, ends: def.ends, start: def.start ?? 0.1, steps: def.steps ?? 0, tap: def.tap ?? null, goals: def.goals, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, size: [size.x, size.y, size.z], pending: (() => { let n = 0; kit?.root.traverse((o) => { if (o.userData.hold) n++; }); return n; })() }; },

@@ -56,7 +56,7 @@ function factQuiz(slug: string, cat: number, items: string[], detail: { l1: stri
 }
 function readableCats(slug: string) {
   const w = worlds.find((x) => x.slug === slug)!;
-  const out: { index: number; name: string; items: { name: string; emoji: string; chips: string[]; l1: string; fun: string }[]; worksheet: unknown; quiz: unknown; factQuiz: unknown }[] = [];
+  const out: { index: number; name: string; items: { name: string; art: string; emoji: string; chips: string[]; l1: string; fun: string }[]; worksheet: unknown; quiz: unknown; factQuiz: unknown }[] = [];
   w.cats.forEach((c, i) => {
     let detail = null as null | { chips: string[]; l1: string; l2: string; l3: string; fun: string }[];
     if (slug === 'space') {
@@ -69,7 +69,7 @@ function readableCats(slug: string) {
     out.push({
       index: i,
       name: c.n,
-      items: c.items.map((name, k) => ({ name, emoji: emojiFor(slug, name) ?? '', chips: detail![k]!.chips, l1: detail![k]!.l1, fun: detail![k]!.fun })),
+      items: c.items.map((name, k) => ({ name, art: `${slug}-${i}-${k}`, emoji: emojiFor(slug, name) ?? '', chips: detail![k]!.chips, l1: detail![k]!.l1, fun: detail![k]!.fun })),
       worksheet: buildWorksheet(slug, i, c.items, detail),
       quiz: buildQuiz(slug, i, c.items, detail),
       factQuiz: factQuiz(slug, i, c.items, detail),
@@ -85,6 +85,7 @@ export function snapshot() {
     worlds: worlds.map((w) => ({
       slug: w.slug, bn: w.bn, en: w.en, tag: w.tag, hue: w.hue, age: w.age, intro: w.intro,
       catNames: w.cats.map((c) => c.n),
+      catItems: w.cats.map((c, i) => c.items.map((name, k) => ({ name, art: `${w.slug}-${i}-${k}` }))),
       missionNames: w.missions.map((m) => m.n),
       readable: readableCats(w.slug),
       missions: (MISSIONS[w.slug] ?? []).map((m, i) => (m ? { index: i, name: w.missions[i]?.n ?? '', spec: m } : null)).filter(Boolean),

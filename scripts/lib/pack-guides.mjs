@@ -4,7 +4,7 @@
  * wall charts. Guidance copy is written here; every fact on a chart still
  * comes from the snapshot.
  */
-import { esc, bn, block, keep, group } from './pack-kit.mjs';
+import { esc, escName, bn, block, keep, group, picture } from './pack-kit.mjs';
 import { secHead } from './pack-world.mjs';
 
 const BRAND = '#3f8f6b';
@@ -22,7 +22,7 @@ const GUIDE_CSS = String.raw`
 .stepn{width:10mm;height:10mm;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13pt}
 .g.files{display:flex;flex-direction:column;border:.8pt solid #d7dbe3;border-radius:2mm;overflow:hidden}
 .frow{display:grid;grid-template-columns:1fr 46mm 24mm;border-top:.8pt solid #e1e4ea}
-.frow>*{padding:1.6mm 2.6mm}
+.frow>*{padding:1mm 2.6mm}
 .frow.th{background:color-mix(in srgb,var(--c) 10%,#fff);font-weight:800;border-top:0}
 .frow .n{text-align:center;font-weight:700}
 .swatch{display:inline-block;width:3mm;height:3mm;border-radius:50%;margin-right:2mm;vertical-align:middle}
@@ -57,6 +57,12 @@ const GUIDE_CSS = String.raw`
 .cert .sig div{border-top:1pt solid #4c5568;padding-top:1.4mm}
 .cert .seal{position:absolute;right:22mm;top:20mm;width:30mm;height:30mm}
 /* wall charts */
+.g.poster{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.pst{border:1pt solid #d7dbe3;border-radius:3mm;padding:2mm;display:flex;flex-direction:column;align-items:center;gap:1mm;text-align:center}
+.pst .pic{width:50mm;height:37.5mm;object-fit:contain}
+.pst b{font-size:13.5pt;line-height:1.35}
+.g.poster.many .pst .pic{width:43mm;height:32mm}
+.g.poster.many{gap:2.6mm}
 .g.wl{display:grid;grid-template-columns:repeat(6,1fr);gap:2.4mm}
 .wl-t{border:1pt solid #d7dbe3;border-radius:2.4mm;padding:1.6mm 1mm;display:flex;flex-direction:column;align-items:center;line-height:1.25}
 .wl-t .ch{font-size:30pt;font-weight:700;color:#141b2b;line-height:1.3}
@@ -73,16 +79,16 @@ table.sol td,table.sol th{font-size:10.5pt;padding:1.6mm 1.8mm}
 /* ---------------- start here ---------------- */
 export function buildStartHere(data, packInfo) {
   const packRows = data.packs.map((pk) => block(`<div class="frow"><span><span class="swatch" style="background:${pk.color}"></span><b>${esc(pk.title)}</b></span><span>${esc(pk.world)}</span><span class="n">${bn(packInfo[pk.slug]?.pages ?? 0)}</span></div>`));
+  const extraRows = [['৩০ দিনের পরিকল্পনা', 'প্রতিদিনের কাজ আর তারার চার্ট', 4], ['দেয়াল-চার্ট', 'বর্ণমালা, সংখ্যা, সৌরজগৎ, টাকা আর ১০টি ছবির চার্ট', packInfo.wallPages], ['সনদপত্র', '১১টি ভুবনের আর একটি মহা-সনদপত্র', 12]].map(([t, d, n]) => block(`<div class="frow"><span><b>${esc(t)}</b></span><span class="small">${esc(d)}</span><span class="n">${bn(n)}</span></div>`));
   const totalPages = data.packs.reduce((n, pk) => n + (packInfo[pk.slug]?.pages ?? 0), 0);
   const sections = [
     {
       id: 'welcome', cont: 'শুরু করার গাইড',
       parts: [
         secHead('অভিভাবক ও শিক্ষকের জন্য', 'শুরু করার গাইড', `এই বান্ডলে ১১টি ভুবনের ১১টি প্যাক, মোট ${bn(totalPages)} পাতা। প্রতিটি পাতা পসরার সাইটের আসল, যাচাই করা পড়া থেকে তৈরি: তথ্য-কার্ড, অনুশীলনী, যাচাই, কাগজের মিশন আর শেষে উত্তরপত্র।`),
-        box('কোথা থেকে শুরু করবেন', `<ul><li>প্রথমে <b>৩০ দিনের পরিকল্পনা</b> খুলুন। প্রতিদিন কোন প্যাকের কোন পৃষ্ঠা, তা লেখা আছে।</li><li>শুধু সেই দিনের ৩-৫টি পাতা ছাপুন। পুরো প্যাক একবারে ছাপার দরকার নেই।</li><li>ছোটদের (৫-৭ বছর) জন্য ভাষা আর গণিত প্যাকের ★ চিহ্নের পাতা দিয়ে শুরু করুন: বর্ণ ট্রেসিং, সংখ্যা, ঘড়ি, দোকান খেলা।</li><li>বড়দের (৮-১৩ বছর) জন্য যেকোনো ভুবনের বিভাগ ১ থেকে শুরু করুন।</li></ul>`),
+        box('কোথা থেকে শুরু করবেন', `<ul><li>প্রথমে <b>৩০ দিনের পরিকল্পনা</b> খুলুন। প্রতিদিন কোন প্যাকের কোন পৃষ্ঠা, তা লেখা আছে।</li><li>শুধু সেই দিনের পাতাগুলো ছাপুন। পুরো প্যাক একবারে ছাপার দরকার নেই।</li><li>ছোটদের (৫-৭ বছর) জন্য ভাষা আর গণিত প্যাকের ★ চিহ্নের পাতা দিয়ে শুরু করুন: বর্ণ ট্রেসিং, সংখ্যা, ঘড়ি, দোকান খেলা।</li><li>বড়দের (৮-১৩ বছর) জন্য যেকোনো ভুবনের বিভাগ ১ থেকে শুরু করুন।</li></ul>`),
         subhead('বান্ডলের ফাইল'),
-        group('files', packRows, `<div class="frow th"><span>প্যাক</span><span>ভুবন</span><span class="n">পাতা</span></div>`),
-        box('আরও যা আছে', `<ul><li><b>৩০ দিনের পরিকল্পনা:</b> প্রতিদিনের কাজ আর টিক দেওয়ার চার্ট।</li><li><b>দেয়াল-চার্ট:</b> বর্ণমালা, কার-ফলা, যুক্তবর্ণ, ১ থেকে ১০০, সৌরজগৎ আর টাকার চার্ট।</li><li><b>সনদপত্র:</b> প্রতিটি ভুবনের একটি করে, আর সব ভুবন শেষ করার একটি বড় সনদ।</li></ul>`),
+        group('files', [...packRows, ...extraRows], `<div class="frow th"><span>প্যাক</span><span>ভুবন</span><span class="n">পাতা</span></div>`),
       ],
     },
     {
@@ -92,9 +98,10 @@ export function buildStartHere(data, packInfo) {
         steps([
           ['প্রচ্ছদ ও সূচিপত্র', 'প্রথম দুই পাতা। সূচিপত্রে প্রতিটি বিভাগের পড়ো, অনুশীলনী আর যাচাইয়ের পৃষ্ঠা নম্বর আলাদা করে দেওয়া।'],
           ['★ বিশেষ পাতা', 'ভাষায় বর্ণ, কার, ফলা আর যুক্তবর্ণ; গণিতে সংখ্যা, ঘড়ি আর দোকান খেলা; মহাকাশে গ্রহের আসল মাপ দিয়ে কাজ।'],
-          ['পড়ো', 'প্রতিটি জিনিসের একটি কার্ড: নাম, মূল কথা আর একটি মজার তথ্য। দাগ ধরে কেটে নিলে খেলার কার্ড হয়।'],
+          ['পড়ো', 'প্রতিটি জিনিসের একটি কার্ড: মডেলের ছবি, নাম, মূল কথা আর একটি মজার তথ্য। দাগ ধরে কেটে নিলে খেলার কার্ড হয়। ওপরের QR কোডে ফোনের ক্যামেরা ধরলে একই বিভাগ থ্রিডিতে খোলে।'],
+          ['রং করো', 'একই মডেলের রেখাচিত্র, নিচে ধূসর নাম। রং করা আর নাম লেখা একসঙ্গে।'],
           ['অনুশীলনী', 'শব্দের ঝুড়ি থেকে শূন্যস্থান পূরণ, আর দাগ টেনে মেলানো। ওপরে নাম আর তারিখ লেখার জায়গা।'],
-          ['যাচাই', 'বহুনির্বাচনী প্রশ্ন, চারটি করে উত্তর। নিচে নম্বর লেখার ঘর।'],
+          ['যাচাই ও শব্দ খোঁজা', 'চারটি করে উত্তরের প্রশ্ন, নিচে নম্বর লেখার ঘর। তারপর কার্ডের নাম লুকানো ছকে শব্দ খোঁজা।'],
           ['কাগজের মিশন', 'সাইটের মিশনগুলো কাগজে: ক্রমে সাজাও, হিসাব করো, দলে ভাগ করো, ঠিক সিদ্ধান্ত বাছো।'],
           ['উত্তরপত্র', 'প্যাকের একদম শেষে, সব কাজের উত্তর এক জায়গায়, পাশে কাজের পৃষ্ঠা নম্বর। কাজের পাতার পেছনে উত্তর নেই, তাই দুই পিঠে ছাপলেও সমস্যা নেই।'],
         ]),
@@ -265,5 +272,11 @@ export function buildWallCharts(data) {
     { id: 'wc-100', cont: '১ থেকে ১০০', parts: [secHead('দেয়াল-চার্ট · ৪', '১ থেকে ১০০', 'রঙিন ঘরগুলো দশের ঘর। দশ দশ করে গোনো, তারপর যেকোনো সারির সংখ্যাগুলোয় কী মিল, খুঁজে বের করো।'), block(`<div class="hundred">${hundred}</div>`)] },
     { id: 'wc-sol', cont: 'সৌরজগৎ', parts: [secHead('দেয়াল-চার্ট · ৫', 'সৌরজগৎ এক নজরে', 'মাধ্যাকর্ষণ পৃথিবীর তুলনায় (পৃথিবী = ১ g)। দূরত্ব AU-তে: ১ AU মানে সূর্য থেকে পৃথিবীর দূরত্ব।'), block(`<table class="sol"><thead><tr><th></th>${keysWanted.map((k) => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${solRows}</tbody></table>`), secHead('দেয়াল-চার্ট · ৬', 'বাংলাদেশের টাকা', 'যে নোট আর কয়েনগুলো চলে।'), block(`<div class="g wc">${money}</div>`)] },
   ];
+  // Picture posters: a whole chapter's models on one sheet.
+  const posters = [['life', 0], ['life', 5], ['life', 6], ['life', 7], ['food', 3], ['physics', 2], ['nature', 3], ['space', 0], ['math', 3], ['discovery', 6]];
+  posters.forEach(([slug, cat], i) => {
+    const w = data.worlds.find((x) => x.slug === slug), items = w.catItems[cat].slice(0, 15);
+    sections.push({ id: `wc-pic-${i}`, cont: w.catNames[cat], parts: [secHead(`ছবির চার্ট · ${bn(i + 1)}`, w.catNames[cat], `${w.bn} ভুবনের ${bn(items.length)}টি ছবি। রোজ একটা ছবি দেখিয়ে জিজ্ঞেস করুন: এটা কী, কী কাজ করে?`), group(items.length > 12 ? 'poster many' : 'poster', items.map((it) => block(`<div class="pst">${picture(it.art)}<b>${escName(it.name)}</b></div>`)))] });
+  });
   return { title: 'দেয়াল-চার্ট', world: 'দেয়াল-চার্ট', color: '#e0962d', css: GUIDE_CSS + '.wc{display:grid;grid-template-columns:repeat(5,1fr);gap:2.4mm}', sections };
 }

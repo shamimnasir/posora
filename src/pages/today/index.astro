@@ -58,7 +58,7 @@ const schema = [
 ];
 ---
 <Base
-  title="আজ"
+  title="আজকের পসরা: একটা জিনিস, পাঁচটা প্রশ্ন, একটা খেলা"
   description={`আজকের পসরা - দিনের একটা জিনিস, পাঁচটা প্রশ্ন আর একটা খেলা। ${item ? `আজ ${item.n}।` : ''} রোজ নতুন, সবার জন্য একই।`}
   schema={schema}
 >
@@ -136,7 +136,7 @@ const schema = [
               <a class="btn btn-primary" href={item.w === 'space' ? item.href : dayPick?.href ?? `/${item.w}/?cat=${item.ci}`}>
                 {item.w === 'space' ? 'মডেল দেখো' : 'ভুবনে গিয়ে দেখো'} →
               </a>
-              {world && <span class="th-note">{bn(world.cats.length)} বিভাগ, {bn(world.cats.reduce((s, c) => s + c.items.length, 0))} আইটেম</span>}
+              {world && <span class="th-note">{bn(world.cats.length)} বিভাগ, {bn(world.cats.reduce((s, c) => s + c.items.length, 0))}টি জিনিস</span>}
             </div>
           </section>
         ) : (
@@ -176,7 +176,7 @@ const schema = [
               </div>
             </>
           ) : (
-            <p class="qintro">আজকের প্রশ্ন তৈরি হয়নি। <a href="/#worlds">ভুবন</a> থেকে যেকোনো বিভাগে যাচাই দেওয়া যাবে।</p>
+            <p class="qintro">আজকের প্রশ্ন তৈরি হয়নি। <a href="/#worlds">ভুবন</a> থেকে যেকোনো বিভাগে গিয়ে খোঁজার খেলা খেলে দেখো।</p>
           )}
         </section>
 
@@ -209,7 +209,7 @@ const schema = [
               </div>
             </>
           ) : (
-            <p class="qintro">আজকের রাউন্ড তৈরি হয়নি।</p>
+            <p class="qintro">আজকের রাউন্ড তৈরি হয়নি। যেকোনো ভুবনে গিয়ে একটা মিশন খেলে দেখো।</p>
           )}
         </section>
       </div>
@@ -246,12 +246,12 @@ const schema = [
         <section class="card parent" id="parent" hidden>
           <div class="card-h"><span class="lbl">বাড়ির বড়দের জন্য</span></div>
           <h3 id="p-h">সাত দিন টানা হয়ে গেছে</h3>
-          <p id="p-p">এই হিসাবটা এখন শুধু এই ব্রাউজারে আছে। নতুন ফোনে বা ট্যাবে গেলে হারিয়ে যাবে। একটা পরিবার অ্যাকাউন্ট খুললে যেকোনো যন্ত্র থেকে একই হিসাব দেখা যাবে।</p>
+          <p id="p-p">এই হিসাবটা এখন শুধু এই ব্রাউজারে আছে। নতুন ফোনে বা ট্যাবে গেলে হারিয়ে যাবে। পরিবার প্ল্যান নিলে কী কী পড়া হলো আর যাচাইয়ের ফল যেকোনো যন্ত্র থেকে দেখা যাবে।</p>
           <div class="p-btns">
-            <a class="btn btn-primary" href="/account/" id="p-go">অ্যাকাউন্ট খোলো</a>
+            <a class="btn btn-primary" href="/account/" id="p-go">অ্যাকাউন্ট খুলুন</a>
             <button type="button" class="btn" id="p-no">এখন নয়</button>
           </div>
-          <p class="p-fine">শুধু বড়দের ইমেইল লাগে। শিশুর কোনো তথ্য চাওয়া হয় না।</p>
+          <p class="p-fine">অ্যাকাউন্ট খোলা ফ্রি, শুধু বড়দের ইমেইল লাগে। শিশুর কোনো তথ্য চাওয়া হয় না।</p>
         </section>
 
         <a class="card shelfcard" href="/collection/">

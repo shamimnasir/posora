@@ -30,7 +30,7 @@ const digitalPack = boughtPack || plan;
 const packReady = digitalPackReady();
 const child = activeChild(Astro, member);
 const welcome = Astro.url.searchParams.get('welcome') === '1';
-const LEVELS = [['l1', 'ছোট ৫–৮'], ['l2', 'মাঝারি ৯–১২'], ['l3', 'বড় ১৩+']] as const;
+const LEVELS = [['l1', 'ছোট ৫-৮'], ['l2', 'মাঝারি ৯-১২'], ['l3', 'বড় ১৩+']] as const;
 
 const familyEnd = member?.entitlements.find((e) => e.plan === 'family' && e.status === 'active')?.endsAt ?? null;
 const when = (ms: number) => new Intl.DateTimeFormat('bn-BD', { dateStyle: 'medium' }).format(ms);
@@ -62,7 +62,7 @@ if (member && plan && child) {
   });
 }
 ---
-<Base title={member ? 'আমার পসরা' : 'ঢোকো'} description="পসরা পরিবার অ্যাকাউন্ট - সন্তানের প্রোফাইল, পড়ার হিসাব আর যাচাইয়ের ফল এক জায়গায়। পাসওয়ার্ড দিয়ে বা ইমেইলে পাঠানো কোড দিয়ে ঢোকা যায়।" noindex>
+<Base title={member ? 'আমার পসরা' : 'ঢুকুন'} description="পসরা পরিবার অ্যাকাউন্ট - সন্তানের প্রোফাইল, পড়ার হিসাব আর যাচাইয়ের ফল এক জায়গায়। পাসওয়ার্ড দিয়ে বা ইমেইলে পাঠানো কোড দিয়ে ঢোকা যায়।" noindex>
   <div class="wrap page">
     {!ready ? (
       <div class="card box">
@@ -87,7 +87,7 @@ if (member && plan && child) {
           <form id="pform" novalidate>
             <label>ইমেইল <input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="আপনার ইমেইল" /></label>
             <label>পাসওয়ার্ড <input name="password" type="password" required autocomplete="current-password" placeholder="পাসওয়ার্ড" /></label>
-            <button class="btn btn-primary" type="submit">ঢুকে পড়ো</button>
+            <button class="btn btn-primary" type="submit">ঢুকুন</button>
             <p class="msg" id="pmsg" role="status" aria-live="polite"></p>
             <button type="button" class="mini" id="usecode">পাসওয়ার্ড মনে নেই / কোড দিয়ে ঢুকি</button>
           </form>
@@ -101,7 +101,7 @@ if (member && plan && child) {
             <label>ইমেইল <input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="আপনার ইমেইল" /></label>
             <label>পাসওয়ার্ড <input name="password" type="password" required autocomplete="new-password" placeholder="অন্তত ১০ অক্ষর" /></label>
             <div class="hp"><label for="website-hp2">Website</label><input id="website-hp2" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-            <button class="btn btn-primary" type="submit">অ্যাকাউন্ট খোলো</button>
+            <button class="btn btn-primary" type="submit">অ্যাকাউন্ট খুলুন</button>
             <p class="msg" id="rmsg" role="status" aria-live="polite"></p>
             <p class="fine">অ্যাকাউন্ট খুললে <a href="/terms/">ব্যবহারের শর্ত</a> মেনে নিচ্ছেন। কী তথ্য রাখি, তা আছে <a href="/privacy/">গোপনীয়তা নীতি</a>-তে।</p>
           </form>
@@ -113,7 +113,7 @@ if (member && plan && child) {
             </p>
             <label>ইমেইল <input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="আপনার ইমেইল" /></label>
             <div class="hp"><label for="website-hp">Website</label><input id="website-hp" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-            <button class="btn btn-primary" type="submit">কোড পাঠাও</button>
+            <button class="btn btn-primary" type="submit">কোড পাঠান</button>
             <p class="msg" id="lmsg" role="status" aria-live="polite"></p>
             <button type="button" class="mini" id="usepw">পাসওয়ার্ড দিয়ে ঢুকি</button>
           </form>
@@ -128,7 +128,7 @@ if (member && plan && child) {
               <input name="code" id="cinput" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*"
                 maxlength="6" required placeholder="------" spellcheck="false" />
             </label>
-            <button class="btn btn-primary" type="submit">ঢুকে পড়ো</button>
+            <button class="btn btn-primary" type="submit">ঢুকুন</button>
             <p class="msg" id="cmsg" role="status" aria-live="polite"></p>
             <button type="button" class="mini" id="cback">অন্য ইমেইলে পাঠাই</button>
           </form>
@@ -152,7 +152,7 @@ if (member && plan && child) {
               ? `পসরা পরিবার চালু আছে${familyEnd ? `, ${when(familyEnd)} পর্যন্ত` : ''}।`
               : 'এখনো পরিবার প্ল্যান চালু হয়নি। ঢুকে থাকতে পারেন, ফ্রি জিনিস সবই আছে; সন্তানের প্রোফাইল, যাচাই আর অনুশীলনী খুলবে প্ল্যান চালু হলে।'}</p>
           </div>
-          <form method="post" action="/api/account/logout"><button class="btn" type="submit">বেরিয়ে যাও</button></form>
+          <form method="post" action="/api/account/logout"><button class="btn" type="submit">বেরিয়ে যান</button></form>
         </header>
 
         {digitalPack && (
@@ -164,20 +164,20 @@ if (member && plan && child) {
                   <p class="note">ফাইলগুলো এখান থেকে যতবার দরকার নামান। লিংক শুধু আপনার অ্যাকাউন্টে কাজ করে।</p>
                   <PackDownloads />
                 </>
-              ) : <p class="note">আপনার access রাখা আছে। ফাইল লাইব্রেরি প্রকাশ হলেই এখান থেকে ডাউনলোড করতে পারবেন।</p>}
-              <a class="btn" href="/digital-pack/">বান্ডলের সব জিনিস দেখো →</a>
+              ) : <p class="note">কেনাটা আপনার অ্যাকাউন্টে রাখা আছে। ফাইল লাইব্রেরি প্রকাশ হলেই এখান থেকে ডাউনলোড করতে পারবেন।</p>}
+              <a class="btn" href="/digital-pack/">বান্ডলের সব জিনিস দেখুন →</a>
             </section>
 
             <section class="card box play-room">
-              <div class="sh"><h2>প্যাকের সঙ্গী অনলাইন খেলাঘর</h2><span class="lbl">১১টি বিষয়</span></div>
-              <p class="note">প্রিন্টের কাজের পর একই বিষয় অনলাইনে ঘুরে দেখুন। প্রতিটি ভুবনে বিনা মূল্যের ইন্টার‌্যাকটিভ শেখা ও কুইজ আছে। এগুলো সাইটে সবার জন্য খোলা; এখানে আপনার প্যাকের সঙ্গে মিলিয়ে সাজানো হয়েছে।</p>
+              <div class="sh"><h2>প্যাকের সঙ্গী অনলাইন খেলাঘর</h2><span class="lbl">১১টি ভুবন</span></div>
+              <p class="note">প্রিন্টের কাজের পর একই বিষয় অনলাইনে ঘুরে দেখুন। প্রতিটি ভুবনে বিনা মূল্যের ইন্টারঅ্যাকটিভ শেখা ও মিশন আছে। এগুলো সাইটে সবার জন্য খোলা; এখানে আপনার প্যাকের সঙ্গে মিলিয়ে সাজানো হয়েছে।</p>
               <div class="play-grid">
                 {digitalPacks.map((p) => (
                   <a class="play-link" href={`/${p.worldSlug}/`} style={`--pack:${p.color}`}>
                     <span class="play-world">{p.world}</span>
                     <b>{p.title}</b>
                     <small>{p.hook}</small>
-                    <span class="play-go">খেলতে যাও <span aria-hidden="true">→</span></span>
+                    <span class="play-go">খেলাঘর খুলুন <span aria-hidden="true">→</span></span>
                   </a>
                 ))}
               </div>
@@ -206,8 +206,8 @@ if (member && plan && child) {
                   <select data-act="level" aria-label={`${c.nickname} কোন গভীরতায় পড়ে`}>
                     {LEVELS.map(([k, l]) => <option value={k} selected={c.level === k}>{l}</option>)}
                   </select>
-                  <button type="button" class="mini" data-act="rename">নাম বদলাও</button>
-                  <button type="button" class="mini danger" data-act="remove">সরাও</button>
+                  <button type="button" class="mini" data-act="rename">নাম বদলান</button>
+                  <button type="button" class="mini danger" data-act="remove">সরান</button>
                 </li>
               ))}
             </ul>
@@ -217,7 +217,7 @@ if (member && plan && child) {
                 <label>গভীরতা
                   <select name="level">{LEVELS.map(([k, l]) => <option value={k}>{l}</option>)}</select>
                 </label>
-                <button class="btn btn-primary" type="submit">যোগ করো</button>
+                <button class="btn btn-primary" type="submit">যোগ করুন</button>
               </form>
             )}
             <p class="msg" id="kmsg" role="status" aria-live="polite"></p>
@@ -294,7 +294,7 @@ if (member && plan && child) {
               <label>এখনকার পাসওয়ার্ড <input name="current" type="password" autocomplete="current-password" required placeholder="এখনকারটা" /></label>
             )}
             <label>নতুন পাসওয়ার্ড <input name="password" type="password" autocomplete="new-password" required placeholder="অন্তত ১০ অক্ষর" /></label>
-            <button class="btn btn-primary" type="submit">{member.hasPassword ? 'বদলাও' : 'দাও'}</button>
+            <button class="btn btn-primary" type="submit">{member.hasPassword ? 'বদলান' : 'দিন'}</button>
           </form>
           <p class="msg" id="smsg" role="status" aria-live="polite"></p>
         </section>
@@ -457,11 +457,11 @@ if (member && plan && child) {
         if (data.ok) { msg.className = 'msg ok'; msg.textContent = 'ঢুকে পড়ছেন...'; location.href = '/account/?welcome=1'; return; }
         msg.className = 'msg err';
         msg.textContent = data.error === 'unverified' ? 'ঠিকানাটা এখনো যাচাই হয়নি। নিচের কোড দিয়ে একবার ঢুকলেই হয়ে যাবে।'
-          : data.error === 'throttled' ? 'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার।'
+          : data.error === 'throttled' ? 'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।'
           : data.error === 'unavailable' ? 'অ্যাকাউন্টের ব্যবস্থা এই মুহূর্তে বন্ধ। একটু পরে দেখুন।'
           : 'ইমেইল বা পাসওয়ার্ড মিলল না।';
         if (data.error === 'unverified') show('code');
-      } catch { msg.className = 'msg err'; msg.textContent = 'ইন্টারনেট ধরা যাচ্ছে না।'; }
+      } catch { msg.className = 'msg err'; msg.textContent = 'ইন্টারনেট ধরা যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করুন।'; }
       finally { btn.disabled = false; }
     });
   }
@@ -486,10 +486,10 @@ if (member && plan && child) {
         msg.textContent = data.error === 'taken' ? 'এই ইমেইলে অ্যাকাউন্ট আছে। ঢুকি ট্যাবে গিয়ে পাসওয়ার্ড দিন।'
           : data.error === 'weak' ? 'পাসওয়ার্ডটা অন্তত ১০ অক্ষরের হোক।'
           : data.error === 'bad-email' ? 'ইমেইলটা ঠিকমতো লিখুন।'
-          : data.error === 'throttled' ? 'একটু বেশি বার চাওয়া হয়ে গেছে। এক ঘণ্টা পরে আবার।'
+          : data.error === 'throttled' ? 'একটু বেশি বার চাওয়া হয়ে গেছে। এক ঘণ্টা পরে আবার চেষ্টা করুন।'
           : data.error === 'email-unavailable' ? 'ইমেইল পাঠানোর ব্যবস্থা এই মুহূর্তে বন্ধ। support@posora.com-এ লিখুন।'
           : 'অ্যাকাউন্ট খোলা গেল না। আরেকবার চেষ্টা করুন।';
-      } catch { msg.className = 'msg err'; msg.textContent = 'ইন্টারনেট ধরা যাচ্ছে না।'; }
+      } catch { msg.className = 'msg err'; msg.textContent = 'ইন্টারনেট ধরা যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করুন।'; }
       finally { btn.disabled = false; }
     });
   }
@@ -508,10 +508,10 @@ if (member && plan && child) {
         const data = (await res.json()) as { ok?: boolean; error?: string };
         if (data.ok) { msg.className = 'msg'; msg.textContent = ''; showCode(email); return; }
         msg.className = 'msg err';
-        msg.textContent = data.error === 'throttled' ? 'একটু বেশি বার চাওয়া হয়ে গেছে। এক ঘণ্টা পরে আবার।'
+        msg.textContent = data.error === 'throttled' ? 'একটু বেশি বার চাওয়া হয়ে গেছে। এক ঘণ্টা পরে আবার চেষ্টা করুন।'
           : data.error === 'email-unavailable' ? 'ইমেইল পাঠানোর ব্যবস্থা এই মুহূর্তে বন্ধ। support@posora.com-এ লিখুন।'
           : 'পাঠানো গেল না। আরেকবার চেষ্টা করুন।';
-      } catch { msg.className = 'msg err'; msg.textContent = 'ইন্টারনেট ধরা যাচ্ছে না।'; }
+      } catch { msg.className = 'msg err'; msg.textContent = 'ইন্টারনেট ধরা যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করুন।'; }
       finally { btn.disabled = false; }
     });
   }
@@ -550,7 +550,7 @@ if (member && plan && child) {
           : data.error === 'expired' ? 'কোডের সময় পেরিয়ে গেছে। নতুন একটা চান।'
           : data.error === 'throttled' ? 'একটু জিরিয়ে আবার চেষ্টা করুন।'
           : 'কোডটা মিলল না। আরেকবার দেখুন।';
-      } catch { cmsg.className = 'msg err'; cmsg.textContent = 'ইন্টারনেট ধরা যাচ্ছে না।'; }
+      } catch { cmsg.className = 'msg err'; cmsg.textContent = 'ইন্টারনেট ধরা যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করুন।'; }
       finally { cbtn.disabled = false; }
     });
   }
@@ -581,7 +581,7 @@ if (member && plan && child) {
           : data.error === 'weak' ? 'পাসওয়ার্ডটা অন্তত ১০ অক্ষরের হোক।'
           : data.error === 'signed-out' ? 'ঢোকা অবস্থাটা শেষ হয়ে গেছে। পাতাটা আবার খুলুন।'
           : 'রাখা গেল না। আরেকবার চেষ্টা করুন।';
-      } catch { msg.className = 'msg err'; msg.textContent = 'ইন্টারনেট ধরা যাচ্ছে না।'; }
+      } catch { msg.className = 'msg err'; msg.textContent = 'ইন্টারনেট ধরা যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করুন।'; }
       finally { btn.disabled = false; }
     });
   }
@@ -598,22 +598,22 @@ if (member && plan && child) {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-act]'); if (!b) return;
     const li = b.closest<HTMLElement>('.kid')!, id = li.dataset.id!, act = b.dataset.act;
     const name = li.querySelector('.pick')!.textContent!.trim();
-    if (act === 'select') { const r = await call({ op: 'select', id }); if (r.ok) location.reload(); else fail('বাছা গেল না।'); }
+    if (act === 'select') { const r = await call({ op: 'select', id }); if (r.ok) location.reload(); else fail('বাছা গেল না। আরেকবার চেষ্টা করুন।'); }
     if (act === 'remove') {
       if (!confirm(`${name}-কে সরাবেন? তার সব হিসাব মুছে যাবে।`)) return;
-      const r = await call({ op: 'remove', id }); if (r.ok) location.reload(); else fail('সরানো গেল না।');
+      const r = await call({ op: 'remove', id }); if (r.ok) location.reload(); else fail('সরানো গেল না। আরেকবার চেষ্টা করুন।');
     }
     if (act === 'rename') {
       const nick = prompt('নতুন ডাকনাম', name); if (!nick) return;
       const level = (li.querySelector('select') as HTMLSelectElement).value;
-      const r = await call({ op: 'update', id, nickname: nick, level }); if (r.ok) location.reload(); else fail('নাম বদলানো গেল না।');
+      const r = await call({ op: 'update', id, nickname: nick, level }); if (r.ok) location.reload(); else fail('নাম বদলানো গেল না। আরেকবার চেষ্টা করুন।');
     }
   });
   kids?.addEventListener('change', async (e) => {
     const s = (e.target as HTMLElement).closest<HTMLSelectElement>('select[data-act="level"]'); if (!s) return;
     const li = s.closest<HTMLElement>('.kid')!;
     const r = await call({ op: 'update', id: li.dataset.id, nickname: li.querySelector('.pick')!.textContent!.trim(), level: s.value });
-    if (!r.ok) fail('গভীরতা বদলানো গেল না।');
+    if (!r.ok) fail('গভীরতা বদলানো গেল না। আরেকবার চেষ্টা করুন।');
     else if (kmsg) { kmsg.className = 'msg ok'; kmsg.textContent = 'গভীরতা বদলে গেছে।'; }
   });
 
@@ -623,6 +623,6 @@ if (member && plan && child) {
     const fd = new FormData(kform);
     const r = await call({ op: 'add', nickname: String(fd.get('nickname') ?? ''), level: String(fd.get('level') ?? 'l1') });
     if (r.ok) location.reload();
-    else fail(r.error === 'full' ? 'ছয়জনের বেশি যোগ করা যায় না।' : r.error === 'invalid' ? 'একটা ডাকনাম লিখুন।' : 'যোগ করা গেল না।');
+    else fail(r.error === 'full' ? 'ছয়জনের বেশি যোগ করা যায় না।' : r.error === 'invalid' ? 'একটা ডাকনাম লিখুন।' : 'যোগ করা গেল না। আরেকবার চেষ্টা করুন।');
   });
 </script>

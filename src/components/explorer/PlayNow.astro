@@ -43,7 +43,7 @@ const first = picks[0]!;
       root.querySelectorAll<HTMLButtonElement>('.pn-picks button').forEach((b) => { const on = +b.dataset.j! === n; b.setAttribute('aria-pressed', String(on)); if (on && st) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
       more.href = p.href; more.textContent = `${p.wn} ভুবনে এমন আরও আছে →`;
       try { const s = await boot(); const ok = await s.show({ world: p.w, cat: p.c, catName: p.cn, name: p.n, index: n, total: picks.length }); if (!ok) root.hidden = true; }
-      catch (error) { st = null; console.error('[Posora 3D] play-now stage failed', error); stageEl.querySelector('.ist-busy')!.textContent = 'থ্রিডি মডেলটা এই যন্ত্রে খোলা যায়নি।'; }
+      catch (error) { st = null; console.error('[Posora 3D] play-now stage failed', error); stageEl.querySelector('.ist-busy')!.textContent = 'থ্রিডি মডেলটা এই যন্ত্রে খোলা যায়নি। পাতাটা একবার নতুন করে লোড করে দেখো।'; }
     }
     root.querySelector('.pn-picks')?.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button'); if (b) void open(+b.dataset.j!); });
     new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { o.disconnect(); const go = () => void open(0); if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 300); } }, { rootMargin: '150px' }).observe(root);

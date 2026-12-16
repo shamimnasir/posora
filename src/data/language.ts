@@ -44,7 +44,7 @@ export const consonants: Letter[] = [
   { ch: 'ব', name: 'ব', roman: 'bô', word: 'বই', emoji: '📖' },
   { ch: 'ভ', name: 'ভ', roman: 'bhô', word: 'ভালুক', emoji: '🐻' },
   { ch: 'ম', name: 'ম', roman: 'mô', word: 'মাছ', emoji: '🐟' },
-  { ch: 'য', name: 'অন্তঃস্থ য', roman: 'jô', word: 'যাদু', emoji: '🪄' },
+  { ch: 'য', name: 'অন্তঃস্থ য', roman: 'jô', word: 'যব', emoji: '🌾' },
   { ch: 'র', name: 'র', roman: 'rô', word: 'রকেট', emoji: '🚀' },
   { ch: 'ল', name: 'ল', roman: 'lô', word: 'লাউ', emoji: '🥒' },
   { ch: 'শ', name: 'তালব্য শ', roman: 'shô', word: 'শাপলা', emoji: '🪷' },
@@ -85,7 +85,7 @@ export const folas: Fola[] = [
 ];
 
 export const conjuncts: Conjunct[] = [
-  { ch: 'ক্ষ', parts: ['ক', 'ষ'], word: 'ক্ষেত', emoji: '🌾' },
+  { ch: 'ক্ষ', parts: ['ক', 'ষ'], word: 'ক্ষীর', emoji: '🍮' },
   { ch: 'জ্ঞ', parts: ['জ', 'ঞ'], word: 'জ্ঞান', emoji: '🧠' },
   { ch: 'ঙ্গ', parts: ['ঙ', 'গ'], word: 'বঙ্গ', emoji: '🇧🇩' },
   { ch: 'ঙ্ক', parts: ['ঙ', 'ক'], word: 'অঙ্ক', emoji: '🔢' },

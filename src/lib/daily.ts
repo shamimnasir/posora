@@ -71,7 +71,7 @@ export type GoalPart = { id: string; label: string; hint: string; done: boolean;
  */
 export function goalParts(items: number, done: readonly string[]): GoalPart[] {
   return [
-    { id: 'new', label: 'তিনটি নতুন জিনিস', hint: 'যেকোনো ভুবনে তিনটি নতুন আইটেম খুলে দেখো', done: items >= GOAL_NEW_ITEMS, n: Math.min(items, GOAL_NEW_ITEMS), of: GOAL_NEW_ITEMS },
+    { id: 'new', label: 'তিনটি নতুন জিনিস', hint: 'যেকোনো ভুবনে তিনটি নতুন জিনিস খুলে দেখো', done: items >= GOAL_NEW_ITEMS, n: Math.min(items, GOAL_NEW_ITEMS), of: GOAL_NEW_ITEMS },
     { id: 'quiz', label: 'আজকের পরখ', hint: 'পাঁচটা প্রশ্ন, রোজ নতুন', done: done.includes('quiz'), n: done.includes('quiz') ? 1 : 0, of: 1 },
     { id: 'play', label: 'একটা খেলা', hint: 'একটা মিশন, খোঁজার খেলা বা কোনটা আলাদা', done: done.includes('play'), n: done.includes('play') ? 1 : 0, of: 1 },
   ];

@@ -59,11 +59,11 @@ const pages = sheets.length * 2;
         <h1>{w.bn} ভুবনের পুরো প্যাক</h1>
         <p class="lede">
           {bn(sheets.length)}টি বিভাগ, {bn(blanks)}টি শূন্যস্থান আর {bn(matches)}টি মিলানো - সব একসঙ্গে।
-          একবার ছাপাও চাপলে প্রায় {bn(pages)} পাতা বেরোবে: আগে সব অনুশীলনী, তারপর সব উত্তরপত্র।
+          একবার ছাপুন চাপলে প্রায় {bn(pages)} পাতা বেরোবে: আগে সব অনুশীলনী, তারপর সব উত্তরপত্র।
           উত্তরপত্রগুলো শেষে রাখা হয়েছে যাতে সেগুলো আলাদা করে সরিয়ে রাখা যায়।
         </p>
       </div>
-      {unlocked && <button type="button" class="btn btn-primary" id="print">পুরো প্যাক ছাপাও</button>}
+      {unlocked && <button type="button" class="btn btn-primary" id="print">পুরো প্যাক ছাপুন</button>}
     </header>
 
     {unlocked && (
@@ -125,8 +125,8 @@ const pages = sheets.length * 2;
       </>
     ) : (
       <section class="card gate no-print">
-        <p class="eyebrow">পসরা সদস্যপদ</p>
-        <h2>পুরো প্যাকটা বার্ষিক সদস্যপদের সঙ্গে আসে</h2>
+        <p class="eyebrow">পসরা পরিবার</p>
+        <h2>পুরো প্যাকটা পরিবার প্ল্যানের সঙ্গে আসে</h2>
         <p>
           {w.bn} ভুবনের {bn(sheets.length)}টি বিভাগের অনুশীলনী, {bn(blanks)}টি শূন্যস্থান আর
           {' '}{bn(matches)}টি মিলানো, উত্তরপত্র সহ - এক চাপে {bn(pages)} পাতা। এই ভুবনের পড়া আর
@@ -134,10 +134,10 @@ const pages = sheets.length * 2;
         </p>
         <div class="acts">
           <a class="btn btn-primary" href="/family/">পরিবার প্ল্যান দেখুন →</a>
-          {!member && <a class="btn" href="/account/">আগেই সদস্য? ঢোকো</a>}
+          {!member && <a class="btn" href="/account/">আগেই সদস্য? ঢুকুন</a>}
           <a class="btn" href="/printables/">ফ্রি ছাপার শিটগুলো</a>
         </div>
-        <p class="fine">এটি বার্ষিক সদস্যপদের অনুশীলনী। ১১টি বিষয়ের এককালীন ডাউনলোড বান্ডলটি আলাদা পণ্য; <a href="/digital-pack/">তার ভেতরের নমুনা দেখুন</a>।</p>
+        <p class="fine">এটি পরিবার প্ল্যানের অনুশীলনী। ১১টি ভুবনের এককালীন ডাউনলোড বান্ডলটি আলাদা পণ্য; <a href="/digital-pack/">তার ভেতরের নমুনা দেখুন</a>।</p>
       </section>
     )}
   </div>

@@ -99,31 +99,34 @@ for (const pack of data.packs) {
     await preview(r.page, r.toc['ws-0'] ?? 3, 'math-worksheet');
     await preview(r.page, r.toc['sp-shop'] ?? 3, 'math-bonus');
   }
+  if (pack.slug === 'life-science') await preview(r.page, r.toc['cl-0'] ?? 5, 'colouring');
   await r.page.close();
   // Pages a child writes on: worksheets, quizzes, the world's special pages and the missions.
   const work = new Set();
   doc.sections.forEach((sec, i) => {
-    if (!/^(ws|qz|sp|ms|pm)-/.test(sec.id)) return;
+    if (!/^(ws|qz|sp|ms|pm|cl|wz)-/.test(sec.id)) return;
     const a = r.toc[sec.id];
     const next = doc.sections.slice(i + 1).find((x) => r.toc[x.id]);
     const b = next ? (next.flow ? r.toc[next.id] : r.toc[next.id] - 1) : r.pages;
     for (let pg = a; pg <= Math.max(a, b); pg++) work.add(pg);
   });
   files.push({ slug: pack.slug, file: `${pack.slug}.pdf`, title: pack.title, kind: 'world', pages: r.pages, workPages: work.size, bytes: r.bytes.length, sha256: sha(r.bytes) });
-  console.log(`${pack.slug}.pdf  ${r.pages} pages (${work.size} work pages)  ${(r.bytes.length / 1024).toFixed(0)} KB`);
+  const kinds = (k) => doc.sections.filter((x) => x.id.startsWith(`${k}-`)).length;
+  console.log(`${pack.slug}.pdf  ${r.pages} pages (${work.size} work pages, ${kinds('cl')} colouring, ${kinds('wz')} word searches)  ${(r.bytes.length / 1024).toFixed(0)} KB`);
 }
 
 /* 3. bundle-wide guides and extras */
 const guides = [
+  { slug: 'wall-charts', title: 'দেয়াল-চার্ট', kind: 'extra', make: () => buildWallCharts(data), preview: 'wall-chart', previewPage: 8 },
   { slug: 'start-here', title: 'শুরু করার গাইড', kind: 'guide', make: () => buildStartHere(data, packInfo), preview: 'math-guide', previewPage: 3 },
   { slug: '30-day-plan', title: '৩০ দিনের পরিকল্পনা', kind: 'guide', make: () => buildPlan(data, packInfo) },
   { slug: 'certificates', title: 'সনদপত্র', kind: 'extra', make: () => buildCertificates(data, packInfo) },
-  { slug: 'wall-charts', title: 'দেয়াল-চার্ট', kind: 'extra', make: () => buildWallCharts(data) },
 ];
 for (const g of guides) {
   if (!want(g.slug)) continue;
   const r = await renderPdf(g.slug, g.make());
   if (g.preview) await preview(r.page, g.previewPage, g.preview);
+  if (g.slug === 'wall-charts') packInfo.wallPages = r.pages;
   await r.page.close();
   files.push({ slug: g.slug, file: `${g.slug}.pdf`, title: g.title, kind: g.kind, pages: r.pages, bytes: r.bytes.length, sha256: sha(r.bytes) });
   console.log(`${g.slug}.pdf  ${r.pages} pages  ${(r.bytes.length / 1024).toFixed(0)} KB`);

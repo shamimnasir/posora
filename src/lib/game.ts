@@ -37,10 +37,10 @@ export type Award = {
   near(c: AwardCtx): AwardNear;
 };
 export const AWARDS: Award[] = [
-  { id: 'first', name: 'প্রথম আবিষ্কার', desc: 'একটা আইটেম খুলে দেখা', emoji: '🔦', test: (c) => c.seen >= 1, near: (c) => ({ have: c.seen, need: 1, unit: 'টা' }) },
-  { id: 'ten', name: 'দশে দশ', desc: '১০টি আইটেম খুলে দেখা', emoji: '🔟', test: (c) => c.seen >= 10, near: (c) => ({ have: c.seen, need: 10, unit: 'টা' }) },
-  { id: 'cat', name: 'একটা বিভাগ সম্পূর্ণ', desc: 'একটা বিভাগের সব আইটেম দেখা', emoji: '🧩', test: (c) => c.catsDone >= 1, near: (c) => ({ have: c.catsDone, need: 1, unit: 'বিভাগ' }) },
-  { id: 'half', name: 'অর্ধেক পথ', desc: 'ভুবনের অর্ধেক আইটেম দেখা', emoji: '🌗', test: (c) => c.total > 0 && c.seen * 2 >= c.total, near: (c) => ({ have: c.seen, need: Math.ceil(c.total / 2), unit: 'টা' }) },
+  { id: 'first', name: 'প্রথম আবিষ্কার', desc: 'একটা জিনিস খুলে দেখা', emoji: '🔦', test: (c) => c.seen >= 1, near: (c) => ({ have: c.seen, need: 1, unit: 'টা' }) },
+  { id: 'ten', name: 'দশে দশ', desc: '১০টি জিনিস খুলে দেখা', emoji: '🔟', test: (c) => c.seen >= 10, near: (c) => ({ have: c.seen, need: 10, unit: 'টা' }) },
+  { id: 'cat', name: 'একটা বিভাগ সম্পূর্ণ', desc: 'একটা বিভাগের সব জিনিস দেখা', emoji: '🧩', test: (c) => c.catsDone >= 1, near: (c) => ({ have: c.catsDone, need: 1, unit: 'বিভাগ' }) },
+  { id: 'half', name: 'অর্ধেক পথ', desc: 'ভুবনের অর্ধেক জিনিস দেখা', emoji: '🌗', test: (c) => c.total > 0 && c.seen * 2 >= c.total, near: (c) => ({ have: c.seen, need: Math.ceil(c.total / 2), unit: 'টা' }) },
   { id: 'world', name: 'পুরো ভুবন', desc: 'এই ভুবনের সবকিছু দেখা', emoji: '🏆', test: (c) => c.total > 0 && c.seen >= c.total, near: (c) => ({ have: c.seen, need: c.total, unit: 'টা' }) },
   { id: 'play', name: 'হাতে-কলমে', desc: 'মডেল ঘুরিয়ে বা স্লাইডার টেনে দেখা', emoji: '🎛', test: (c) => c.played, near: (c) => ({ have: c.played ? 1 : 0, need: 1, unit: 'বার' }) },
   { id: 'quest', name: 'খোঁজার খেলা', desc: 'একটা খোঁজার খেলা শেষ করা', emoji: '🎯', test: (c) => c.questsDone >= 1, near: (c) => ({ have: c.questsDone, need: 1, unit: 'খেলা' }) },

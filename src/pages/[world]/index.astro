@@ -149,8 +149,8 @@ const seedRecords = (() => {
 })();
 
 const shade = (i: number) => `color-mix(in oklab, ${w.hue} ${96 - (i % 6) * 9}%, #8894a8)`;
-const LEVELS = [['l1', 'ছোট', '৫–৮'], ['l2', 'মাঝারি', '৯–১২'], ['l3', 'বড়', '১৩+']] as const;
-const GMETRICS = [['items', 'আইটেম সংখ্যা'], ['time', 'পড়ার সময়'], ['read', 'তুমি যত দেখেছ']] as const;
+const LEVELS = [['l1', 'ছোট', '৫-৮'], ['l2', 'মাঝারি', '৯-১২'], ['l3', 'বড়', '১৩+']] as const;
+const GMETRICS = [['items', 'জিনিসের সংখ্যা'], ['time', 'পড়ার সময়'], ['read', 'তুমি যত দেখেছ']] as const;
 // Sideways links between worlds, so every world is two clicks from every
 // other one rather than only reachable back through the home page.
 const otherWorlds = (await getWorlds()).filter((o) => o.slug !== w.slug);
@@ -201,7 +201,7 @@ const schema = [
   },
 ];
 ---
-<Base title={w.bn} description={`${w.tag} - ${worldIntro}`} hue={w.hue} bare schema={schema} crumbs={[{ name: 'পসরা', url: 'https://posora.com/' }]}>
+<Base title={`${w.bn}: ছোটদের জন্য থ্রিডি মডেল, পাঠ ও খেলা`} description={`${w.tag} - ${worldIntro}`} hue={w.hue} bare schema={schema} crumbs={[{ name: 'পসরা', url: 'https://posora.com/' }]}>
   <div class="wrap page" id="world" data-slug={w.slug} data-total={total} data-child={child?.id} data-plan={plan ? '1' : '0'}>
     <p class="crumbs"><a href="/#worlds">ভুবন</a> <span>/</span> {w.bn}</p>
 
@@ -212,7 +212,7 @@ const schema = [
           {w.cats.map((c, i) => (
             <button type="button" data-i={i} aria-current={i === 0 ? 'true' : undefined} style={`--o:${shade(i)}`}>
               <span class="rorb" aria-hidden="true">{catEmoji(w.slug, c.n)}</span>
-              <span class="rt"><span class="nm">{c.n}</span><span class="tg">{bn(c.items.length)} আইটেম</span></span>
+              <span class="rt"><span class="nm">{c.n}</span><span class="tg">{bn(c.items.length)}টি জিনিস</span></span>
               <span class="no lbl">{pad2(i + 1)}</span>
             </button>
           ))}
@@ -229,7 +229,7 @@ const schema = [
             </div>
             <div class="chips top-chips">
               <span class="pill">{bn(w.cats.length)} বিভাগ</span>
-              <span class="pill">{bn(total)} আইটেম</span>
+              <span class="pill">{bn(total)}টি জিনিস</span>
               <span class="pill">বয়স {w.age}</span>
             </div>
           </header>
@@ -296,7 +296,7 @@ const schema = [
               <div class="qres-card">
                 <p class="lbl">খোঁজার খেলা শেষ</p>
                 <p class="q-stars" id="q-stars" aria-label="তারা">★★★</p>
-                <h3 id="q-head">দারুণ!</h3>
+                <p class="q-head" id="q-head" role="heading" aria-level="2">দারুণ!</p>
                 <p class="q-sum" id="q-sum"></p>
                 <div class="q-btns">
                   <button type="button" id="q-again">আবার খেলো</button>
@@ -398,7 +398,7 @@ const schema = [
               text cannot drift into two different lessons. */}
           <section class="explode-note" id="explode-note" hidden aria-live="polite" aria-labelledby="explode-note-title">
             <p class="lbl">খুলে দেখার সূত্র</p>
-            <h3 id="explode-note-title"></h3>
+            <p class="explode-note-title" id="explode-note-title"></p>
             <p id="explode-note-copy"></p>
             <p class="explode-note-fun"><span class="lbl">মজার তথ্য</span><span id="explode-note-fun"></span></p>
             <button type="button" id="explode-note-return">পুরো মডেলে ফেরো</button>
@@ -637,7 +637,7 @@ const schema = [
           <div class="spec">
             <div class="row"><span class="k">কোন বয়সের জন্য</span><span class="v">{w.age}</span></div>
             <div class="row"><span class="k">বিভাগ</span><span class="v">{bn(w.cats.length)}</span></div>
-            <div class="row"><span class="k">শেখার আইটেম</span><span class="v">{bn(total)}</span></div>
+            <div class="row"><span class="k">শেখার জিনিস</span><span class="v">{bn(total)}</span></div>
             <div class="row"><span class="k">আগে কী জানা দরকার</span><span class="v">{w.dep}</span></div>
             <div class="row"><span class="k">তুমি দেখেছ</span><span class="v" id="spec-read">০</span><span class="meter"><i id="spec-meter"></i></span></div>
           </div>
@@ -705,7 +705,7 @@ const schema = [
               ))}
             </div>
           ) : c.lab ? (
-            <p class="index-note">এই বিভাগের প্রতিটি আইটেম আলাদা একটা চালু টুল: {c.items.map(label).join(', ')}। <a href={c.lab}>{c.n} টুলে যাও →</a></p>
+            <p class="index-note">এই বিভাগের প্রতিটি জিনিস আলাদা একটা চালু টুল: {c.items.map(label).join(', ')}। <a href={c.lab}>{c.n} টুলে যাও →</a></p>
           ) : (
             <p class="index-note">এই বিভাগের লেখা এখনও তৈরি হয়নি। বিষয়গুলো হলো {c.items.map(label).join(', ')}।</p>
           )}
@@ -823,7 +823,7 @@ const schema = [
   .qres-card { text-align: center; padding: 1.3rem 1.5rem 1.2rem; border-radius: 20px; background: var(--panel); border: 2px solid var(--brand); box-shadow: 6px 6px 0 var(--pink),var(--shadow-lg, 0 20px 50px rgba(0,0,0,.4)); max-width: 92%; width: 380px; animation: pop 0.45s cubic-bezier(.2,.9,.3,1.3); }
   @keyframes pop { from { transform: scale(0.7); opacity: 0; } to { transform: none; opacity: 1; } }
   .q-stars { font-size: 34px; letter-spacing: 0.1em; color: var(--sun); line-height: 1.1; margin-top: 0.3rem; }
-  .qres-card h3 { font-size: 1.5rem; font-weight: 800; margin-top: 0.2rem; }
+  .qres-card .q-head { font-size: 1.5rem; font-weight: 800; margin-top: 0.2rem; }
   .q-sum { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin-top: 0.4rem; }
   .q-btns { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 0.9rem; }
   .q-btns button { font-size: 13px; font-weight: 700; padding: 0.55rem 0.9rem; border-radius: 11px; border: 2px solid #070b2c; background: #f5f3ff; color: #172033; box-shadow: 3px 3px 0 #070b2c; transition: transform 0.15s ease,box-shadow .15s ease; }
@@ -928,7 +928,7 @@ const schema = [
   .food-detail-note button[hidden] { display: none; }
   .explode-note { position: relative; z-index: 3; max-width: 68ch; margin: 0.55rem 0.9rem 0; padding: 0.8rem 0.9rem; border: 1px solid color-mix(in oklab, var(--w) 45%, var(--line)); border-left: 4px solid var(--w); border-radius: 0 14px 14px 0; background: color-mix(in oklab, var(--panel) 88%, var(--w)); box-shadow: 0 10px 22px color-mix(in oklab, #061022 22%, transparent); color: var(--ink-2); }
   .explode-note[hidden] { display: none; }
-  .explode-note h3 { margin: 0.15rem 0 0.28rem; color: var(--ink); font-size: clamp(16px, 1.55vw, 20px); }
+  .explode-note .explode-note-title { font-family: var(--font-display); font-weight: 800; margin: 0.15rem 0 0.28rem; color: var(--ink); font-size: clamp(16px, 1.55vw, 20px); }
   .explode-note p { margin: 0; font-size: 14px; line-height: 1.6; }
   .explode-note-fun { display: flex; gap: 0.45rem; margin-top: 0.5rem !important; padding-top: 0.48rem; border-top: 1px solid color-mix(in oklab, var(--line) 72%, transparent); color: var(--ink-2); }
   .explode-note-fun .lbl { flex: none; color: var(--w); }
@@ -1650,7 +1650,7 @@ const schema = [
     const loading = root.querySelector<HTMLElement>('#hero-loading');
     if (loading) {
       loading.replaceChildren();
-      const title = document.createElement('p'); title.textContent = 'এই ফোনে থ্রিডি দৃশ্যটি খোলা যায়নি।';
+      const title = document.createElement('p'); title.textContent = 'এই যন্ত্রে থ্রিডি দৃশ্যটি খোলা যায়নি।';
       const help = document.createElement('p'); help.textContent = 'নিচের বিষয়ের নাম চাপলে একই পাঠ, মজার তথ্য আর হাতে-কলমে কাজ পাওয়া যাবে।';
       const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = 'আবার চেষ্টা করো';
       retry.addEventListener('click', () => {
@@ -2192,13 +2192,13 @@ const schema = [
     sayBtn.hidden = true;
     if (c.lab) {
       itemName.hidden = false; itemName.textContent = c.n;
-      itemText.textContent = 'এই বিভাগের প্রতিটি আইটেম আলাদা একটা চালু টুল - পড়ার বদলে সরাসরি নেড়েচেড়ে দেখা যায়।';
+      itemText.textContent = 'এই বিভাগের প্রতিটি জিনিস আলাদা একটা চালু টুল - পড়ার বদলে সরাসরি নেড়েচেড়ে দেখা যায়।';
       labNote.hidden = false;
       labNote.innerHTML = `<a href="${c.lab}">${c.n} টুলে যাও →</a>`;
       return;
     }
     itemName.hidden = true;
-    itemText.textContent = 'এই বিভাগের লেখা এখনও তৈরি হয়নি। নিচের তালিকায় ★ চেপে বলে দাও কোনটা আগে বানাবো - তোমার ভোট আমাদের কাছে জমা থাকবে।';
+    itemText.textContent = 'এই বিভাগের লেখা এখনও তৈরি হয়নি। নিচের তালিকায় ★ চেপে রেখে দাও কোনটা আগে পড়তে চাও। তালিকাটা এই ব্রাউজারেই থাকে।';
     labNote.hidden = true;
   }
   seg.forEach((b) => b.addEventListener('click', () => {
@@ -2241,7 +2241,7 @@ const schema = [
       }));
       return;
     }
-    $('#items-h-s').textContent = 'এখনও লেখা হয়নি - ★ চেপে বলো কোনটা আগে বানাবো';
+    $('#items-h-s').textContent = 'এখনও লেখা হয়নি - ★ চেপে তোমার তালিকায় রাখো';
     chips.replaceChildren(...c.items.map((it) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'chip'; b.dataset.key = `${slug}:${c.n}:${it}`;
@@ -2286,7 +2286,7 @@ const schema = [
       out.classList.toggle('none', v === 0);
     });
     $('#gcap').textContent =
-      id === 'items' ? 'প্রতিটি বারের লম্বা সরাসরি ওই বিভাগের আইটেম সংখ্যার অনুপাতে আঁকা।'
+      id === 'items' ? 'প্রতিটি বারের দৈর্ঘ্য সরাসরি ওই বিভাগের জিনিসের সংখ্যার অনুপাতে আঁকা।'
       : id === 'time' ? 'তিনটি গভীরতার পুরো লেখা মিলিয়ে আনুমানিক সময়, মিনিটে ৬০০ অক্ষর পড়ার হিসাবে। এটা আন্দাজ, মাপা সময় নয়।'
       : 'বার যত লম্বা, ওই বিভাগের তত বেশি অংশ তুমি খুলে দেখেছ। হিসাবটা শুধু এই ব্রাউজারে জমা থাকে, আমাদের কাছে আসে না।';
   }
@@ -2365,8 +2365,8 @@ const schema = [
     $('#prog-line').textContent = done === 0
       ? 'এই ভুবনে তোমার যাত্রা সবে শুরু।'
       : done === TOTAL
-        ? `পুরো ${cats.length === 1 ? 'বিভাগ' : 'ভুবন'} শেষ! ${bn(TOTAL)}টি আইটেমই খুলে দেখা হয়ে গেছে।`
-        : `তুমি ${bn(done)} / ${bn(TOTAL)} আইটেম খুলে দেখেছ, বাকি আছে ${bn(TOTAL - done)}টি।`;
+        ? `পুরো ${cats.length === 1 ? 'বিভাগ' : 'ভুবন'} শেষ! ${bn(TOTAL)}টি জিনিসই খুলে দেখা হয়ে গেছে।`
+        : `তুমি ${bn(done)} / ${bn(TOTAL)}টি জিনিস খুলে দেখেছ, বাকি আছে ${bn(TOTAL - done)}টি।`;
     rail.forEach((b, i) => b.classList.toggle('done', readCount(i, seen) === cats[i].items.length));
     $('#cat-prog-n').textContent = bn(readCount(curCat, seen));
     $('#cat-prog').lastChild!.textContent = ` / ${bn(cats[curCat].items.length)} দেখা`;
@@ -2540,7 +2540,7 @@ const schema = [
       chip.setAttribute('aria-pressed', String(on));
       if (on && !reduced) chip.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 260 });
     }
-    starToast.textContent = on ? `"${label}" এখন তোমার তালিকায় - আমরা এটাই আগে বানাবো` : `"${label}" তালিকা থেকে সরানো হলো`;
+    starToast.textContent = on ? `"${label}" এখন তোমার তালিকায়` : `"${label}" তালিকা থেকে সরানো হলো`;
     starToast.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => starToast.classList.remove('show'), 2600);

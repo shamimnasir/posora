@@ -195,7 +195,7 @@ export async function requestMagicLink(
       <p style="margin:0 0 14px;font-size:34px;font-weight:800;letter-spacing:.22em;color:#111820;font-family:ui-monospace,Menlo,monospace">${code}</p>
       <p style="margin:0 0 18px;font-size:15px;color:#3c4854">যে পাতায় ইমেইল লিখেছিলেন, সেখানেই এই ছয় সংখ্যা বসিয়ে দিন। ${bn(LINK_MINUTES)} মিনিট কাজ করবে।</p>
       <p style="margin:0 0 8px;font-size:13px;color:#6b7987">অথবা এই বোতামে চাপুন:</p>
-      <p style="margin:0"><a href="${link}" style="display:inline-block;background:#15544c;color:#f4fbf9;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:700;font-size:15px">পসরায় ঢোকো</a></p>
+      <p style="margin:0"><a href="${link}" style="display:inline-block;background:#15544c;color:#f4fbf9;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:700;font-size:15px">পসরায় ঢুকুন</a></p>
     </div>
     <p style="margin:14px 0 0;font-size:12px;color:#6b7987">আপনি যদি এটা না চেয়ে থাকেন, কিছু করতে হবে না - কেউ আপনার অ্যাকাউন্টে ঢুকতে পারবে না।</p>
   </div>

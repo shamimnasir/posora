@@ -35,7 +35,7 @@ const spaceCats = worlds.find((w) => w.slug === 'space')!.cats;
 const written = spaceCats
   .map((c, i) => ({ cat: c, detail: spaceExplorer[i] }))
   .filter((x): x is { cat: typeof spaceCats[number]; detail: NonNullable<typeof x.detail> } => !!x.detail);
-const title = isHub ? 'মহাকাশ' : `${cur.bn} · মহাকাশ`;
+const title = isHub ? 'মহাকাশ: সূর্য, গ্রহ, চাঁদ ও তারার থ্রিডি মডেল' : `${cur.bn} (${cur.en}): মাপ, দিন-রাত ও মজার তথ্য`;
 const description = isHub
   ? `সৌরজগতের ${bn(bodies.length)}টি জগৎ এক পাতায় - সূর্য, আটটি গ্রহ, চাঁদ আর প্লুটো। প্রতিটি ঘোরানো যায়, কাছে গিয়ে দেখা যায়, আর তিন গভীরতায় পড়া যায়।`
   : `${cur.bn} (${cur.en}) - ${cur.tagline}। ${cur.l1}`;
@@ -132,8 +132,8 @@ const schema = [
         <p class="bt-tag">{cur.en} · {cur.tagline}</p>
         <div class="bt-chips">{cur.chips.map((c) => <span class="pill">{c}</span>)}</div>
         <div class="bt-depths">
-          <article><h3>ছোট <small>বয়স ৫–৮</small></h3><p>{cur.l1}</p></article>
-          <article><h3>মাঝারি <small>বয়স ৯–১২</small></h3><p>{cur.l2}</p></article>
+          <article><h3>ছোট <small>বয়স ৫-৮</small></h3><p>{cur.l1}</p></article>
+          <article><h3>মাঝারি <small>বয়স ৯-১২</small></h3><p>{cur.l2}</p></article>
           <article><h3>বড় <small>বয়স ১৩+</small></h3><p>{cur.l3}</p></article>
         </div>
         <p class="bt-fun"><span class="lbl">মজার তথ্য</span>{cur.fun}</p>
