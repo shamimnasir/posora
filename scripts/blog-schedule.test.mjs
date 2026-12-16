@@ -42,7 +42,7 @@ test('an article is hidden before its day and shown from its day on', () => {
 test('the calendar is sane: no typo years, nothing in the far future', () => {
   for (const day of days) {
     assert.match(day, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(day >= '2026-12-16' && day <= '2027-06-30', `suspicious date ${day}`);
+    assert.ok(day >= '2026-12-16' && day <= '2027-12-31', `suspicious date ${day}`);
   }
 });
 

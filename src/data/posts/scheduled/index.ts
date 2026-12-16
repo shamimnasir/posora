@@ -14,6 +14,13 @@ import b2LifeFood from './b2-life-food';
 import b2Math from './b2-math';
 import b2MoneySocial from './b2-money-social';
 import b2Language from './b2-language';
+import b3PhysicsSpace from './b3-physics-space';
+import b3ChemistryDiscovery from './b3-chemistry-discovery';
+import b3LifeFood from './b3-life-food';
+import b3NatureMath from './b3-nature-math';
+import b3Money from './b3-money';
+import b3Language from './b3-language';
+import b3Social from './b3-social';
 
 /**
  * The publishing calendar for the articles written from the 2026-12-16 gap
@@ -101,10 +108,49 @@ export const SCHEDULE: Record<string, string> = {
   'fridge-e-khabar-rakhar-niyom': '2027-05-25',
   'saint-martin-probal-dwip': '2027-05-27',
   'abdullah-al-muti-biggan-lekhok': '2027-05-30',
+  // Third batch, written the same day, continuing after 30 May 2027.
+  'bangla-borno-koyti-sorborno-byanjonborno': '2027-06-01',
+  'bol-kake-bole-prokarbhed': '2027-06-03',
+  'megher-dhoron-koto-prokar': '2027-06-06',
+  'budget-kibhabe-korben-khoroch-khata': '2027-06-08',
+  'krishnochura-hijol-bangladesher-gach': '2027-06-10',
+  'saban-kibhabe-moyla-tole': '2027-06-13',
+  'chande-prothom-manush-apollo-artemis': '2027-06-15',
+  'magic-square-jadu-borgo': '2027-06-17',
+  'shishur-rag-niyontron-koushol': '2027-06-20',
+  'telephone-ke-abishkar-koren': '2027-06-22',
+  'dine-koybar-khabe-shishu': '2027-06-24',
+  'uddokta-kake-bole-byabsa-shuru': '2027-06-27',
+  'alo-sorolrekhay-chole-chaya': '2027-06-29',
+  'tornado-o-ghurnijhor-parthokko': '2027-07-01',
+  'moricha-keno-dhore-protirodh': '2027-07-04',
+  'hater-lekha-sundor-korar-upay': '2027-07-06',
+  'bij-kibhabe-chorae': '2027-07-08',
+  'kritrim-upogroho-ki': '2027-07-11',
+  'pie-chart-lekhochitro-akar-niyom': '2027-07-13',
+  'online-protarona-pin-otp': '2027-07-15',
+  'adab-kayda-shishuke-shekhano': '2027-07-18',
+  'bashpiyo-engine-shilpobiplob': '2027-07-20',
+  'dhan-theke-chal-bhat': '2027-07-22',
+  'modhupur-shalbon': '2027-07-25',
+  'bishuddho-podartho-o-mishron': '2027-07-27',
+  'nazrul-shishutosh-kobita': '2027-07-29',
+  'mecho-bagh-bangladesher-buno-biral': '2027-08-01',
+  'grahanu-bolay-ulka-parthokko': '2027-08-03',
+  'sorol-somikoron-somadhan': '2027-08-05',
+  'takar-note-ke-chape-jal-note': '2027-08-08',
+  'bondhur-sathe-jhogra-mitano': '2027-08-10',
+  'borof-jug-ki': '2027-08-12',
+  'gorom-mosla-elach-darchini': '2027-08-15',
+  'parbotto-chottogram-prokriti': '2027-08-17',
+  'zakat-ki-dan-o-sahajjo': '2027-08-19',
+  'protibondhi-bondhu-ontorbhukti': '2027-08-22',
+  'thankuni-tulsi-nim-oushodhi-gach': '2027-08-24',
 };
 
 const guides: Guide[] = [...physics, ...spaceNature, ...chemistryDiscovery, ...lifeFood, ...math, ...moneySocial, ...language,
-  ...b2Physics, ...b2SpaceNature, ...b2ChemistryDiscovery, ...b2LifeFood, ...b2Math, ...b2MoneySocial, ...b2Language];
+  ...b2Physics, ...b2SpaceNature, ...b2ChemistryDiscovery, ...b2LifeFood, ...b2Math, ...b2MoneySocial, ...b2Language,
+  ...b3PhysicsSpace, ...b3ChemistryDiscovery, ...b3LifeFood, ...b3NatureMath, ...b3Money, ...b3Language, ...b3Social];
 
 for (const guide of guides) {
   if (!SCHEDULE[guide.slug]) throw new Error(`scheduled article without a date: ${guide.slug}`);
