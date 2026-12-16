@@ -28,6 +28,13 @@ import b4FoodSocial from './b4-food-social';
 import b4NatureMoney from './b4-nature-money';
 import b4Math from './b4-math';
 import b4Language from './b4-language';
+import b5Grammar from './b5-grammar';
+import b5Writing from './b5-writing';
+import b5Math from './b5-math';
+import b5Science from './b5-science';
+import b5Life from './b5-life';
+import b5Earth from './b5-earth';
+import b5Health from './b5-health';
 
 /**
  * The publishing calendar for the articles written from the 2026-12-16 gap
@@ -191,12 +198,49 @@ export const SCHEDULE: Record<string, string> = {
   'nokkhotrer-jibonchokro': '2027-11-14',
   'poshak-shilpo-bangladesh': '2027-11-16',
   'likhoner-itihas-lipi': '2027-11-18',
+  'upasorga-kake-bole': '2027-11-21',
+  'kon-kake-bole-koto-prokar': '2027-11-23',
+  'kaj-khomota-shokti': '2027-11-25',
+  'rokter-upadan-o-group': '2027-11-28',
+  'mohadesh-o-mohasagor': '2027-11-30',
+  'dengue-jor-protirodh': '2027-12-02',
+  'prottoy-kake-bole': '2027-12-05',
+  'tribhuj-koto-prokar': '2027-12-07',
+  'chap-kake-bole': '2027-12-09',
+  'kidney-o-rechon-tontro': '2027-12-12',
+  'agneyogiri-keno-ogni-utpat': '2027-12-14',
+  'sap-e-katle-koronio': '2027-12-16',
+  'lingo-porivorton': '2027-12-19',
+  'britto-kake-bole-porimap': '2027-12-21',
+  'torit-probah-ohm-sutro': '2027-12-23',
+  'banger-jiboncokro': '2027-12-26',
+  'sunami-ki-kibhabe-hoy': '2027-12-28',
+  'agune-pora-prathomik-chikitsa': '2027-12-30',
+  'bochon-kake-bole': '2028-01-02',
+  'pythagoras-upapadyo': '2028-01-04',
+  'goti-beg-toron': '2028-01-06',
+  'udbhider-shrenibibhag': '2028-01-09',
+  'bangladesher-prodhan-nodi': '2028-01-11',
+  'shishur-ghum-koto-ghonta': '2028-01-13',
+  'kriyar-kal-koto-prokar': '2028-01-16',
+  'suchok-o-suchoker-niyom': '2028-01-18',
+  'torongo-kake-bole': '2028-01-20',
+  'jojoni-o-rasayonik-songket': '2028-01-23',
+  'mahasthangarh-paharpur': '2028-01-25',
+  'porikkhar-voy-komano': '2028-01-27',
+  'sadhu-o-cholito-vasha': '2028-01-30',
+  'sombhabona-onko': '2028-02-01',
+  'polymer-o-plastic': '2028-02-03',
+  'probad-bakko-ortho': '2028-02-06',
+  'abedonpotro-lekhar-niyom': '2028-02-08',
+  'english-tense-bangla': '2028-02-10',
+  'ekushey-vasha-andolon': '2028-02-13',
 };
 
 const guides: Guide[] = [...physics, ...spaceNature, ...chemistryDiscovery, ...lifeFood, ...math, ...moneySocial, ...language,
   ...b2Physics, ...b2SpaceNature, ...b2ChemistryDiscovery, ...b2LifeFood, ...b2Math, ...b2MoneySocial, ...b2Language,
   ...b3PhysicsSpace, ...b3ChemistryDiscovery, ...b3LifeFood, ...b3NatureMath, ...b3Money, ...b3Language, ...b3Social,
-  ...b4PhysicsSpace, ...b4ChemistryDiscovery, ...b4Life, ...b4FoodSocial, ...b4NatureMoney, ...b4Math, ...b4Language];
+  ...b4PhysicsSpace, ...b4ChemistryDiscovery, ...b4Life, ...b4FoodSocial, ...b4NatureMoney, ...b4Math, ...b4Language, ...b5Grammar, ...b5Writing, ...b5Math, ...b5Science, ...b5Life, ...b5Earth, ...b5Health];
 
 for (const guide of guides) {
   if (!SCHEDULE[guide.slug]) throw new Error(`scheduled article without a date: ${guide.slug}`);
