@@ -21,6 +21,13 @@ import b3NatureMath from './b3-nature-math';
 import b3Money from './b3-money';
 import b3Language from './b3-language';
 import b3Social from './b3-social';
+import b4PhysicsSpace from './b4-physics-space';
+import b4ChemistryDiscovery from './b4-chemistry-discovery';
+import b4Life from './b4-life';
+import b4FoodSocial from './b4-food-social';
+import b4NatureMoney from './b4-nature-money';
+import b4Math from './b4-math';
+import b4Language from './b4-language';
 
 /**
  * The publishing calendar for the articles written from the 2026-12-16 gap
@@ -146,11 +153,50 @@ export const SCHEDULE: Record<string, string> = {
   'zakat-ki-dan-o-sahajjo': '2027-08-19',
   'protibondhi-bondhu-ontorbhukti': '2027-08-22',
   'thankuni-tulsi-nim-oushodhi-gach': '2027-08-24',
+  // Fourth batch: textbook staples and Search Console questions, continuing after 24 August 2027.
+  'sondhi-kake-bole-prokarbhed': '2027-08-26',
+  'jolobayur-upadan-o-niyamok': '2027-08-29',
+  'losagu-gosagu-nirnoy': '2027-08-31',
+  'rasayonik-bikriya-kake-bole': '2027-09-02',
+  'fuler-ongsho-o-poragayon': '2027-09-05',
+  'tapmatrar-skel-celsius-fahrenheit': '2027-09-07',
+  'khaddyer-choy-upadan-vitamin': '2027-09-09',
+  'joar-bhata-keno-hoy': '2027-09-12',
+  'somas-kake-bole-koto-prokar': '2027-09-14',
+  'sonchoy-o-bilombito-tripti': '2027-09-16',
+  'shwason-tontro-o-fusfus': '2027-09-19',
+  'oikik-niyom-onko': '2027-09-21',
+  'jagadish-chandra-bose-biggani': '2027-09-23',
+  'okkhangsho-o-draghimangsho': '2027-09-26',
+  'shishur-screen-time-nirapod-internet': '2027-09-28',
+  'karok-o-bibhokti': '2027-09-30',
+  'mostishko-o-snayutontro': '2027-10-03',
+  'golio-dorpon-otol-uttol': '2027-10-05',
+  'tika-kibhabe-kaj-kore': '2027-10-07',
+  'bima-ki-kibhabe-kaj-kore': '2027-10-10',
+  'onupat-o-somanupat': '2027-10-12',
+  'shila-koto-prokar': '2027-10-14',
+  'bagdhara-ortho-o-bakko-gothon': '2027-10-17',
+  'pani-bishuddhokoron-arsenic': '2027-10-19',
+  'ponchoindriyo-kibhabe-kaj-kore': '2027-10-21',
+  'surjo-ki-diye-toiri': '2027-10-24',
+  'bibhajjotar-niyom': '2027-10-26',
+  'shishu-mittha-bolle-koronio': '2027-10-28',
+  'ek-kothay-prokash': '2027-10-31',
+  'bangladesher-bibhag-o-jela': '2027-11-02',
+  'virus-o-bacteria-parthokko': '2027-11-04',
+  'rannay-pushti-nosto-hoy-keno': '2027-11-07',
+  'bidyut-balb-ke-abishkar-koren': '2027-11-09',
+  'biporit-shobdo-talika': '2027-11-11',
+  'nokkhotrer-jibonchokro': '2027-11-14',
+  'poshak-shilpo-bangladesh': '2027-11-16',
+  'likhoner-itihas-lipi': '2027-11-18',
 };
 
 const guides: Guide[] = [...physics, ...spaceNature, ...chemistryDiscovery, ...lifeFood, ...math, ...moneySocial, ...language,
   ...b2Physics, ...b2SpaceNature, ...b2ChemistryDiscovery, ...b2LifeFood, ...b2Math, ...b2MoneySocial, ...b2Language,
-  ...b3PhysicsSpace, ...b3ChemistryDiscovery, ...b3LifeFood, ...b3NatureMath, ...b3Money, ...b3Language, ...b3Social];
+  ...b3PhysicsSpace, ...b3ChemistryDiscovery, ...b3LifeFood, ...b3NatureMath, ...b3Money, ...b3Language, ...b3Social,
+  ...b4PhysicsSpace, ...b4ChemistryDiscovery, ...b4Life, ...b4FoodSocial, ...b4NatureMoney, ...b4Math, ...b4Language];
 
 for (const guide of guides) {
   if (!SCHEDULE[guide.slug]) throw new Error(`scheduled article without a date: ${guide.slug}`);
