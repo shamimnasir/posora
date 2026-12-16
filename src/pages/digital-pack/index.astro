@@ -222,15 +222,15 @@ if (checkoutLive) schema.push({
 </script>
 
 <style>
-  .page { overflow-x: clip; padding-block: 1rem 4rem; display: flex; flex-direction: column; gap: 3rem; }
+  .page { padding-block: 1rem 4rem; display: flex; flex-direction: column; gap: 3rem; }
   .crumbs { font-size: 13px; color: var(--muted); }
   .crumbs span { margin: 0 .35rem; }
   .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); grid-template-areas: 'copy gallery' 'buy gallery'; gap: 1.2rem 2.5rem; align-items: start; }
   .hero-copy { grid-area: copy; }
   .gallery { grid-area: gallery; position: relative; display: block; aspect-ratio: 1 / 1.05; min-height: 320px; }
   .gallery img { position: absolute; width: 62%; height: auto; aspect-ratio: 210 / 297; object-fit: cover; object-position: top; border-radius: 8px; background: #fff; box-shadow: 0 16px 36px rgba(0, 0, 0, .3); }
-  .gallery img:nth-child(1) { left: 0; top: 7%; transform: rotate(-6deg); }
-  .gallery img:nth-child(2) { right: 0; top: 7%; transform: rotate(6deg); }
+  .gallery img:nth-child(1) { left: 4%; top: 7%; transform: rotate(-6deg); }
+  .gallery img:nth-child(2) { right: 4%; top: 7%; transform: rotate(6deg); }
   .gallery img:nth-child(3) { left: 19%; top: 0; }
   .buybox { grid-area: buy; display: flex; flex-direction: column; gap: .55rem; padding: 1.2rem 1.3rem; border: 1px solid color-mix(in oklab, var(--brand) 55%, var(--line)); border-radius: 20px; background: linear-gradient(155deg, color-mix(in oklab, var(--brand) 16%, var(--panel)), var(--panel)); }
   .price-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .8rem; }
