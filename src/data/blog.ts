@@ -213,6 +213,86 @@ export function relatedPostsForTopic(worldSlug: string, categoryName: string, it
   return overview ? [{ ...overview, isOverview: true }] : [];
 }
 
+/*
+ * Related articles, by shared vocabulary. A word counts for more the fewer
+ * articles use it, so "ভগ্নাংশ" ties two pieces together and "কাকে" does not.
+ * Weights are worked out once per isolate, over every article.
+ */
+type Terms = { weights: Map<string, number>; norm: number };
+let termIndex: Map<string, Terms> | null = null;
+
+/** Enough stemming for matching: ভগ্নাংশের, ভগ্নাংশটি and ভগ্নাংশ are one word. */
+const stem = (word: string): string => {
+  const cut = word.replace(/(গুলোর|গুলো|গুলি|টির|টিকে|টি|টার|টা|দের|ের|কে|তে|র)$/u, '');
+  return cut.length >= 3 ? cut : word;
+};
+
+/** Words of the question form, not of the topic: "X কত প্রকার" must not match every other "কত প্রকার". */
+const FORM_WORDS = new Set(['কত', 'কয়', 'কয়টি', 'কোন', 'কোনটা', 'কোনটি', 'কেন', 'কেমন', 'হয়', 'করে', 'করা', 'করব', 'করবেন', 'প্রকার', 'প্রকারভেদ',
+  'পার্থক্য', 'সংজ্ঞা', 'উদাহরণ', 'উদাহরণসহ', 'নিয়ম', 'সহজ', 'কৌশল', 'তালিকা', 'ব্যবহার', 'হিসাব', 'উপায়', 'ছক', 'কাজ', 'একটি', 'দুটি', 'তিনটি',
+  'অনুশীলন', 'অনুশীলনী', 'উত্তর', 'উত্তরসহ', 'নিজে', 'দেখো', 'শেখা', 'শেখার', 'শেখাবেন', 'বের', 'সঙ্গে', 'একই', 'আলাদা', 'সাধারণ', 'ভুল', 'বলা', 'যেমন', 'যে', 'এই', 'তার',
+  // Once here, the shared "simple" of সরল যন্ত্র and সরল সুদ stops tying levers to loans.
+  'সরল'].map((word) => stem(word.normalize('NFC'))));
+
+function buildTermIndex(): Map<string, Terms> {
+  const counted = ALL_POSTS.map((post) => {
+    const weights = new Map<string, number>();
+    const add = (text: string, weight: number) => {
+      for (const raw of meaningfulWords(normalizeTopic(text.replace(/["“”‘’'=+×÷%/·]/g, ' ')))) {
+        if (raw.length < 3) continue;
+        const word = stem(raw.normalize('NFC'));
+        if (FORM_WORDS.has(word)) continue;
+        weights.set(word, Math.max(weights.get(word) ?? 0, weight));
+      }
+    };
+    add(post.title, 3);
+    for (const section of post.sections) add(section.h, 1.5);
+    add(post.description, 1);
+    add(post.featuredAnswer ?? '', 1);
+    return { slug: post.slug, weights };
+  });
+  const usedIn = new Map<string, number>();
+  for (const { weights } of counted) for (const word of weights.keys()) usedIn.set(word, (usedIn.get(word) ?? 0) + 1);
+  return new Map(counted.map(({ slug, weights }) => {
+    let sum = 0;
+    for (const [word, weight] of weights) {
+      const value = weight * Math.log(counted.length / usedIn.get(word)!);
+      weights.set(word, value);
+      sum += value * value;
+    }
+    return [slug, { weights, norm: Math.sqrt(sum) || 1 }];
+  }));
+}
+
+/**
+ * The articles to offer next to this one, closest first. Articles the writer
+ * linked by hand lead, and the next article in the same world always makes the
+ * list, so no article is left without a link to it.
+ */
+export function relatedPosts(post: Post, limit = 9): Post[] {
+  termIndex ??= buildTermIndex();
+  const own = termIndex.get(post.slug)!;
+  const linked = new Set(post.refs.map((ref) => /^\/blog\/([a-z0-9-]+)\/$/.exec(ref.href)?.[1]).filter(Boolean));
+  const ranked = livePosts()
+    .filter((other) => other.slug !== post.slug)
+    .map((other) => {
+      const theirs = termIndex!.get(other.slug)!;
+      let dot = 0;
+      for (const [word, value] of own.weights) dot += value * (theirs.weights.get(word) ?? 0);
+      const score = dot / (own.norm * theirs.norm)
+        + (other.cluster === post.cluster ? 0.07 : 0)
+        + (linked.has(other.slug) ? (other.pillar ? 0.03 : 0.2) : 0);
+      return { other, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .map((entry) => entry.other);
+  const ring = postsIn(post.cluster);
+  const next = ring[(ring.findIndex((other) => other.slug === post.slug) + 1) % ring.length];
+  const picked = ranked.slice(0, limit);
+  if (next && next.slug !== post.slug && !picked.includes(next)) picked[picked.length - 1] = next;
+  return picked;
+}
+
 /** Find the best category deep-link for a given article. */
 export function topicForPost(post: Post) {
   const world = worlds.find((entry) => entry.slug === post.cluster);
