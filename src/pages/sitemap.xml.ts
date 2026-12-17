@@ -10,7 +10,8 @@
 import type { APIRoute } from 'astro';
 import { getWorlds, getBodies } from '../lib/content';
 import { sheets } from '../data/printables';
-import { livePosts } from '../data/blog';
+import { CLUSTERS, livePosts } from '../data/blog';
+import { listUrl } from '../lib/blog-pages';
 import { POSORA_AUTHOR } from '../data/authors';
 
 export const prerender = false;
@@ -47,6 +48,7 @@ export const GET: APIRoute = async ({ site }) => {
     for (const b of bodies) entries.push({ loc: `/space/${b.id}/` });
 
     for (const s of sheets) entries.push({ loc: `/printables/${s.slug}/` });
+    for (const c of CLUSTERS) entries.push({ loc: listUrl(c.id, 1) });
     for (const p of livePosts()) entries.push({ loc: `/blog/${p.slug}/`, lastmod: p.updated });
 
     /**

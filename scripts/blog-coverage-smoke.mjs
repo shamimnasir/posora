@@ -8,14 +8,21 @@ const counts = new Map();
 
 try {
   const index = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  const response = await index.goto(`${base}/blog/`, { waitUntil: 'domcontentloaded' });
-  if (response?.status() !== 200) throw new Error(`blog index returned HTTP ${response?.status()}`);
-  const inventory = await index.locator('a.post').evaluateAll((links) => links.map((link) => ({
-    href: link.getAttribute('href'),
-    title: link.querySelector('b')?.textContent?.trim() ?? '',
-    image: link.querySelector('img')?.getAttribute('src') ?? '',
-    cluster: link.closest('.cluster')?.querySelector('h2')?.textContent?.trim() ?? '',
-  })));
+  // The index is split into pages, so follow "next" and collect every card.
+  const inventory = [];
+  for (let path = '/blog/'; path;) {
+    const response = await index.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
+    if (response?.status() !== 200) throw new Error(`${path} returned HTTP ${response?.status()}`);
+    const cards = await index.locator('a.post').evaluateAll((links) => links.map((link) => ({
+      href: link.getAttribute('href'),
+      cluster: link.querySelector('.p-topic')?.textContent?.trim() ?? '',
+    })));
+    if (!cards.length || cards.length > 12) failures.push(`${path}: ${cards.length} articles on one page`);
+    if (await index.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)) failures.push(`${path}: horizontal overflow at 390px`);
+    inventory.push(...cards);
+    path = await index.evaluate(() => document.querySelector('.pager a[rel="next"]')?.getAttribute('href') ?? '');
+  }
+  if (new Set(inventory.map((a) => a.href)).size !== inventory.length) failures.push('an article is listed on two pages');
   for (const article of inventory) counts.set(article.cluster, (counts.get(article.cluster) ?? 0) + 1);
   if (inventory.length < 110) failures.push(`only ${inventory.length} articles are listed; expected at least 110`);
   for (const [cluster, count] of counts) if (count < 10) failures.push(`${cluster}: only ${count} articles`);

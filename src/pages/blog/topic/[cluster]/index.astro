@@ -1,0 +1,10 @@
+---
+import BlogList from '../../../../components/BlogList.astro';
+import { blogList } from '../../../../lib/blog-pages';
+
+export const prerender = false;
+
+const list = blogList(Astro.params.cluster, 1);
+if (!list) return Astro.rewrite('/404');
+---
+<BlogList list={list} />

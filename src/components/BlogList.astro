@@ -1,0 +1,144 @@
+---
+/**
+ * The writing index: newest first, twelve to a page, with a filter by topic.
+ * Every piece stays one plain link away through the page numbers, and topic
+ * pages keep the grouping the single long page used to give.
+ */
+import Base from '../layouts/Base.astro';
+import { CLUSTERS, clusterOf, clusterHue, readMinutes, postImage, postImageAlt } from '../data/blog';
+import { listUrl, pageNumbers, type BlogListPage } from '../lib/blog-pages';
+import { bn } from '../lib/bn';
+
+interface Props { list: BlogListPage }
+const { topic, page, pages, total, posts } = Astro.props.list;
+Astro.response.headers.set('cache-control', 'public, s-maxage=600, stale-while-revalidate=86400');
+
+const pageName = page > 1 ? `, পাতা ${bn(page)}` : '';
+const title = `${topic ? `${topic.n} নিয়ে বাংলা লেখা` : 'ছোটদের জন্য বিজ্ঞান, গণিত ও ভাষার বাংলা লেখা'}${pageName}`;
+const description = topic
+  ? `${topic.blurb} ${bn(total)}টি লেখা${pageName}।`
+  : `বাংলায় ${bn(total)}টি লেখা - মহাকাশ, বিজ্ঞান, প্রকৃতি, খাবার, গণিত, টাকা ও আরও বিষয় নিয়ে সহজ ব্যাখ্যা, উদাহরণ এবং হাতে-কলমে শেখার লিংক${pageName}।`;
+
+const schema = [{
+  '@type': 'Blog',
+  '@id': 'https://posora.com/blog/#blog',
+  name: 'পসরার লেখা',
+  inLanguage: 'bn',
+  isPartOf: { '@id': 'https://posora.com/#site' },
+  publisher: { '@id': 'https://posora.com/#org' },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.title,
+    url: `https://posora.com/blog/${p.slug}/`,
+    datePublished: p.updated,
+    dateModified: p.updated,
+    inLanguage: 'bn',
+    image: new URL(postImage(p), Astro.site).href,
+  })),
+}];
+const crumbs = [{ name: 'পসরা', url: 'https://posora.com/' }];
+if (topic || page > 1) crumbs.push({ name: 'লেখা', url: 'https://posora.com/blog/' });
+---
+<Base title={title} description={description} schema={schema} rss crumbs={crumbs}>
+  <div class="wrap page">
+    <header class="head">
+      <p class="eyebrow">পসরার লেখা</p>
+      <h1>{topic ? topic.n : 'প্রশ্নের উত্তর, তারপর নেড়ে দেখার জায়গা'}</h1>
+      <p class="lede">
+        {topic ? topic.blurb : 'এই লেখাগুলো সহজ ভাষায় প্রশ্নের উত্তর দেয়, আর যেখানে হাতে নেড়ে দেখা কাজে লাগে, সেখানে টুলটার লিংক দেয়। সবচেয়ে নতুন লেখা আগে।'}
+      </p>
+      <p class="feed-link"><a href="/blog/rss.xml">নতুন লেখা RSS ফিডে দেখুন ↗</a></p>
+    </header>
+
+    <nav class="topics" aria-label="বিষয় অনুযায়ী লেখা">
+      <a href="/blog/" aria-current={topic ? undefined : 'page'}>সব লেখা</a>
+      {CLUSTERS.map((c) => <a href={listUrl(c.id, 1)} aria-current={topic?.id === c.id ? 'page' : undefined}>{c.n}</a>)}
+    </nav>
+
+    <p class="count">
+      <span>{bn(total)}টি লেখা</span>
+      {pages > 1 && <span>পাতা {bn(page)} / {bn(pages)}</span>}
+    </p>
+
+    <div class="posts">
+      {posts.map((p) => {
+        const c = clusterOf(p.cluster)!;
+        return (
+          <a class="post" href={`/blog/${p.slug}/`} style={`--w:${clusterHue(c)}`}>
+            <img class="p-img" src={postImage(p)} alt={postImageAlt(p)} width="1200" height="675" loading="lazy" decoding="async" />
+            <span class="p-copy">
+              {!topic && <span class="p-topic">{c.n}</span>}
+              <span class="p-t">
+                <b>{p.title}</b>
+                {p.pillar && <span class="pill pill-w">মূল লেখা</span>}
+              </span>
+              <p>{p.description}</p>
+              <span class="p-meta">{bn(readMinutes(p))} মিনিট পড়া</span>
+            </span>
+          </a>
+        );
+      })}
+    </div>
+
+    {pages > 1 && (
+      <nav class="pager" aria-label="পাতা">
+        {page > 1 && <a rel="prev" href={listUrl(topic?.id, page - 1)}>← আগের</a>}
+        {pageNumbers(page, pages).map((n) => (
+          n === 0 ? <span class="dots">…</span>
+          : n === page ? <span class="now" aria-current="page">{bn(n)}</span>
+          : <a href={listUrl(topic?.id, n)} aria-label={`পাতা ${bn(n)}`}>{bn(n)}</a>
+        ))}
+        {page < pages && <a rel="next" href={listUrl(topic?.id, page + 1)}>পরের →</a>}
+      </nav>
+    )}
+
+    <p class="back"><a href="/#worlds">← সব ভুবন</a> · <a href="/printables/">ফ্রি ছাপার শিট</a></p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: 1rem 3rem; }
+  .head { padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-soft); margin-bottom: 1.75rem; }
+  .head h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin: 0.2rem 0 0.7rem; }
+  .lede { color: var(--ink-2); max-width: 64ch; font-size: 15.5px; line-height: 1.8; }
+  .feed-link { margin: 0.75rem 0 0; font-size: 13px; }
+  .topics { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+  .topics a, .pager a, .pager .now {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+    color: var(--ink-2); font-size: 13.5px; text-decoration: none;
+  }
+  .topics a { padding: 0 0.85rem; }
+  .topics a[aria-current], .pager .now { border-color: var(--ink); background: var(--ink); color: var(--panel); }
+  .count { display: flex; gap: 0.6rem; flex-wrap: wrap; color: var(--muted); font-size: 13px; margin: 0 0 0.8rem; }
+  .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem; margin-top: 1.75rem; }
+  .pager a, .pager .now { min-width: 40px; padding: 0 0.7rem; }
+  .pager .dots { color: var(--muted); }
+  .p-topic { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .post {
+    display: flex; min-width: 0; flex-direction: column; overflow: hidden; border-radius: 16px;
+    border: 1px solid var(--line-soft); background: var(--panel);
+    border-bottom: 3px solid color-mix(in oklab, var(--w) 60%, var(--line));
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .post:hover { transform: translateY(-2px); background: color-mix(in oklab, var(--w) 6%, var(--panel)); }
+  /* Explicit height:auto overrides the HTML height hint on narrow cards. Without
+     it, browsers keep the 675px height while shrinking width, cropping every cover. */
+  .p-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--panel-2); }
+  .p-copy { display: block; padding: 0.85rem 1rem 0.95rem; }
+  .p-t { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .p-t b { font-size: 16.5px; font-family: var(--font-display); color: var(--ink); }
+  .post p { margin: 0.3rem 0 0.4rem; font-size: 14px; color: var(--ink-2); line-height: 1.7; max-width: 72ch; }
+  .p-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+  .back { margin-top: 1.5rem; font-size: 14px; color: var(--muted); }
+  @media (max-width: 860px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .posts { grid-template-columns: 1fr; }
+    /* One swipeable row, so eleven topics do not push the articles off screen.
+       The chosen topic moves to the front, where it can be seen. */
+    .topics { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.35rem; }
+    .topics a { flex: none; }
+    .topics a[aria-current] { order: -1; }
+  }
+</style>
