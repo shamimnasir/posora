@@ -106,8 +106,14 @@ import r102 from './shobdo-kibhabe-chole.json';
 import r103 from './shokti-poriborton-er-porikkha.json';
 import r104 from './shoktir-rupantor.json';
 import r105 from './shorkora-protein-fat-er-kaj-ki.json';
-import r106 from './shushom-khabar-thala.json';
-import r107 from './sorol-o-chokrobriddhi-sud.json';
+import r106 from './shorol-ar-chokrobiddhi-suder-parthokko.json';
+import r107 from './shushom-khabar-thala.json';
+import r108 from './social-manners-responsibility-guide.json';
+import r109 from './somotullo-bhognangsho-kibhabe-bujhbo.json';
+import r110 from './sorol-o-chokrobriddhi-sud.json';
+import r111 from './spices-how-they-work-guide.json';
+import r112 from './static-bidyut-kibhabe-toiri-hoy.json';
+import r113 from './sushom-khabarer-thala-kemon.json';
 
 export type Rewrite = Partial<Pick<Post, 'title' | 'description' | 'featuredAnswer' | 'intro' | 'sections' | 'faq' | 'refs'>>;
 export const REWRITES: Record<string, Rewrite> = {
@@ -217,6 +223,12 @@ export const REWRITES: Record<string, Rewrite> = {
   'shokti-poriborton-er-porikkha': r103,
   'shoktir-rupantor': r104,
   'shorkora-protein-fat-er-kaj-ki': r105,
-  'shushom-khabar-thala': r106,
-  'sorol-o-chokrobriddhi-sud': r107,
+  'shorol-ar-chokrobiddhi-suder-parthokko': r106,
+  'shushom-khabar-thala': r107,
+  'social-manners-responsibility-guide': r108,
+  'somotullo-bhognangsho-kibhabe-bujhbo': r109,
+  'sorol-o-chokrobriddhi-sud': r110,
+  'spices-how-they-work-guide': r111,
+  'static-bidyut-kibhabe-toiri-hoy': r112,
+  'sushom-khabarer-thala-kemon': r113,
 };
