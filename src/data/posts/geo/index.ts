@@ -185,199 +185,205 @@ import r181 from './kor-o-vat-ki.json';
 import r182 from './kosh-bibhajon-kake-bole.json';
 import r183 from './koshh-kake-bole-udbhid-o-prani-kosh.json';
 import r184 from './koyla-tel-gas-kibhabe-toiri.json';
-import r185 from './krishnochura-hijol-bangladesher-gach.json';
-import r186 from './kritrim-buddhimotta-ki.json';
-import r187 from './kritrim-upogroho-ki.json';
-import r188 from './kriyar-kal-koto-prokar.json';
-import r189 from './kuasha-o-shishir.json';
-import r190 from './kukurer-kamor-jolatonko.json';
-import r191 from './landforms-earth-surface-guide.json';
-import r192 from './lav-khoti-hishab-kibhabe.json';
-import r193 from './lebur-battery-banano.json';
-import r194 from './lens-kake-bole-chokh-kibhabe-dekhe.json';
-import r195 from './likhoner-itihas-lipi.json';
-import r196 from './lingo-porivorton.json';
-import r197 from './lobon-pani-theke-alada-korbo-kibhabe.json';
-import r198 from './losagu-gosagu-nirnoy.json';
-import r199 from './maddhakorshon-ki-jinis-niche-pore-ken.json';
-import r200 from './magic-square-jadu-borgo.json';
-import r201 from './mahasthangarh-paharpur.json';
-import r202 from './manusher-shorire-koyti-har.json';
-import r203 from './market-economy-prices-guide.json';
-import r204 from './mati-kake-bole-matir-stor.json';
-import r205 from './mecho-bagh-bangladesher-buno-biral.json';
-import r206 from './medicinal-spice-plants-guide.json';
-import r207 from './megh-theke-bristi-name-kibhabe.json';
-import r208 from './megher-dhoron-koto-prokar.json';
-import r209 from './meter-centimeter-kilometer-roopantor.json';
-import r210 from './mishron-ar-joug-er-parthokko.json';
-import r211 from './mishron-prithokikoroner-poddhoti.json';
-import r212 from './modhupur-shalbon.json';
-import r213 from './mohadesh-o-mohasagor.json';
-import r214 from './money-income-work-guide.json';
-import r215 from './money-safety-scam-guide.json';
-import r216 from './mongol-grohe-rover-o-pran.json';
-import r217 from './moricha-keno-dhore-protirodh.json';
-import r218 from './moshar-jiboncokro.json';
-import r219 from './mostishko-o-snayutontro.json';
-import r220 from './moulik-podartho-o-protik.json';
-import r221 from './mousumi-bayu-kake-bole.json';
-import r222 from './namta-mone-rakhar-koushol.json';
-import r223 from './nazrul-shishutosh-kobita.json';
-import r224 from './newton-er-tin-sutro-sohoj-udaharone.json';
-import r225 from './nijer-shorirer-sima-o-shommoti.json';
-import r226 from './nirapod-khabar.json';
-import r227 from './nirapod-khabarer-panchti-obhyash.json';
-import r228 from './nobhochari-mohakashe-kibhabe-thake.json';
-import r229 from './nokkhotrer-jibonchokro.json';
-import r230 from './notto-o-shotto-bidhan.json';
-import r231 from './notun-poristhitite-uddheg-komabo.json';
-import r232 from './oikik-niyom-onko.json';
-import r233 from './okkhangsho-o-draghimangsho.json';
-import r234 from './online-e-byaktigoto-tothyo-rokkha.json';
-import r235 from './online-nirapotta-shishu.json';
-import r236 from './online-protarona-pin-otp.json';
-import r237 from './onnoke-bad-dewa-o-ontorbhukti.json';
-import r238 from './onucched-o-rochona-lekhar-niyom.json';
-import r239 from './onupat-o-somanupat.json';
-import r240 from './ovidhan-dekhar-niyom.json';
-import r241 from './pakhir-boishishtyo.json';
-import r242 from './pani-bishuddhokoron-arsenic.json';
-import r243 from './panichokro-kake-bole.json';
-import r244 from './panite-doba-protirodh.json';
-import r245 from './panta-bhat-o-gajon.json';
-import r246 from './parbotto-chottogram-prokriti.json';
-import r247 from './paribesh-dushon-prani-gachhe-prabhav.json';
-import r248 from './pathor-ar-fossil-kibhabe-toiri.json';
-import r249 from './patterns-logic-puzzles-guide.json';
-import r250 from './penicillin-abishkar-o-antibiotic.json';
-import r251 from './periodic-table-beginner-guide.json';
-import r252 from './pie-chart-lekhochitro-akar-niyom.json';
-import r253 from './plastic-borjo-komabo-kibhabe.json';
-import r254 from './pluto-ki-groho.json';
-import r255 from './pod-kake-bole-koto-prokar.json';
-import r256 from './podarther-obostha.json';
-import r257 from './pohela-boishakh-itihas.json';
-import r258 from './polymer-o-plastic.json';
-import r259 from './ponchoindriyo-kibhabe-kaj-kore.json';
-import r260 from './poribahi-o-oporibahi-kake-bole.json';
-import r261 from './porikkhar-voy-komano.json';
-import r262 from './porimap-ekok-rupantor.json';
-import r263 from './porimap-er-jonno-shothik-jontra.json';
-import r264 from './porimaper-jontro.json';
-import r265 from './poripak-tontro-khabar-hojom.json';
-import r266 from './porjobekkhon-ar-onumaner-parthokko.json';
-import r267 from './poromanu-ar-onur-parthokko-ki.json';
-import r268 from './poromanur-gothon.json';
-import r269 from './poshak-shilpo-bangladesh.json';
-import r270 from './potongo-kake-bole-boishishto.json';
-import r271 from './pranir-shrenibibhag.json';
-import r272 from './probad-bakko-ortho.json';
-import r273 from './prossedon-o-gacher-pani-tana.json';
-import r274 from './protibondhi-bondhu-ontorbhukti.json';
-import r275 from './protidhwoni-kake-bole-shobder-boishishto.json';
-import r276 from './prottoy-kake-bole.json';
-import r277 from './proyojon-ar-icchar-parthokko.json';
-import r278 from './pythagoras-upapadyo.json';
-import r279 from './rabindranath-thakur-jiboni.json';
-import r280 from './rag-hole-shorir-mone-ki-hoy.json';
-import r281 from './ranna-korle-khabarer-ki-bodle.json';
-import r282 from './rannaghorer-roshayon.json';
-import r283 from './rannay-pushti-nosto-hoy-keno.json';
-import r284 from './rasayonik-bikriya-kake-bole.json';
-import r285 from './rashichokrer-taramondol-jyotirbidya.json';
-import r286 from './rasta-par-howar-niyom.json';
-import r287 from './rastar-khabar-nirapod-kina.json';
-import r288 from './recycling-o-3r.json';
-import r289 from './remittance-o-rotani-bangladesh.json';
-import r290 from './rin-ki-khudro-rin-jamanot.json';
-import r291 from './rinatmok-songkha-o-songkha-rekha.json';
-import r292 from './ritu-poriborton-kiser-karone.json';
-import r293 from './rocket-kibhabe-orbit-e-uthe.json';
-import r294 from './rokter-upadan-o-group.json';
-import r295 from './roman-songkha-lekhar-niyom.json';
-import r296 from './saban-kibhabe-moyla-tole.json';
-import r297 from './sadhu-o-cholito-vasha.json';
-import r298 from './saint-martin-probal-dwip.json';
-import r299 from './salokshongshleshon-kake-bole.json';
-import r300 from './sap-e-katle-koronio.json';
-import r301 from './saransho-o-sarmormo.json';
-import r302 from './satellite-space-mission-guide.json';
-import r303 from './seasonal-fol-shobji-khawa-bhalo-ken.json';
-import r304 from './serial-ar-parallel-circuit-parthokko.json';
-import r305 from './set-kake-bole.json';
-import r306 from './shadhinota-o-bijoy-dibosh.json';
-import r307 from './shila-koto-prokar.json';
-import r308 from './shishu-mittha-bolle-koronio.json';
-import r309 from './shishuke-bishkriya-theke-rokkha.json';
-import r310 from './shishuke-shobar-samne-kotha-bola.json';
-import r311 from './shishuke-takar-hisab-shekhano.json';
-import r312 from './shishur-dine-koto-pani.json';
-import r313 from './shishur-doinik-rutin.json';
-import r314 from './shishur-ghum-koto-ghonta.json';
-import r315 from './shishur-jonno-roj-porar-obhyash.json';
-import r316 from './shishur-jonno-sohoj-budget-kibhabe.json';
-import r317 from './shishur-nirapotta-sporsho.json';
-import r318 from './shishur-rag-niyontron-koushol.json';
-import r319 from './shishur-rag-samlano.json';
-import r320 from './shishur-screen-time-nirapod-internet.json';
-import r321 from './shobder-shrenibibhag-utso.json';
-import r322 from './shobdo-kibhabe-chole.json';
-import r323 from './shokti-poriborton-er-porikkha.json';
-import r324 from './shoktir-rupantor.json';
-import r325 from './shorkora-protein-fat-er-kaj-ki.json';
-import r326 from './shorol-ar-chokrobiddhi-suder-parthokko.json';
-import r327 from './shushom-khabar-thala.json';
-import r328 from './shwason-tontro-o-fusfus.json';
-import r329 from './social-manners-responsibility-guide.json';
-import r330 from './somantoral-rekha-o-kon.json';
-import r331 from './somarthok-shobdo-kake-bole.json';
-import r332 from './somas-kake-bole-koto-prokar.json';
-import r333 from './sombhabona-onko.json';
-import r334 from './somotullo-bhognangsho-kibhabe-bujhbo.json';
-import r335 from './sonchoy-o-bilombito-tripti.json';
-import r336 from './sondhi-kake-bole-prokarbhed.json';
-import r337 from './sorol-jontro-kake-bole.json';
-import r338 from './sorol-o-chokrobriddhi-sud.json';
-import r339 from './sorol-onker-niyom-bodmas.json';
-import r340 from './sorol-somikoron-somadhan.json';
-import r341 from './souro-shokti-solar-panel.json';
-import r342 from './sourojogoter-groho.json';
-import r343 from './spices-how-they-work-guide.json';
-import r344 from './static-bidyut-kibhabe-toiri-hoy.json';
-import r345 from './sthanio-man-kake-bole.json';
-import r346 from './suchok-o-suchoker-niyom.json';
-import r347 from './sukumar-ray-abol-tabol.json';
-import r348 from './sunami-ki-kibhabe-hoy.json';
-import r349 from './surjo-ki-diye-toiri.json';
-import r350 from './sushom-khabarer-thala-kemon.json';
-import r351 from './taka-ferot-hishab-kibhabe.json';
-import r352 from './taka-jomano-lokkho-thik-korbo-kibhabe.json';
-import r353 from './taka-kotha-theke-elo-bangladesh-bank.json';
-import r354 from './takar-note-ke-chape-jal-note.json';
-import r355 from './tap-ar-tapmatra-ki-ek.json';
-import r356 from './tap-sonchalon-koy-prokar.json';
-import r357 from './tapmatrar-skel-celsius-fahrenheit.json';
-import r358 from './taramondol-ba-nokkhotromondol-kake-bole.json';
-import r359 from './tarit-chumbok-o-motor.json';
-import r360 from './telephone-ke-abishkar-koren.json';
-import r361 from './thakurmar-jhuli-o-rupkotha.json';
-import r362 from './thankuni-tulsi-nim-oushodhi-gach.json';
-import r363 from './tika-kibhabe-kaj-kore.json';
-import r364 from './torit-probah-ohm-sutro.json';
-import r365 from './tornado-o-ghurnijhor-parthokko.json';
-import r366 from './torongo-kake-bole.json';
-import r367 from './tribhuj-koto-prokar.json';
-import r368 from './udbhider-shrenibibhag.json';
-import r369 from './uddokta-kake-bole-byabsa-shuru.json';
-import r370 from './udojahaj-kibhabe-ore.json';
-import r371 from './ukti-poriborton.json';
-import r372 from './upasorga-kake-bole.json';
-import r373 from './utpadok-bishleshon.json';
-import r374 from './virus-o-bacteria-parthokko.json';
-import r375 from './vitamin-er-obhabjonito-rog.json';
-import r376 from './vor-ar-vor-er-parthokko.json';
-import r377 from './zakat-ki-dan-o-sahajjo.json';
+import r185 from './krimi-protirodh.json';
+import r186 from './krishnochura-hijol-bangladesher-gach.json';
+import r187 from './kritrim-buddhimotta-ki.json';
+import r188 from './kritrim-upogroho-ki.json';
+import r189 from './kriyar-kal-koto-prokar.json';
+import r190 from './kuasha-o-shishir.json';
+import r191 from './kukurer-kamor-jolatonko.json';
+import r192 from './landforms-earth-surface-guide.json';
+import r193 from './lav-khoti-hishab-kibhabe.json';
+import r194 from './lebur-battery-banano.json';
+import r195 from './lens-kake-bole-chokh-kibhabe-dekhe.json';
+import r196 from './likhoner-itihas-lipi.json';
+import r197 from './lingo-porivorton.json';
+import r198 from './lobon-pani-theke-alada-korbo-kibhabe.json';
+import r199 from './losagu-gosagu-nirnoy.json';
+import r200 from './maddhakorshon-ki-jinis-niche-pore-ken.json';
+import r201 from './magic-square-jadu-borgo.json';
+import r202 from './mahasthangarh-paharpur.json';
+import r203 from './manchitro-porar-niyom.json';
+import r204 from './manusher-shorire-koyti-har.json';
+import r205 from './market-economy-prices-guide.json';
+import r206 from './mati-kake-bole-matir-stor.json';
+import r207 from './mecho-bagh-bangladesher-buno-biral.json';
+import r208 from './medicinal-spice-plants-guide.json';
+import r209 from './megh-theke-bristi-name-kibhabe.json';
+import r210 from './megher-dhoron-koto-prokar.json';
+import r211 from './meter-centimeter-kilometer-roopantor.json';
+import r212 from './mishron-ar-joug-er-parthokko.json';
+import r213 from './mishron-prithokikoroner-poddhoti.json';
+import r214 from './modhupur-shalbon.json';
+import r215 from './mohadesh-o-mohasagor.json';
+import r216 from './money-income-work-guide.json';
+import r217 from './money-safety-scam-guide.json';
+import r218 from './mongol-grohe-rover-o-pran.json';
+import r219 from './moricha-keno-dhore-protirodh.json';
+import r220 from './moshar-jiboncokro.json';
+import r221 from './mostishko-o-snayutontro.json';
+import r222 from './moulik-podartho-o-protik.json';
+import r223 from './moumachi-o-modhu.json';
+import r224 from './mousumi-bayu-kake-bole.json';
+import r225 from './namta-mone-rakhar-koushol.json';
+import r226 from './nazrul-shishutosh-kobita.json';
+import r227 from './newton-er-tin-sutro-sohoj-udaharone.json';
+import r228 from './nijer-shorirer-sima-o-shommoti.json';
+import r229 from './nirapod-khabar.json';
+import r230 from './nirapod-khabarer-panchti-obhyash.json';
+import r231 from './nobhochari-mohakashe-kibhabe-thake.json';
+import r232 from './nokkhotrer-jibonchokro.json';
+import r233 from './notto-o-shotto-bidhan.json';
+import r234 from './notun-poristhitite-uddheg-komabo.json';
+import r235 from './oikik-niyom-onko.json';
+import r236 from './okkhangsho-o-draghimangsho.json';
+import r237 from './online-e-byaktigoto-tothyo-rokkha.json';
+import r238 from './online-nirapotta-shishu.json';
+import r239 from './online-protarona-pin-otp.json';
+import r240 from './onnoke-bad-dewa-o-ontorbhukti.json';
+import r241 from './onucched-o-rochona-lekhar-niyom.json';
+import r242 from './onupat-o-somanupat.json';
+import r243 from './ovidhan-dekhar-niyom.json';
+import r244 from './pakhir-boishishtyo.json';
+import r245 from './pani-bishuddhokoron-arsenic.json';
+import r246 from './panichokro-kake-bole.json';
+import r247 from './panite-doba-protirodh.json';
+import r248 from './panta-bhat-o-gajon.json';
+import r249 from './parbotto-chottogram-prokriti.json';
+import r250 from './paribesh-dushon-prani-gachhe-prabhav.json';
+import r251 from './pathor-ar-fossil-kibhabe-toiri.json';
+import r252 from './patterns-logic-puzzles-guide.json';
+import r253 from './penicillin-abishkar-o-antibiotic.json';
+import r254 from './periodic-table-beginner-guide.json';
+import r255 from './pie-chart-lekhochitro-akar-niyom.json';
+import r256 from './plastic-borjo-komabo-kibhabe.json';
+import r257 from './pluto-ki-groho.json';
+import r258 from './pod-kake-bole-koto-prokar.json';
+import r259 from './podarther-obostha.json';
+import r260 from './pohela-boishakh-itihas.json';
+import r261 from './polymer-o-plastic.json';
+import r262 from './ponchoindriyo-kibhabe-kaj-kore.json';
+import r263 from './poribahi-o-oporibahi-kake-bole.json';
+import r264 from './porikkhar-voy-komano.json';
+import r265 from './porimap-ekok-rupantor.json';
+import r266 from './porimap-er-jonno-shothik-jontra.json';
+import r267 from './porimaper-jontro.json';
+import r268 from './poripak-tontro-khabar-hojom.json';
+import r269 from './porisonkhyan-gonosonkhya-sarani.json';
+import r270 from './porjobekkhon-ar-onumaner-parthokko.json';
+import r271 from './poromanu-ar-onur-parthokko-ki.json';
+import r272 from './poromanur-gothon.json';
+import r273 from './poshak-shilpo-bangladesh.json';
+import r274 from './potongo-kake-bole-boishishto.json';
+import r275 from './pranir-shrenibibhag.json';
+import r276 from './probad-bakko-ortho.json';
+import r277 from './prossedon-o-gacher-pani-tana.json';
+import r278 from './protibondhi-bondhu-ontorbhukti.json';
+import r279 from './protidhwoni-kake-bole-shobder-boishishto.json';
+import r280 from './prottoy-kake-bole.json';
+import r281 from './proyojon-ar-icchar-parthokko.json';
+import r282 from './pythagoras-upapadyo.json';
+import r283 from './rabindranath-thakur-jiboni.json';
+import r284 from './rag-hole-shorir-mone-ki-hoy.json';
+import r285 from './ranna-korle-khabarer-ki-bodle.json';
+import r286 from './rannaghorer-roshayon.json';
+import r287 from './rannay-pushti-nosto-hoy-keno.json';
+import r288 from './rasayonik-bikriya-kake-bole.json';
+import r289 from './rashichokrer-taramondol-jyotirbidya.json';
+import r290 from './rasta-par-howar-niyom.json';
+import r291 from './rastar-khabar-nirapod-kina.json';
+import r292 from './recycling-o-3r.json';
+import r293 from './remittance-o-rotani-bangladesh.json';
+import r294 from './rin-ki-khudro-rin-jamanot.json';
+import r295 from './rinatmok-songkha-o-songkha-rekha.json';
+import r296 from './ritu-poriborton-kiser-karone.json';
+import r297 from './rocket-kibhabe-orbit-e-uthe.json';
+import r298 from './rokter-upadan-o-group.json';
+import r299 from './roman-songkha-lekhar-niyom.json';
+import r300 from './royal-bengal-tiger.json';
+import r301 from './saban-kibhabe-moyla-tole.json';
+import r302 from './sadhu-o-cholito-vasha.json';
+import r303 from './saint-martin-probal-dwip.json';
+import r304 from './salokshongshleshon-kake-bole.json';
+import r305 from './sap-e-katle-koronio.json';
+import r306 from './saransho-o-sarmormo.json';
+import r307 from './satellite-space-mission-guide.json';
+import r308 from './seasonal-fol-shobji-khawa-bhalo-ken.json';
+import r309 from './serial-ar-parallel-circuit-parthokko.json';
+import r310 from './set-kake-bole.json';
+import r311 from './shadhinota-o-bijoy-dibosh.json';
+import r312 from './shila-koto-prokar.json';
+import r313 from './shishu-mittha-bolle-koronio.json';
+import r314 from './shishuke-bishkriya-theke-rokkha.json';
+import r315 from './shishuke-shobar-samne-kotha-bola.json';
+import r316 from './shishuke-takar-hisab-shekhano.json';
+import r317 from './shishur-dine-koto-pani.json';
+import r318 from './shishur-doinik-rutin.json';
+import r319 from './shishur-ghum-koto-ghonta.json';
+import r320 from './shishur-jonno-roj-porar-obhyash.json';
+import r321 from './shishur-jonno-sohoj-budget-kibhabe.json';
+import r322 from './shishur-nirapotta-sporsho.json';
+import r323 from './shishur-rag-niyontron-koushol.json';
+import r324 from './shishur-rag-samlano.json';
+import r325 from './shishur-screen-time-nirapod-internet.json';
+import r326 from './shobder-shrenibibhag-utso.json';
+import r327 from './shobdo-kibhabe-chole.json';
+import r328 from './shokti-poriborton-er-porikkha.json';
+import r329 from './shoktir-rupantor.json';
+import r330 from './shorkora-protein-fat-er-kaj-ki.json';
+import r331 from './shorol-ar-chokrobiddhi-suder-parthokko.json';
+import r332 from './shushom-khabar-thala.json';
+import r333 from './shwason-tontro-o-fusfus.json';
+import r334 from './social-manners-responsibility-guide.json';
+import r335 from './somantoral-rekha-o-kon.json';
+import r336 from './somarthok-shobdo-kake-bole.json';
+import r337 from './somas-kake-bole-koto-prokar.json';
+import r338 from './sombhabona-onko.json';
+import r339 from './somotullo-bhognangsho-kibhabe-bujhbo.json';
+import r340 from './sonchoy-o-bilombito-tripti.json';
+import r341 from './sondhi-kake-bole-prokarbhed.json';
+import r342 from './sorol-jontro-kake-bole.json';
+import r343 from './sorol-o-chokrobriddhi-sud.json';
+import r344 from './sorol-onker-niyom-bodmas.json';
+import r345 from './sorol-somikoron-somadhan.json';
+import r346 from './souro-shokti-solar-panel.json';
+import r347 from './sourojogoter-groho.json';
+import r348 from './spices-how-they-work-guide.json';
+import r349 from './static-bidyut-kibhabe-toiri-hoy.json';
+import r350 from './sthanio-man-kake-bole.json';
+import r351 from './suchok-o-suchoker-niyom.json';
+import r352 from './sukumar-ray-abol-tabol.json';
+import r353 from './sunami-ki-kibhabe-hoy.json';
+import r354 from './surjo-ki-diye-toiri.json';
+import r355 from './sushom-khabarer-thala-kemon.json';
+import r356 from './taka-ferot-hishab-kibhabe.json';
+import r357 from './taka-jomano-lokkho-thik-korbo-kibhabe.json';
+import r358 from './taka-kotha-theke-elo-bangladesh-bank.json';
+import r359 from './takar-note-ke-chape-jal-note.json';
+import r360 from './tap-ar-tapmatra-ki-ek.json';
+import r361 from './tap-e-podarther-proshoron.json';
+import r362 from './tap-sonchalon-koy-prokar.json';
+import r363 from './tapmatrar-skel-celsius-fahrenheit.json';
+import r364 from './taramondol-ba-nokkhotromondol-kake-bole.json';
+import r365 from './tarit-chumbok-o-motor.json';
+import r366 from './telephone-ke-abishkar-koren.json';
+import r367 from './thakurmar-jhuli-o-rupkotha.json';
+import r368 from './thankuni-tulsi-nim-oushodhi-gach.json';
+import r369 from './tika-kibhabe-kaj-kore.json';
+import r370 from './torit-probah-ohm-sutro.json';
+import r371 from './tornado-o-ghurnijhor-parthokko.json';
+import r372 from './torongo-kake-bole.json';
+import r373 from './tribhuj-koto-prokar.json';
+import r374 from './udbhider-shrenibibhag.json';
+import r375 from './uddokta-kake-bole-byabsa-shuru.json';
+import r376 from './udojahaj-kibhabe-ore.json';
+import r377 from './ukti-poriborton.json';
+import r378 from './upasorga-kake-bole.json';
+import r379 from './utpadok-bishleshon.json';
+import r380 from './virus-o-bacteria-parthokko.json';
+import r381 from './vitamin-er-obhabjonito-rog.json';
+import r382 from './vor-ar-vor-er-parthokko.json';
+import r383 from './zakat-ki-dan-o-sahajjo.json';
 
 export type Rewrite = Partial<Pick<Post, 'title' | 'description' | 'featuredAnswer' | 'intro' | 'sections' | 'faq' | 'refs'>>;
 export const REWRITES: Record<string, Rewrite> = {
@@ -566,197 +572,203 @@ export const REWRITES: Record<string, Rewrite> = {
   'kosh-bibhajon-kake-bole': r182,
   'koshh-kake-bole-udbhid-o-prani-kosh': r183,
   'koyla-tel-gas-kibhabe-toiri': r184,
-  'krishnochura-hijol-bangladesher-gach': r185,
-  'kritrim-buddhimotta-ki': r186,
-  'kritrim-upogroho-ki': r187,
-  'kriyar-kal-koto-prokar': r188,
-  'kuasha-o-shishir': r189,
-  'kukurer-kamor-jolatonko': r190,
-  'landforms-earth-surface-guide': r191,
-  'lav-khoti-hishab-kibhabe': r192,
-  'lebur-battery-banano': r193,
-  'lens-kake-bole-chokh-kibhabe-dekhe': r194,
-  'likhoner-itihas-lipi': r195,
-  'lingo-porivorton': r196,
-  'lobon-pani-theke-alada-korbo-kibhabe': r197,
-  'losagu-gosagu-nirnoy': r198,
-  'maddhakorshon-ki-jinis-niche-pore-ken': r199,
-  'magic-square-jadu-borgo': r200,
-  'mahasthangarh-paharpur': r201,
-  'manusher-shorire-koyti-har': r202,
-  'market-economy-prices-guide': r203,
-  'mati-kake-bole-matir-stor': r204,
-  'mecho-bagh-bangladesher-buno-biral': r205,
-  'medicinal-spice-plants-guide': r206,
-  'megh-theke-bristi-name-kibhabe': r207,
-  'megher-dhoron-koto-prokar': r208,
-  'meter-centimeter-kilometer-roopantor': r209,
-  'mishron-ar-joug-er-parthokko': r210,
-  'mishron-prithokikoroner-poddhoti': r211,
-  'modhupur-shalbon': r212,
-  'mohadesh-o-mohasagor': r213,
-  'money-income-work-guide': r214,
-  'money-safety-scam-guide': r215,
-  'mongol-grohe-rover-o-pran': r216,
-  'moricha-keno-dhore-protirodh': r217,
-  'moshar-jiboncokro': r218,
-  'mostishko-o-snayutontro': r219,
-  'moulik-podartho-o-protik': r220,
-  'mousumi-bayu-kake-bole': r221,
-  'namta-mone-rakhar-koushol': r222,
-  'nazrul-shishutosh-kobita': r223,
-  'newton-er-tin-sutro-sohoj-udaharone': r224,
-  'nijer-shorirer-sima-o-shommoti': r225,
-  'nirapod-khabar': r226,
-  'nirapod-khabarer-panchti-obhyash': r227,
-  'nobhochari-mohakashe-kibhabe-thake': r228,
-  'nokkhotrer-jibonchokro': r229,
-  'notto-o-shotto-bidhan': r230,
-  'notun-poristhitite-uddheg-komabo': r231,
-  'oikik-niyom-onko': r232,
-  'okkhangsho-o-draghimangsho': r233,
-  'online-e-byaktigoto-tothyo-rokkha': r234,
-  'online-nirapotta-shishu': r235,
-  'online-protarona-pin-otp': r236,
-  'onnoke-bad-dewa-o-ontorbhukti': r237,
-  'onucched-o-rochona-lekhar-niyom': r238,
-  'onupat-o-somanupat': r239,
-  'ovidhan-dekhar-niyom': r240,
-  'pakhir-boishishtyo': r241,
-  'pani-bishuddhokoron-arsenic': r242,
-  'panichokro-kake-bole': r243,
-  'panite-doba-protirodh': r244,
-  'panta-bhat-o-gajon': r245,
-  'parbotto-chottogram-prokriti': r246,
-  'paribesh-dushon-prani-gachhe-prabhav': r247,
-  'pathor-ar-fossil-kibhabe-toiri': r248,
-  'patterns-logic-puzzles-guide': r249,
-  'penicillin-abishkar-o-antibiotic': r250,
-  'periodic-table-beginner-guide': r251,
-  'pie-chart-lekhochitro-akar-niyom': r252,
-  'plastic-borjo-komabo-kibhabe': r253,
-  'pluto-ki-groho': r254,
-  'pod-kake-bole-koto-prokar': r255,
-  'podarther-obostha': r256,
-  'pohela-boishakh-itihas': r257,
-  'polymer-o-plastic': r258,
-  'ponchoindriyo-kibhabe-kaj-kore': r259,
-  'poribahi-o-oporibahi-kake-bole': r260,
-  'porikkhar-voy-komano': r261,
-  'porimap-ekok-rupantor': r262,
-  'porimap-er-jonno-shothik-jontra': r263,
-  'porimaper-jontro': r264,
-  'poripak-tontro-khabar-hojom': r265,
-  'porjobekkhon-ar-onumaner-parthokko': r266,
-  'poromanu-ar-onur-parthokko-ki': r267,
-  'poromanur-gothon': r268,
-  'poshak-shilpo-bangladesh': r269,
-  'potongo-kake-bole-boishishto': r270,
-  'pranir-shrenibibhag': r271,
-  'probad-bakko-ortho': r272,
-  'prossedon-o-gacher-pani-tana': r273,
-  'protibondhi-bondhu-ontorbhukti': r274,
-  'protidhwoni-kake-bole-shobder-boishishto': r275,
-  'prottoy-kake-bole': r276,
-  'proyojon-ar-icchar-parthokko': r277,
-  'pythagoras-upapadyo': r278,
-  'rabindranath-thakur-jiboni': r279,
-  'rag-hole-shorir-mone-ki-hoy': r280,
-  'ranna-korle-khabarer-ki-bodle': r281,
-  'rannaghorer-roshayon': r282,
-  'rannay-pushti-nosto-hoy-keno': r283,
-  'rasayonik-bikriya-kake-bole': r284,
-  'rashichokrer-taramondol-jyotirbidya': r285,
-  'rasta-par-howar-niyom': r286,
-  'rastar-khabar-nirapod-kina': r287,
-  'recycling-o-3r': r288,
-  'remittance-o-rotani-bangladesh': r289,
-  'rin-ki-khudro-rin-jamanot': r290,
-  'rinatmok-songkha-o-songkha-rekha': r291,
-  'ritu-poriborton-kiser-karone': r292,
-  'rocket-kibhabe-orbit-e-uthe': r293,
-  'rokter-upadan-o-group': r294,
-  'roman-songkha-lekhar-niyom': r295,
-  'saban-kibhabe-moyla-tole': r296,
-  'sadhu-o-cholito-vasha': r297,
-  'saint-martin-probal-dwip': r298,
-  'salokshongshleshon-kake-bole': r299,
-  'sap-e-katle-koronio': r300,
-  'saransho-o-sarmormo': r301,
-  'satellite-space-mission-guide': r302,
-  'seasonal-fol-shobji-khawa-bhalo-ken': r303,
-  'serial-ar-parallel-circuit-parthokko': r304,
-  'set-kake-bole': r305,
-  'shadhinota-o-bijoy-dibosh': r306,
-  'shila-koto-prokar': r307,
-  'shishu-mittha-bolle-koronio': r308,
-  'shishuke-bishkriya-theke-rokkha': r309,
-  'shishuke-shobar-samne-kotha-bola': r310,
-  'shishuke-takar-hisab-shekhano': r311,
-  'shishur-dine-koto-pani': r312,
-  'shishur-doinik-rutin': r313,
-  'shishur-ghum-koto-ghonta': r314,
-  'shishur-jonno-roj-porar-obhyash': r315,
-  'shishur-jonno-sohoj-budget-kibhabe': r316,
-  'shishur-nirapotta-sporsho': r317,
-  'shishur-rag-niyontron-koushol': r318,
-  'shishur-rag-samlano': r319,
-  'shishur-screen-time-nirapod-internet': r320,
-  'shobder-shrenibibhag-utso': r321,
-  'shobdo-kibhabe-chole': r322,
-  'shokti-poriborton-er-porikkha': r323,
-  'shoktir-rupantor': r324,
-  'shorkora-protein-fat-er-kaj-ki': r325,
-  'shorol-ar-chokrobiddhi-suder-parthokko': r326,
-  'shushom-khabar-thala': r327,
-  'shwason-tontro-o-fusfus': r328,
-  'social-manners-responsibility-guide': r329,
-  'somantoral-rekha-o-kon': r330,
-  'somarthok-shobdo-kake-bole': r331,
-  'somas-kake-bole-koto-prokar': r332,
-  'sombhabona-onko': r333,
-  'somotullo-bhognangsho-kibhabe-bujhbo': r334,
-  'sonchoy-o-bilombito-tripti': r335,
-  'sondhi-kake-bole-prokarbhed': r336,
-  'sorol-jontro-kake-bole': r337,
-  'sorol-o-chokrobriddhi-sud': r338,
-  'sorol-onker-niyom-bodmas': r339,
-  'sorol-somikoron-somadhan': r340,
-  'souro-shokti-solar-panel': r341,
-  'sourojogoter-groho': r342,
-  'spices-how-they-work-guide': r343,
-  'static-bidyut-kibhabe-toiri-hoy': r344,
-  'sthanio-man-kake-bole': r345,
-  'suchok-o-suchoker-niyom': r346,
-  'sukumar-ray-abol-tabol': r347,
-  'sunami-ki-kibhabe-hoy': r348,
-  'surjo-ki-diye-toiri': r349,
-  'sushom-khabarer-thala-kemon': r350,
-  'taka-ferot-hishab-kibhabe': r351,
-  'taka-jomano-lokkho-thik-korbo-kibhabe': r352,
-  'taka-kotha-theke-elo-bangladesh-bank': r353,
-  'takar-note-ke-chape-jal-note': r354,
-  'tap-ar-tapmatra-ki-ek': r355,
-  'tap-sonchalon-koy-prokar': r356,
-  'tapmatrar-skel-celsius-fahrenheit': r357,
-  'taramondol-ba-nokkhotromondol-kake-bole': r358,
-  'tarit-chumbok-o-motor': r359,
-  'telephone-ke-abishkar-koren': r360,
-  'thakurmar-jhuli-o-rupkotha': r361,
-  'thankuni-tulsi-nim-oushodhi-gach': r362,
-  'tika-kibhabe-kaj-kore': r363,
-  'torit-probah-ohm-sutro': r364,
-  'tornado-o-ghurnijhor-parthokko': r365,
-  'torongo-kake-bole': r366,
-  'tribhuj-koto-prokar': r367,
-  'udbhider-shrenibibhag': r368,
-  'uddokta-kake-bole-byabsa-shuru': r369,
-  'udojahaj-kibhabe-ore': r370,
-  'ukti-poriborton': r371,
-  'upasorga-kake-bole': r372,
-  'utpadok-bishleshon': r373,
-  'virus-o-bacteria-parthokko': r374,
-  'vitamin-er-obhabjonito-rog': r375,
-  'vor-ar-vor-er-parthokko': r376,
-  'zakat-ki-dan-o-sahajjo': r377,
+  'krimi-protirodh': r185,
+  'krishnochura-hijol-bangladesher-gach': r186,
+  'kritrim-buddhimotta-ki': r187,
+  'kritrim-upogroho-ki': r188,
+  'kriyar-kal-koto-prokar': r189,
+  'kuasha-o-shishir': r190,
+  'kukurer-kamor-jolatonko': r191,
+  'landforms-earth-surface-guide': r192,
+  'lav-khoti-hishab-kibhabe': r193,
+  'lebur-battery-banano': r194,
+  'lens-kake-bole-chokh-kibhabe-dekhe': r195,
+  'likhoner-itihas-lipi': r196,
+  'lingo-porivorton': r197,
+  'lobon-pani-theke-alada-korbo-kibhabe': r198,
+  'losagu-gosagu-nirnoy': r199,
+  'maddhakorshon-ki-jinis-niche-pore-ken': r200,
+  'magic-square-jadu-borgo': r201,
+  'mahasthangarh-paharpur': r202,
+  'manchitro-porar-niyom': r203,
+  'manusher-shorire-koyti-har': r204,
+  'market-economy-prices-guide': r205,
+  'mati-kake-bole-matir-stor': r206,
+  'mecho-bagh-bangladesher-buno-biral': r207,
+  'medicinal-spice-plants-guide': r208,
+  'megh-theke-bristi-name-kibhabe': r209,
+  'megher-dhoron-koto-prokar': r210,
+  'meter-centimeter-kilometer-roopantor': r211,
+  'mishron-ar-joug-er-parthokko': r212,
+  'mishron-prithokikoroner-poddhoti': r213,
+  'modhupur-shalbon': r214,
+  'mohadesh-o-mohasagor': r215,
+  'money-income-work-guide': r216,
+  'money-safety-scam-guide': r217,
+  'mongol-grohe-rover-o-pran': r218,
+  'moricha-keno-dhore-protirodh': r219,
+  'moshar-jiboncokro': r220,
+  'mostishko-o-snayutontro': r221,
+  'moulik-podartho-o-protik': r222,
+  'moumachi-o-modhu': r223,
+  'mousumi-bayu-kake-bole': r224,
+  'namta-mone-rakhar-koushol': r225,
+  'nazrul-shishutosh-kobita': r226,
+  'newton-er-tin-sutro-sohoj-udaharone': r227,
+  'nijer-shorirer-sima-o-shommoti': r228,
+  'nirapod-khabar': r229,
+  'nirapod-khabarer-panchti-obhyash': r230,
+  'nobhochari-mohakashe-kibhabe-thake': r231,
+  'nokkhotrer-jibonchokro': r232,
+  'notto-o-shotto-bidhan': r233,
+  'notun-poristhitite-uddheg-komabo': r234,
+  'oikik-niyom-onko': r235,
+  'okkhangsho-o-draghimangsho': r236,
+  'online-e-byaktigoto-tothyo-rokkha': r237,
+  'online-nirapotta-shishu': r238,
+  'online-protarona-pin-otp': r239,
+  'onnoke-bad-dewa-o-ontorbhukti': r240,
+  'onucched-o-rochona-lekhar-niyom': r241,
+  'onupat-o-somanupat': r242,
+  'ovidhan-dekhar-niyom': r243,
+  'pakhir-boishishtyo': r244,
+  'pani-bishuddhokoron-arsenic': r245,
+  'panichokro-kake-bole': r246,
+  'panite-doba-protirodh': r247,
+  'panta-bhat-o-gajon': r248,
+  'parbotto-chottogram-prokriti': r249,
+  'paribesh-dushon-prani-gachhe-prabhav': r250,
+  'pathor-ar-fossil-kibhabe-toiri': r251,
+  'patterns-logic-puzzles-guide': r252,
+  'penicillin-abishkar-o-antibiotic': r253,
+  'periodic-table-beginner-guide': r254,
+  'pie-chart-lekhochitro-akar-niyom': r255,
+  'plastic-borjo-komabo-kibhabe': r256,
+  'pluto-ki-groho': r257,
+  'pod-kake-bole-koto-prokar': r258,
+  'podarther-obostha': r259,
+  'pohela-boishakh-itihas': r260,
+  'polymer-o-plastic': r261,
+  'ponchoindriyo-kibhabe-kaj-kore': r262,
+  'poribahi-o-oporibahi-kake-bole': r263,
+  'porikkhar-voy-komano': r264,
+  'porimap-ekok-rupantor': r265,
+  'porimap-er-jonno-shothik-jontra': r266,
+  'porimaper-jontro': r267,
+  'poripak-tontro-khabar-hojom': r268,
+  'porisonkhyan-gonosonkhya-sarani': r269,
+  'porjobekkhon-ar-onumaner-parthokko': r270,
+  'poromanu-ar-onur-parthokko-ki': r271,
+  'poromanur-gothon': r272,
+  'poshak-shilpo-bangladesh': r273,
+  'potongo-kake-bole-boishishto': r274,
+  'pranir-shrenibibhag': r275,
+  'probad-bakko-ortho': r276,
+  'prossedon-o-gacher-pani-tana': r277,
+  'protibondhi-bondhu-ontorbhukti': r278,
+  'protidhwoni-kake-bole-shobder-boishishto': r279,
+  'prottoy-kake-bole': r280,
+  'proyojon-ar-icchar-parthokko': r281,
+  'pythagoras-upapadyo': r282,
+  'rabindranath-thakur-jiboni': r283,
+  'rag-hole-shorir-mone-ki-hoy': r284,
+  'ranna-korle-khabarer-ki-bodle': r285,
+  'rannaghorer-roshayon': r286,
+  'rannay-pushti-nosto-hoy-keno': r287,
+  'rasayonik-bikriya-kake-bole': r288,
+  'rashichokrer-taramondol-jyotirbidya': r289,
+  'rasta-par-howar-niyom': r290,
+  'rastar-khabar-nirapod-kina': r291,
+  'recycling-o-3r': r292,
+  'remittance-o-rotani-bangladesh': r293,
+  'rin-ki-khudro-rin-jamanot': r294,
+  'rinatmok-songkha-o-songkha-rekha': r295,
+  'ritu-poriborton-kiser-karone': r296,
+  'rocket-kibhabe-orbit-e-uthe': r297,
+  'rokter-upadan-o-group': r298,
+  'roman-songkha-lekhar-niyom': r299,
+  'royal-bengal-tiger': r300,
+  'saban-kibhabe-moyla-tole': r301,
+  'sadhu-o-cholito-vasha': r302,
+  'saint-martin-probal-dwip': r303,
+  'salokshongshleshon-kake-bole': r304,
+  'sap-e-katle-koronio': r305,
+  'saransho-o-sarmormo': r306,
+  'satellite-space-mission-guide': r307,
+  'seasonal-fol-shobji-khawa-bhalo-ken': r308,
+  'serial-ar-parallel-circuit-parthokko': r309,
+  'set-kake-bole': r310,
+  'shadhinota-o-bijoy-dibosh': r311,
+  'shila-koto-prokar': r312,
+  'shishu-mittha-bolle-koronio': r313,
+  'shishuke-bishkriya-theke-rokkha': r314,
+  'shishuke-shobar-samne-kotha-bola': r315,
+  'shishuke-takar-hisab-shekhano': r316,
+  'shishur-dine-koto-pani': r317,
+  'shishur-doinik-rutin': r318,
+  'shishur-ghum-koto-ghonta': r319,
+  'shishur-jonno-roj-porar-obhyash': r320,
+  'shishur-jonno-sohoj-budget-kibhabe': r321,
+  'shishur-nirapotta-sporsho': r322,
+  'shishur-rag-niyontron-koushol': r323,
+  'shishur-rag-samlano': r324,
+  'shishur-screen-time-nirapod-internet': r325,
+  'shobder-shrenibibhag-utso': r326,
+  'shobdo-kibhabe-chole': r327,
+  'shokti-poriborton-er-porikkha': r328,
+  'shoktir-rupantor': r329,
+  'shorkora-protein-fat-er-kaj-ki': r330,
+  'shorol-ar-chokrobiddhi-suder-parthokko': r331,
+  'shushom-khabar-thala': r332,
+  'shwason-tontro-o-fusfus': r333,
+  'social-manners-responsibility-guide': r334,
+  'somantoral-rekha-o-kon': r335,
+  'somarthok-shobdo-kake-bole': r336,
+  'somas-kake-bole-koto-prokar': r337,
+  'sombhabona-onko': r338,
+  'somotullo-bhognangsho-kibhabe-bujhbo': r339,
+  'sonchoy-o-bilombito-tripti': r340,
+  'sondhi-kake-bole-prokarbhed': r341,
+  'sorol-jontro-kake-bole': r342,
+  'sorol-o-chokrobriddhi-sud': r343,
+  'sorol-onker-niyom-bodmas': r344,
+  'sorol-somikoron-somadhan': r345,
+  'souro-shokti-solar-panel': r346,
+  'sourojogoter-groho': r347,
+  'spices-how-they-work-guide': r348,
+  'static-bidyut-kibhabe-toiri-hoy': r349,
+  'sthanio-man-kake-bole': r350,
+  'suchok-o-suchoker-niyom': r351,
+  'sukumar-ray-abol-tabol': r352,
+  'sunami-ki-kibhabe-hoy': r353,
+  'surjo-ki-diye-toiri': r354,
+  'sushom-khabarer-thala-kemon': r355,
+  'taka-ferot-hishab-kibhabe': r356,
+  'taka-jomano-lokkho-thik-korbo-kibhabe': r357,
+  'taka-kotha-theke-elo-bangladesh-bank': r358,
+  'takar-note-ke-chape-jal-note': r359,
+  'tap-ar-tapmatra-ki-ek': r360,
+  'tap-e-podarther-proshoron': r361,
+  'tap-sonchalon-koy-prokar': r362,
+  'tapmatrar-skel-celsius-fahrenheit': r363,
+  'taramondol-ba-nokkhotromondol-kake-bole': r364,
+  'tarit-chumbok-o-motor': r365,
+  'telephone-ke-abishkar-koren': r366,
+  'thakurmar-jhuli-o-rupkotha': r367,
+  'thankuni-tulsi-nim-oushodhi-gach': r368,
+  'tika-kibhabe-kaj-kore': r369,
+  'torit-probah-ohm-sutro': r370,
+  'tornado-o-ghurnijhor-parthokko': r371,
+  'torongo-kake-bole': r372,
+  'tribhuj-koto-prokar': r373,
+  'udbhider-shrenibibhag': r374,
+  'uddokta-kake-bole-byabsa-shuru': r375,
+  'udojahaj-kibhabe-ore': r376,
+  'ukti-poriborton': r377,
+  'upasorga-kake-bole': r378,
+  'utpadok-bishleshon': r379,
+  'virus-o-bacteria-parthokko': r380,
+  'vitamin-er-obhabjonito-rog': r381,
+  'vor-ar-vor-er-parthokko': r382,
+  'zakat-ki-dan-o-sahajjo': r383,
 };
