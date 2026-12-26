@@ -25,6 +25,7 @@ import chapterGapGuides from './posts/chapter-gaps';
 import scheduledGuides from './posts/scheduled';
 import legacyFeaturedAnswers from './posts/legacy-featured-answers';
 import { EDITORIAL_SOURCES } from './posts/editorial-sources';
+import { REWRITES } from './posts/geo';
 
 export * from './blog-types';
 
@@ -104,7 +105,12 @@ const articleDrafts: Post[] = [
 ];
 
 /** Every article, including those scheduled for a later day. Visitors only ever see `livePosts()`. */
-export const ALL_POSTS: Post[] = articleDrafts.map((post) => {
+export const ALL_POSTS: Post[] = articleDrafts.map((draft) => {
+  // A later full rewrite replaces the draft's text; its new sources are added to the old refs.
+  const rewrite = REWRITES[draft.slug];
+  const post = rewrite
+    ? { ...draft, ...rewrite, refs: [...draft.refs, ...(rewrite.refs ?? []).filter((r) => !draft.refs.some((old) => old.href === r.href))] }
+    : draft;
   const featuredAnswer = post.featuredAnswer ?? legacyFeaturedAnswers[post.slug];
   if (!featuredAnswer) throw new Error(`missing direct answer for blog article: ${post.slug}`);
   const source = EDITORIAL_SOURCES[post.cluster];
