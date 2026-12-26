@@ -56,28 +56,34 @@ import r52 from './graph-e-tothyo-porbo-kibhabe.json';
 import r53 from './groho-surjer-charpashe-ghore-ken.json';
 import r54 from './gun-ar-jog-kokhon-korbo.json';
 import r55 from './hater-lekha-bhalo-korar-upay.json';
-import r56 from './jantrik-subidha.json';
-import r57 from './khaddyer-upadan.json';
-import r58 from './landforms-earth-surface-guide.json';
-import r59 from './market-economy-prices-guide.json';
-import r60 from './medicinal-spice-plants-guide.json';
-import r61 from './mishron-ar-joug-er-parthokko.json';
-import r62 from './money-income-work-guide.json';
-import r63 from './money-safety-scam-guide.json';
-import r64 from './nirapod-khabar.json';
-import r65 from './online-nirapotta-shishu.json';
-import r66 from './panichokro-kake-bole.json';
-import r67 from './podarther-obostha.json';
-import r68 from './porimap-ekok-rupantor.json';
-import r69 from './porimaper-jontro.json';
-import r70 from './poromanur-gothon.json';
-import r71 from './salokshongshleshon-kake-bole.json';
-import r72 from './shishuke-takar-hisab-shekhano.json';
-import r73 from './shishur-nirapotta-sporsho.json';
-import r74 from './shishur-rag-samlano.json';
-import r75 from './shoktir-rupantor.json';
-import r76 from './shushom-khabar-thala.json';
-import r77 from './sorol-o-chokrobriddhi-sud.json';
+import r56 from './hridoy-rokto-shorire-kibhabe-chalay.json';
+import r57 from './inventions-history-design-guide.json';
+import r58 from './jantrik-subidha.json';
+import r59 from './jiboboichitro-rokkhar-upay.json';
+import r60 from './kar-chinho-kibhabe-shobdo-gore.json';
+import r61 from './kenar-age-dam-tulona-korbo-kibhabe.json';
+import r62 from './khaddyer-upadan.json';
+import r63 from './khaddyo-shrinkhol-o-jal-ki.json';
+import r64 from './landforms-earth-surface-guide.json';
+import r65 from './market-economy-prices-guide.json';
+import r66 from './medicinal-spice-plants-guide.json';
+import r67 from './mishron-ar-joug-er-parthokko.json';
+import r68 from './money-income-work-guide.json';
+import r69 from './money-safety-scam-guide.json';
+import r70 from './nirapod-khabar.json';
+import r71 from './online-nirapotta-shishu.json';
+import r72 from './panichokro-kake-bole.json';
+import r73 from './podarther-obostha.json';
+import r74 from './porimap-ekok-rupantor.json';
+import r75 from './porimaper-jontro.json';
+import r76 from './poromanur-gothon.json';
+import r77 from './salokshongshleshon-kake-bole.json';
+import r78 from './shishuke-takar-hisab-shekhano.json';
+import r79 from './shishur-nirapotta-sporsho.json';
+import r80 from './shishur-rag-samlano.json';
+import r81 from './shoktir-rupantor.json';
+import r82 from './shushom-khabar-thala.json';
+import r83 from './sorol-o-chokrobriddhi-sud.json';
 
 export type Rewrite = Partial<Pick<Post, 'title' | 'description' | 'featuredAnswer' | 'intro' | 'sections' | 'faq' | 'refs'>>;
 export const REWRITES: Record<string, Rewrite> = {
@@ -137,26 +143,32 @@ export const REWRITES: Record<string, Rewrite> = {
   'groho-surjer-charpashe-ghore-ken': r53,
   'gun-ar-jog-kokhon-korbo': r54,
   'hater-lekha-bhalo-korar-upay': r55,
-  'jantrik-subidha': r56,
-  'khaddyer-upadan': r57,
-  'landforms-earth-surface-guide': r58,
-  'market-economy-prices-guide': r59,
-  'medicinal-spice-plants-guide': r60,
-  'mishron-ar-joug-er-parthokko': r61,
-  'money-income-work-guide': r62,
-  'money-safety-scam-guide': r63,
-  'nirapod-khabar': r64,
-  'online-nirapotta-shishu': r65,
-  'panichokro-kake-bole': r66,
-  'podarther-obostha': r67,
-  'porimap-ekok-rupantor': r68,
-  'porimaper-jontro': r69,
-  'poromanur-gothon': r70,
-  'salokshongshleshon-kake-bole': r71,
-  'shishuke-takar-hisab-shekhano': r72,
-  'shishur-nirapotta-sporsho': r73,
-  'shishur-rag-samlano': r74,
-  'shoktir-rupantor': r75,
-  'shushom-khabar-thala': r76,
-  'sorol-o-chokrobriddhi-sud': r77,
+  'hridoy-rokto-shorire-kibhabe-chalay': r56,
+  'inventions-history-design-guide': r57,
+  'jantrik-subidha': r58,
+  'jiboboichitro-rokkhar-upay': r59,
+  'kar-chinho-kibhabe-shobdo-gore': r60,
+  'kenar-age-dam-tulona-korbo-kibhabe': r61,
+  'khaddyer-upadan': r62,
+  'khaddyo-shrinkhol-o-jal-ki': r63,
+  'landforms-earth-surface-guide': r64,
+  'market-economy-prices-guide': r65,
+  'medicinal-spice-plants-guide': r66,
+  'mishron-ar-joug-er-parthokko': r67,
+  'money-income-work-guide': r68,
+  'money-safety-scam-guide': r69,
+  'nirapod-khabar': r70,
+  'online-nirapotta-shishu': r71,
+  'panichokro-kake-bole': r72,
+  'podarther-obostha': r73,
+  'porimap-ekok-rupantor': r74,
+  'porimaper-jontro': r75,
+  'poromanur-gothon': r76,
+  'salokshongshleshon-kake-bole': r77,
+  'shishuke-takar-hisab-shekhano': r78,
+  'shishur-nirapotta-sporsho': r79,
+  'shishur-rag-samlano': r80,
+  'shoktir-rupantor': r81,
+  'shushom-khabar-thala': r82,
+  'sorol-o-chokrobriddhi-sud': r83,
 };
