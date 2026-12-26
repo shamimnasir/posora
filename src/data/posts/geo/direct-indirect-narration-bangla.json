@@ -1,0 +1,410 @@
+{
+ "description": "বক্তার কথা হুবহু লিখলে direct speech, নিজের ভাষায় জানালে indirect speech। Tense, pronoun ও সময়ের শব্দ বদলের ছক, ধাপ ও উত্তরসহ অনুশীলন।",
+ "featuredAnswer": "বক্তার কথা হুবহু উদ্ধৃতিচিহ্নের ভেতরে লেখাকে direct speech বলে: He said, “I am busy.” সেই কথা নিজের ভাষায় জানালে হয় indirect speech: He said that he was busy. Reporting verb অতীত হলে সাধারণত tense এক ধাপ পিছিয়ে যায়, আর প্রয়োজনমতো pronoun, সময় ও স্থানের শব্দ বদলায়।",
+ "intro": [
+  "ইংরেজি পরীক্ষায় narration change মানে direct speech থেকে indirect speech করা, অথবা উল্টোটা। নিয়ম মুখস্থ করার আগে তিনটি প্রশ্ন করলেই কাজ সহজ হয়: কে বলেছে, কাকে বলেছে, আর কখন বলেছে।",
+  "এই লেখায় প্রথমে সংজ্ঞা ও বদলের ধাপ আছে। তারপর প্রতিটি নিয়ম আলাদা ছকে, শেষে সাধারণ ভুল আর উত্তরসহ অনুশীলন।"
+ ],
+ "sections": [
+  {
+   "h": "Narration কাকে বলে",
+   "p": [
+    "কারও বলা কথা অন্যকে জানানোর ভঙ্গিকে ইংরেজি ব্যাকরণে narration বলে। Narration দুই প্রকার: direct speech ও indirect speech। Direct speech-এ বক্তার কথা উদ্ধৃতিচিহ্নের ভেতরে হুবহু থাকে, আর indirect speech-এ একই কথা উদ্ধৃতিচিহ্ন ছাড়া, প্রয়োজনমতো শব্দ বদলে, যিনি জানাচ্ছেন তাঁর ভাষায় লেখা হয়।",
+    "Rafi said, “I like football.” বাক্যটি direct speech। এর indirect রূপ: Rafi said that he liked football."
+   ],
+   "table": {
+    "caption": "Direct speech বাক্যের অংশগুলোর নাম",
+    "headers": [
+     "অংশের নাম",
+     "কোথায় থাকে",
+     "উদাহরণে কোনটি"
+    ],
+    "rows": [
+     [
+      "Reporting part",
+      "উদ্ধৃতিচিহ্নের বাইরে",
+      "Rafi said"
+     ],
+     [
+      "Reporting verb",
+      "Reporting part-এর ভেতরের verb",
+      "said"
+     ],
+     [
+      "Reported speech",
+      "উদ্ধৃতিচিহ্নের ভেতরে",
+      "I like football"
+     ],
+     [
+      "বক্তা",
+      "যিনি কথাটি বলেছেন",
+      "Rafi"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Narration বদলের ধাপ",
+   "p": [
+    "Direct speech থেকে indirect speech করতে পাঁচটি কাজ পরপর করো: বাক্যের ধরন চেনো, reporting verb ও সংযোগকারী শব্দ ঠিক করো, pronoun বদলাও, tense বদলাও, সবশেষে সময় ও স্থানের শব্দ দেখো। প্রতিবার একই ক্রমে কাজ করলে কোনো অংশ বাদ পড়ার আশঙ্কা কমে যায়।",
+    "নিচে একটি বাক্য ধাপে ধাপে বদলানো হলো। বাক্য: Mitu said to me, “I will visit your school tomorrow.”"
+   ],
+   "steps": [
+    "ধরন চেনো: বাক্যটি একটি সাধারণ বিবৃতি, অর্থাৎ assertive sentence।",
+    "Reporting verb ও সংযোগ: said to me হবে told me, তারপর বসবে that। কমা ও উদ্ধৃতিচিহ্ন উঠে যাবে।",
+    "Pronoun: I মানে বক্তা মিতু, তাই she। Your মানে শ্রোতা অর্থাৎ আমার, তাই my।",
+    "Tense: told অতীত, তাই will হবে would।",
+    "সময়ের শব্দ: tomorrow হবে the next day।",
+    "পুরো উত্তর: Mitu told me that she would visit my school the next day."
+   ]
+  },
+  {
+   "h": "Tense বদলের নিয়ম",
+   "p": [
+    "Reporting verb past tense-এ থাকলে, যেমন said, told বা asked, reported speech-এর tense সাধারণত এক ধাপ অতীতে সরে যায়। ইংরেজিতে এই সরে যাওয়াকে backshift বলে। Present indefinite হয় past indefinite, past indefinite হয় past perfect, আর will হয় would।",
+    "নিচের ছকে প্রতিটি tense-এর বদল উদাহরণসহ দেখো।",
+    "Must-এর বেলায় বাধ্যবাধকতা বোঝালে had to লেখা যায়। “I must go.” থেকে He said that he had to go."
+   ],
+   "table": {
+    "caption": "Reporting verb অতীত হলে tense কোথায় যায়",
+    "headers": [
+     "Direct speech-এ",
+     "উদাহরণ",
+     "Indirect speech-এ",
+     "উদাহরণ"
+    ],
+    "rows": [
+     [
+      "Present indefinite",
+      "“I like mangoes.”",
+      "Past indefinite",
+      "He said that he liked mangoes."
+     ],
+     [
+      "Present continuous",
+      "“I am reading.”",
+      "Past continuous",
+      "She said that she was reading."
+     ],
+     [
+      "Present perfect",
+      "“I have eaten.”",
+      "Past perfect",
+      "He said that he had eaten."
+     ],
+     [
+      "Present perfect continuous",
+      "“I have been waiting.”",
+      "Past perfect continuous",
+      "She said that she had been waiting."
+     ],
+     [
+      "Past indefinite",
+      "“I saw a tiger.”",
+      "Past perfect",
+      "He said that he had seen a tiger."
+     ],
+     [
+      "Past continuous",
+      "“I was sleeping.”",
+      "Past perfect continuous",
+      "She said that she had been sleeping."
+     ],
+     [
+      "will",
+      "“I will go.”",
+      "would",
+      "He said that he would go."
+     ],
+     [
+      "can",
+      "“I can swim.”",
+      "could",
+      "She said that she could swim."
+     ],
+     [
+      "may",
+      "“It may rain.”",
+      "might",
+      "He said that it might rain."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "কখন tense বদলায় না",
+   "p": [
+    "Reporting verb present বা future tense-এ থাকলে reported speech-এর tense বদলায় না। Reporting verb অতীত হলেও চিরসত্য, বৈজ্ঞানিক সত্য বা এখনো সত্য এমন কথায় present tense রাখা যায়। Past perfect tense এবং might, could, would, should-এর মতো modal সাধারণত আগের রূপেই থাকে, কারণ এগুলোর আর এক ধাপ পেছানোর রূপ নেই।"
+   ],
+   "bullets": [
+    "Present reporting verb: He says, “I am ill.” থেকে He says that he is ill.",
+    "চিরসত্য: The teacher said, “The earth moves round the sun.” থেকে The teacher said that the earth moves round the sun.",
+    "Past perfect: She said, “I had finished.” থেকে She said that she had finished.",
+    "Modal: He said, “It might snow.” থেকে He said that it might snow.",
+    "Pronoun তবু বদলাতে পারে। উপরের প্রথম উদাহরণে tense একই, কিন্তু I বদলে he হয়েছে।"
+   ]
+  },
+  {
+   "h": "Pronoun বদলের নিয়ম",
+   "p": [
+    "Pronoun বদলাতে দেখো কথাটি কে বলেছে আর কাকে বলেছে। First person, অর্থাৎ I, my, we, বদলে যায় বক্তা অনুযায়ী, আর second person, অর্থাৎ you, your, বদলে যায় শ্রোতা অনুযায়ী। Third person, অর্থাৎ he, she, it, they, সাধারণত একই থাকে।",
+    "বক্তা আমি নিজে হলে I আর বদলায় না।",
+    "ছেলে না মেয়ে বোঝা না গেলে প্রশ্নের নাম বা সম্পর্কের শব্দটি দেখো। যেমন mother থাকলে she, father থাকলে he।"
+   ],
+   "table": {
+    "caption": "কে কাকে বলেছে দেখে pronoun বদল",
+    "headers": [
+     "Direct speech",
+     "কী বদলেছে",
+     "Indirect speech"
+    ],
+    "rows": [
+     [
+      "Nila said to me, “You can use my pen.”",
+      "you থেকে I, my থেকে her",
+      "Nila told me that I could use her pen."
+     ],
+     [
+      "Karim said to Mina, “I know your brother.”",
+      "I থেকে he, your থেকে her",
+      "Karim told Mina that he knew her brother."
+     ],
+     [
+      "I said to him, “I trust you.”",
+      "I একই, you থেকে him",
+      "I told him that I trusted him."
+     ],
+     [
+      "They said, “We are ready.”",
+      "we থেকে they",
+      "They said that they were ready."
+     ],
+     [
+      "He said, “She is my sister.”",
+      "she একই, my থেকে his",
+      "He said that she was his sister."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "সময় ও স্থানের শব্দ বদল",
+   "p": [
+    "কথাটি পরে বা অন্য জায়গা থেকে জানালে কাছের সময় ও স্থানের শব্দ দূরের অর্থের শব্দে বদলায়। যেমন now হয় then, today হয় that day, here হয় there। একই দিনে এবং একই জায়গায় দাঁড়িয়ে কথাটি জানালে শব্দগুলো না বদলালেও চলে।",
+    "পরীক্ষার প্রশ্নে আলাদা ইঙ্গিত না থাকলে ছক মেনে বদলাও।"
+   ],
+   "table": {
+    "caption": "সময় ও স্থানের শব্দের পরিবর্তন",
+    "headers": [
+     "Direct speech-এ",
+     "Indirect speech-এ"
+    ],
+    "rows": [
+     [
+      "now",
+      "then"
+     ],
+     [
+      "today",
+      "that day"
+     ],
+     [
+      "tonight",
+      "that night"
+     ],
+     [
+      "yesterday",
+      "the day before বা the previous day"
+     ],
+     [
+      "tomorrow",
+      "the next day বা the following day"
+     ],
+     [
+      "ago",
+      "before"
+     ],
+     [
+      "this, these",
+      "that, those"
+     ],
+     [
+      "here",
+      "there"
+     ],
+     [
+      "last week",
+      "the previous week"
+     ],
+     [
+      "next month",
+      "the following month"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "প্রশ্নবোধক বাক্যের narration",
+   "p": [
+    "প্রশ্নবোধক বাক্য indirect করলে said to বদলে asked হয় এবং প্রশ্নটি সাধারণ বিবৃতির ক্রমে বসে, অর্থাৎ আগে subject, পরে verb। হ্যাঁ বা না দিয়ে উত্তর হয় এমন প্রশ্নে if বা whether বসে। What, where, why-জাতীয় প্রশ্নে প্রশ্নবোধক শব্দটিই সংযোগের কাজ করে, আলাদা that লাগে না।",
+    "Do, does ও did সাহায্যকারী verb হিসেবে থাকলে উঠে যায়। শেষে প্রশ্নচিহ্নের বদলে full stop বসে।"
+   ],
+   "table": {
+    "caption": "প্রশ্ন থেকে indirect speech",
+    "headers": [
+     "প্রশ্নের ধরন",
+     "Direct speech",
+     "Indirect speech"
+    ],
+    "rows": [
+     [
+      "Yes/no",
+      "She said to me, “Are you ready?”",
+      "She asked me if I was ready."
+     ],
+     [
+      "Yes/no, do দিয়ে",
+      "He said to her, “Do you play chess?”",
+      "He asked her if she played chess."
+     ],
+     [
+      "Wh-",
+      "He said to me, “Where do you live?”",
+      "He asked me where I lived."
+     ],
+     [
+      "Wh-, did দিয়ে",
+      "Father said to me, “Why did you cry?”",
+      "Father asked me why I had cried."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "আদেশ ও অনুরোধের narration",
+   "p": [
+    "আদেশ, উপদেশ, অনুরোধ বা নিষেধের বাক্যকে imperative sentence বলে। Indirect speech-এ এমন বাক্যে that বসে না, বসে to এবং verb-এর মূল রূপ, আর নিষেধ বোঝালে to-এর আগে not বসে। Reporting verb বাছতে হয় বক্তার উদ্দেশ্য দেখে: told, ordered, advised, requested বা asked।"
+   ],
+   "bullets": [
+    "আদেশ: The teacher said to us, “Sit down.” থেকে The teacher told us to sit down.",
+    "অনুরোধ: He said to me, “Please help me.” থেকে He requested me to help him. Please শব্দটি উঠে যায়।",
+    "উপদেশ: The doctor said to him, “Drink more water.” থেকে The doctor advised him to drink more water.",
+    "নিষেধ: Mother said to me, “Don’t go out.” থেকে Mother told me not to go out.",
+    "প্রস্তাব: Rina said, “Let us play.” থেকে Rina suggested that they should play."
+   ]
+  },
+  {
+   "h": "Optative ও exclamatory বাক্য",
+   "p": [
+    "প্রার্থনা বা শুভকামনার বাক্য optative sentence, আর আনন্দ, দুঃখ বা বিস্ময়ের বাক্য exclamatory sentence। Indirect speech-এ optative বাক্যে wished বা prayed এবং exclamatory বাক্যে exclaimed with joy, sorrow বা wonder লেখা হয়। দুই ধরনের বাক্যই শেষ পর্যন্ত সাধারণ বিবৃতি হয়ে যায়, বিস্ময়চিহ্ন থাকে না।",
+    "এই দুই ধরনের উত্তর বইভেদে একটু আলাদা হতে পারে। তোমার শ্রেণির বইয়ে যে রূপ আছে, পরীক্ষায় সেই রূপ লেখাই নিরাপদ।"
+   ],
+   "bullets": [
+    "Grandma said to me, “May you be happy!” থেকে Grandma wished that I might be happy.",
+    "He said, “What a beautiful bird!” থেকে He exclaimed with wonder that it was a very beautiful bird.",
+    "They said, “Hurrah! We have won.” থেকে They exclaimed with joy that they had won.",
+    "She said, “Alas! I have lost my bag.” থেকে She exclaimed with sorrow that she had lost her bag."
+   ]
+  },
+  {
+   "h": "Narration-এ সাধারণ ভুল",
+   "p": [
+    "Narration বদলে বেশি ভুল হয় প্রশ্নবোধক বাক্যে শব্দের ক্রম, told-এর পরে ব্যক্তি এবং অপ্রয়োজনীয় that নিয়ে। Told-এর পরে কাকে বলা হলো তা লিখতে হয়, said-এর পরে সরাসরি ব্যক্তি বসে না। নিচের ছকে ভুল ও শুদ্ধ বাক্য পাশাপাশি রেখে কারণ বলা হলো।"
+   ],
+   "table": {
+    "caption": "ভুল ও শুদ্ধ বাক্য",
+    "headers": [
+     "ভুল",
+     "শুদ্ধ",
+     "কারণ"
+    ],
+    "rows": [
+     [
+      "He asked me where did I live.",
+      "He asked me where I lived.",
+      "আগে subject, পরে verb"
+     ],
+     [
+      "She said me that she was ill.",
+      "She told me that she was ill.",
+      "ব্যক্তির আগে told"
+     ],
+     [
+      "He asked that if I was ready.",
+      "He asked if I was ready.",
+      "that আর if একসঙ্গে বসে না"
+     ],
+     [
+      "Mother told me to not to go.",
+      "Mother told me not to go.",
+      "not আগে, to একবার"
+     ],
+     [
+      "He said that he will go.",
+      "He said that he would go.",
+      "said অতীত, তাই would"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "নিজে করে দেখো: সংলাপের খবর",
+   "p": [
+    "পাঁচ মিনিটের একটি ছোট খেলায় narration অনুশীলন করা যায়, যেখানে বাসার একজন তোমাকে ইংরেজিতে তিনটি বাক্য বলবেন: একটি বিবৃতি, একটি প্রশ্ন ও একটি অনুরোধ। তুমি বাক্যগুলো প্রথমে direct speech-এ খাতায় লিখবে, তারপর অন্য একজনকে indirect speech-এ জানাবে। শেষে দুই রূপ মিলিয়ে দেখবে।"
+   ],
+   "steps": [
+    "খাতায় তিনটি ঘর আঁকো: কে বলেছে, কাকে বলেছে, কী বলেছে।",
+    "প্রতিটি বাক্যের পাশে লেখো বাক্যটি বিবৃতি, প্রশ্ন না অনুরোধ।",
+    "Indirect speech লিখে বদলে যাওয়া প্রতিটি শব্দের নিচে দাগ দাও।",
+    "দাগ দেওয়া প্রতিটি শব্দ কেন বদলেছে, মুখে বলো।"
+   ]
+  },
+  {
+   "h": "অনুশীলনী ও উত্তর",
+   "p": [
+    "নিচের দশটি বাক্য আগে নিজে indirect speech করো, তারপর বন্ধনীর উত্তরের সঙ্গে মেলাও। প্রথমে বাক্যের ধরন চেনো, এরপর pronoun, tense এবং সময়ের শব্দ দেখো। উত্তর না মিললে কোন ধাপে ভুল হয়েছে, খাতায় তা চিহ্নিত করো, আর একই ভুল দুবার হলে ওই নিয়মের ছকটি আবার পড়ো।"
+   ],
+   "bullets": [
+    "১. He said, “I am reading a book.” (He said that he was reading a book.)",
+    "২. She said to me, “I have finished my homework.” (She told me that she had finished her homework.)",
+    "৩. The boy said, “I saw a snake yesterday.” (The boy said that he had seen a snake the day before.)",
+    "৪. I said to him, “Are you coming?” (I asked him if he was coming.)",
+    "৫. Mother said to me, “What do you want?” (Mother asked me what I wanted.)",
+    "৬. The teacher said to the students, “Be quiet.” (The teacher told the students to be quiet.)",
+    "৭. He said to us, “Don’t make a noise.” (He told us not to make a noise.)",
+    "৮. Father said, “Honesty is the best policy.” (Father said that honesty is the best policy. কথাটি চিরসত্য ধরা হয়, তাই tense একই।)",
+    "৯. Rumi says, “I can cook.” (Rumi says that she can cook. Reporting verb present, তাই can বদলায়নি; Rumi এখানে মেয়ে।)",
+    "১০. She said to me, “Did you call me yesterday?” (She asked me if I had called her the day before.)"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Said আর told-এর মধ্যে পার্থক্য কী?",
+   "a": "Told-এর পরে কাকে বলা হয়েছে তা লিখতে হয়: He told me that he was late. Said-এর পরে সরাসরি কথাটি আসে: He said that he was late. ব্যক্তি লিখতে চাইলে said to me লেখা যায়।"
+  },
+  {
+   "q": "Indirect speech-এ if বসবে না whether?",
+   "a": "Yes/no প্রশ্নে if ও whether দুটিই শুদ্ধ, তবে if বেশি ব্যবহৃত হয়। What, where বা why-এর মতো শব্দ থাকলে if বা whether কোনোটিই বসে না।"
+  },
+  {
+   "q": "চিরসত্য হলে কি tense বদলানো ভুল?",
+   "a": "ইংরেজি ব্যবহারে চিরসত্য কথায় present ও past দুটিই দেখা যায়। স্কুলের পরীক্ষায় সাধারণত present tense রাখতে শেখানো হয়, যেমন the earth moves round the sun।"
+  },
+  {
+   "q": "Indirect speech-এ that কি বাদ দেওয়া যায়?",
+   "a": "কথ্য ইংরেজিতে said-এর পরে that প্রায়ই বাদ যায়: He said he was busy. পরীক্ষার narration change-এ that লেখাই ভালো। প্রশ্ন ও আদেশের বাক্যে that বসে না।"
+  },
+  {
+   "q": "Indirect থেকে direct speech কীভাবে করব?",
+   "a": "উল্টো পথে যাও: that, if বা to সরাও, tense এক ধাপ সামনে আনো আর pronoun বক্তার মুখের মতো করো। তারপর কমা ও উদ্ধৃতিচিহ্ন বসাও। He said that he was tired. থেকে He said, “I am tired.”"
+  }
+ ],
+ "refs": [
+  {
+   "label": "British Council LearnEnglish: Reported speech",
+   "href": "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/reported-speech",
+   "note": "Modal, এখনো সত্য এমন কথা ও চিরসত্যের বেলায় tense রাখার নিয়ম।"
+  }
+ ]
+}
