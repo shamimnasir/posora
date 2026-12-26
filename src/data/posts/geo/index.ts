@@ -43,23 +43,29 @@ import r39 from './durjog-prostuti-jruri-bag.json';
 import r40 from './empathy-inclusion-teamwork-guide.json';
 import r41 from './gacher-ongsho-o-kaj.json';
 import r42 from './ghore-boshe-biggan-porikkha.json';
-import r43 from './hater-lekha-bhalo-korar-upay.json';
-import r44 from './jantrik-subidha.json';
-import r45 from './khaddyer-upadan.json';
-import r46 from './nirapod-khabar.json';
-import r47 from './online-nirapotta-shishu.json';
-import r48 from './panichokro-kake-bole.json';
-import r49 from './podarther-obostha.json';
-import r50 from './porimap-ekok-rupantor.json';
-import r51 from './porimaper-jontro.json';
-import r52 from './poromanur-gothon.json';
-import r53 from './salokshongshleshon-kake-bole.json';
-import r54 from './shishuke-takar-hisab-shekhano.json';
-import r55 from './shishur-nirapotta-sporsho.json';
-import r56 from './shishur-rag-samlano.json';
-import r57 from './shoktir-rupantor.json';
-import r58 from './shushom-khabar-thala.json';
-import r59 from './sorol-o-chokrobriddhi-sud.json';
+import r43 from './ghorshon-ki-shobshomoy-kharap.json';
+import r44 from './ghurnijhorer-age-kibhabe-prostuti.json';
+import r45 from './golpo-pore-ghotonar-krom-bujhbo.json';
+import r46 from './graph-e-tothyo-porbo-kibhabe.json';
+import r47 from './groho-surjer-charpashe-ghore-ken.json';
+import r48 from './gun-ar-jog-kokhon-korbo.json';
+import r49 from './hater-lekha-bhalo-korar-upay.json';
+import r50 from './jantrik-subidha.json';
+import r51 from './khaddyer-upadan.json';
+import r52 from './nirapod-khabar.json';
+import r53 from './online-nirapotta-shishu.json';
+import r54 from './panichokro-kake-bole.json';
+import r55 from './podarther-obostha.json';
+import r56 from './porimap-ekok-rupantor.json';
+import r57 from './porimaper-jontro.json';
+import r58 from './poromanur-gothon.json';
+import r59 from './salokshongshleshon-kake-bole.json';
+import r60 from './shishuke-takar-hisab-shekhano.json';
+import r61 from './shishur-nirapotta-sporsho.json';
+import r62 from './shishur-rag-samlano.json';
+import r63 from './shoktir-rupantor.json';
+import r64 from './shushom-khabar-thala.json';
+import r65 from './sorol-o-chokrobriddhi-sud.json';
 
 export type Rewrite = Partial<Pick<Post, 'title' | 'description' | 'featuredAnswer' | 'intro' | 'sections' | 'faq' | 'refs'>>;
 export const REWRITES: Record<string, Rewrite> = {
@@ -106,21 +112,27 @@ export const REWRITES: Record<string, Rewrite> = {
   'empathy-inclusion-teamwork-guide': r40,
   'gacher-ongsho-o-kaj': r41,
   'ghore-boshe-biggan-porikkha': r42,
-  'hater-lekha-bhalo-korar-upay': r43,
-  'jantrik-subidha': r44,
-  'khaddyer-upadan': r45,
-  'nirapod-khabar': r46,
-  'online-nirapotta-shishu': r47,
-  'panichokro-kake-bole': r48,
-  'podarther-obostha': r49,
-  'porimap-ekok-rupantor': r50,
-  'porimaper-jontro': r51,
-  'poromanur-gothon': r52,
-  'salokshongshleshon-kake-bole': r53,
-  'shishuke-takar-hisab-shekhano': r54,
-  'shishur-nirapotta-sporsho': r55,
-  'shishur-rag-samlano': r56,
-  'shoktir-rupantor': r57,
-  'shushom-khabar-thala': r58,
-  'sorol-o-chokrobriddhi-sud': r59,
+  'ghorshon-ki-shobshomoy-kharap': r43,
+  'ghurnijhorer-age-kibhabe-prostuti': r44,
+  'golpo-pore-ghotonar-krom-bujhbo': r45,
+  'graph-e-tothyo-porbo-kibhabe': r46,
+  'groho-surjer-charpashe-ghore-ken': r47,
+  'gun-ar-jog-kokhon-korbo': r48,
+  'hater-lekha-bhalo-korar-upay': r49,
+  'jantrik-subidha': r50,
+  'khaddyer-upadan': r51,
+  'nirapod-khabar': r52,
+  'online-nirapotta-shishu': r53,
+  'panichokro-kake-bole': r54,
+  'podarther-obostha': r55,
+  'porimap-ekok-rupantor': r56,
+  'porimaper-jontro': r57,
+  'poromanur-gothon': r58,
+  'salokshongshleshon-kake-bole': r59,
+  'shishuke-takar-hisab-shekhano': r60,
+  'shishur-nirapotta-sporsho': r61,
+  'shishur-rag-samlano': r62,
+  'shoktir-rupantor': r63,
+  'shushom-khabar-thala': r64,
+  'sorol-o-chokrobriddhi-sud': r65,
 };
