@@ -88,14 +88,26 @@ import r84 from './porimap-ekok-rupantor.json';
 import r85 from './porimap-er-jonno-shothik-jontra.json';
 import r86 from './porimaper-jontro.json';
 import r87 from './porjobekkhon-ar-onumaner-parthokko.json';
-import r88 from './poromanur-gothon.json';
-import r89 from './salokshongshleshon-kake-bole.json';
-import r90 from './shishuke-takar-hisab-shekhano.json';
-import r91 from './shishur-nirapotta-sporsho.json';
-import r92 from './shishur-rag-samlano.json';
-import r93 from './shoktir-rupantor.json';
-import r94 from './shushom-khabar-thala.json';
-import r95 from './sorol-o-chokrobriddhi-sud.json';
+import r88 from './poromanu-ar-onur-parthokko-ki.json';
+import r89 from './poromanur-gothon.json';
+import r90 from './proyojon-ar-icchar-parthokko.json';
+import r91 from './rag-hole-shorir-mone-ki-hoy.json';
+import r92 from './ranna-korle-khabarer-ki-bodle.json';
+import r93 from './salokshongshleshon-kake-bole.json';
+import r94 from './satellite-space-mission-guide.json';
+import r95 from './seasonal-fol-shobji-khawa-bhalo-ken.json';
+import r96 from './serial-ar-parallel-circuit-parthokko.json';
+import r97 from './shishuke-takar-hisab-shekhano.json';
+import r98 from './shishur-jonno-roj-porar-obhyash.json';
+import r99 from './shishur-jonno-sohoj-budget-kibhabe.json';
+import r100 from './shishur-nirapotta-sporsho.json';
+import r101 from './shishur-rag-samlano.json';
+import r102 from './shobdo-kibhabe-chole.json';
+import r103 from './shokti-poriborton-er-porikkha.json';
+import r104 from './shoktir-rupantor.json';
+import r105 from './shorkora-protein-fat-er-kaj-ki.json';
+import r106 from './shushom-khabar-thala.json';
+import r107 from './sorol-o-chokrobriddhi-sud.json';
 
 export type Rewrite = Partial<Pick<Post, 'title' | 'description' | 'featuredAnswer' | 'intro' | 'sections' | 'faq' | 'refs'>>;
 export const REWRITES: Record<string, Rewrite> = {
@@ -187,12 +199,24 @@ export const REWRITES: Record<string, Rewrite> = {
   'porimap-er-jonno-shothik-jontra': r85,
   'porimaper-jontro': r86,
   'porjobekkhon-ar-onumaner-parthokko': r87,
-  'poromanur-gothon': r88,
-  'salokshongshleshon-kake-bole': r89,
-  'shishuke-takar-hisab-shekhano': r90,
-  'shishur-nirapotta-sporsho': r91,
-  'shishur-rag-samlano': r92,
-  'shoktir-rupantor': r93,
-  'shushom-khabar-thala': r94,
-  'sorol-o-chokrobriddhi-sud': r95,
+  'poromanu-ar-onur-parthokko-ki': r88,
+  'poromanur-gothon': r89,
+  'proyojon-ar-icchar-parthokko': r90,
+  'rag-hole-shorir-mone-ki-hoy': r91,
+  'ranna-korle-khabarer-ki-bodle': r92,
+  'salokshongshleshon-kake-bole': r93,
+  'satellite-space-mission-guide': r94,
+  'seasonal-fol-shobji-khawa-bhalo-ken': r95,
+  'serial-ar-parallel-circuit-parthokko': r96,
+  'shishuke-takar-hisab-shekhano': r97,
+  'shishur-jonno-roj-porar-obhyash': r98,
+  'shishur-jonno-sohoj-budget-kibhabe': r99,
+  'shishur-nirapotta-sporsho': r100,
+  'shishur-rag-samlano': r101,
+  'shobdo-kibhabe-chole': r102,
+  'shokti-poriborton-er-porikkha': r103,
+  'shoktir-rupantor': r104,
+  'shorkora-protein-fat-er-kaj-ki': r105,
+  'shushom-khabar-thala': r106,
+  'sorol-o-chokrobriddhi-sud': r107,
 };
