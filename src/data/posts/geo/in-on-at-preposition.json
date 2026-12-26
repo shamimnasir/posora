@@ -1,0 +1,335 @@
+{
+ "description": "ঘড়ির সময়ে at, দিন ও তারিখে on, মাস, ঋতু ও বছরে in। ভেতরে থাকলে in, তলের ওপরে on, নির্দিষ্ট বিন্দুতে at। ছক, ভুল ও অনুশীলনসহ।",
+ "featuredAnswer": "সময় বোঝাতে ঘড়ির নির্দিষ্ট সময়ে at, দিন ও তারিখে on, আর মাস, ঋতু ও বছরে in বসে। স্থান বোঝাতে কোনো কিছুর ভেতরে in, কোনো তলের ওপরে on, আর নির্দিষ্ট বিন্দু বা ঠিকানায় at বসে। যেমন at 7 o’clock, on Friday, in July; in the box, on the table, at the bus stop।",
+ "intro": [
+  "বাংলায় “সকাল সাতটায় স্কুলে যাই” বলতে শব্দের শেষে বিভক্তি বসালেই চলে। ইংরেজিতে শব্দের আগে আলাদা preposition লাগে: I go to school at 7 in the morning. তাই বাংলা “এ”, “য়” বা “তে” দেখে সব জায়গায় in বসালে ভুল হয়।"
+ ],
+ "sections": [
+  {
+   "h": "Preposition কাকে বলে",
+   "p": [
+    "যে শব্দ noun বা pronoun এর আগে বসে বাক্যের অন্য শব্দের সঙ্গে ওই noun বা pronoun এর সম্পর্ক দেখায়, তাকে preposition বলে। সম্পর্কটি স্থান, সময় বা দিকের হতে পারে। যেমন The book is on the table বাক্যে on শব্দটি বই আর টেবিলের স্থানের সম্পর্ক দেখাচ্ছে।",
+    "বাংলায় একই কাজ করে বিভক্তি ও অনুসর্গ, যেমন টেবিলে, বাক্সের ভেতরে, স্কুল থেকে। বাংলা বিভক্তি ও অনুসর্গ সাধারণত শব্দের পরে বসে, ইংরেজি preposition বসে শব্দের আগে।"
+   ]
+  },
+  {
+   "h": "সময় বোঝাতে at, on, in এর ব্যবহার",
+   "p": [
+    "ঘড়ির নির্দিষ্ট সময়ে at, একটি দিন বা তারিখে on, আর দিনের চেয়ে বড় সময়ে in বসে। যেমন at 7 o’clock, on 21 February, in 2027. মনে রাখার সহজ উপায় হলো ছোট থেকে বড়: ঘড়ির বিন্দু at, একটি পুরো দিন on, মাস বা বছর in।",
+    "দিনের অংশে কিন্তু in বসে: in the morning, in the afternoon, in the evening. শুধু night শব্দের সঙ্গে সাধারণত at বসে।"
+   ],
+   "table": {
+    "caption": "সময় বোঝাতে at, on, in",
+    "headers": [
+     "Preposition",
+     "কখন বসে",
+     "উদাহরণ"
+    ],
+    "rows": [
+     [
+      "at",
+      "ঘড়ির সময়, খাওয়া ও বিরতির সময়",
+      "at 7 o’clock, at lunchtime, at break time"
+     ],
+     [
+      "at",
+      "কিছু বাঁধা কথা",
+      "at night, at noon, at the weekend"
+     ],
+     [
+      "on",
+      "সপ্তাহের দিন ও তারিখ",
+      "on Friday, on 21 February"
+     ],
+     [
+      "on",
+      "একটি বিশেষ দিন",
+      "on my birthday, on New Year’s Day"
+     ],
+     [
+      "in",
+      "মাস, ঋতু, বছর, শতক",
+      "in July, in winter, in 2027, in the 21st century"
+     ],
+     [
+      "in",
+      "দিনের অংশ",
+      "in the morning, in the evening"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "at night ও in the night এর পার্থক্য",
+   "p": [
+    "সাধারণভাবে রাতের বেলা বোঝাতে at night বসে, যেমন She works at night. রাতের মধ্যে কোনো এক মুহূর্তে কিছু ঘটলে in the night বসে, যেমন The baby woke up in the night. প্রথম বাক্যে পুরো রাতের কাজের কথা, দ্বিতীয় বাক্যে রাতের একটি ঘটনার কথা বলা হয়েছে।",
+    "আরও তিনটি জায়গায় সময়ের preposition নিয়ে ভুল হয়।"
+   ],
+   "bullets": [
+    "নির্দিষ্ট দিনের সঙ্গে morning বা evening জুড়লে on বসে: on Monday morning, on the morning of 16 December.",
+    "ব্রিটিশ ইংরেজিতে at the weekend, আমেরিকান ইংরেজিতে on the weekend বেশি চলে। দুটিই ঠিক, তবে একই খাতায় একটি রূপ ধরে রাখো।",
+    "this, next, last ও every এর আগে সাধারণত at, on, in বসে না: I will go next Friday. We met last year."
+   ]
+  },
+  {
+   "h": "স্থান বোঝাতে in, on, at এর ব্যবহার",
+   "p": [
+    "কোনো জায়গা বা জিনিসের ভেতরে থাকলে in, কোনো তল ছুঁয়ে ওপরে থাকলে on, আর নির্দিষ্ট বিন্দু, ঠিকানা বা কাজের জায়গা বোঝালে at বসে। যেমন in the box, on the table, at the bus stop. ভেতর, তল আর বিন্দু, এই তিনটি ছবি মনে রাখলে বেশির ভাগ উত্তর মেলে।"
+   ],
+   "bullets": [
+    "নদীর ভেতরে মাছ থাকলে in the river, নদীর তীরে শহর থাকলে on the river: Chandpur is on the Meghna.",
+    "শুধু রাস্তার নামে ব্রিটিশ ইংরেজিতে in, আমেরিকান ইংরেজিতে on বেশি চলে। বাড়ির নম্বর থাকলে দুই জায়গাতেই at বসে।"
+   ],
+   "table": {
+    "caption": "স্থান বোঝাতে in, on, at",
+    "headers": [
+     "Preposition",
+     "কখন বসে",
+     "উদাহরণ"
+    ],
+    "rows": [
+     [
+      "in",
+      "ঘেরা জায়গা বা জিনিসের ভেতরে",
+      "in the box, in the room"
+     ],
+     [
+      "in",
+      "শহর, দেশ, পৃথিবী",
+      "in Dhaka, in Bangladesh, in the world"
+     ],
+     [
+      "in",
+      "পানির মধ্যে",
+      "in the river, in the pond"
+     ],
+     [
+      "on",
+      "তল বা দেয়াল",
+      "on the table, on the wall, on the floor"
+     ],
+     [
+      "on",
+      "ভবনের তলা, নদীর তীর",
+      "on the fifth floor, on the bank of the Meghna"
+     ],
+     [
+      "at",
+      "নির্দিষ্ট বিন্দু",
+      "at the door, at the bus stop"
+     ],
+     [
+      "at",
+      "পুরো ঠিকানা",
+      "at 12 Lake Road"
+     ],
+     [
+      "at",
+      "কাজের জায়গা",
+      "at school, at home, at work"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "at school না in school, কোনটি ঠিক",
+   "p": [
+    "দুটিই ঠিক, কিন্তু অর্থ এক নয়। স্কুলে পড়তে আছি বোঝাতে at school বসে, যেমন Rina is at school now. স্কুল ভবনের ভেতরে কী আছে বোঝাতে in the school বসে, যেমন There are forty desks in the school. একটিতে কাজের জায়গা, অন্যটিতে ভবনের ভেতরটা বড় কথা।",
+    "একই পার্থক্য দোকানেও দেখা যায়। Meet me at the shop বললে দেখা করার বিন্দু বোঝায়, দোকানের সামনেও হতে পারে। Meet me in the shop বললে দোকানের ভেতরে ঢুকতে হবে।"
+   ]
+  },
+  {
+   "h": "গাড়ি, বাস ও ট্রেনে কোন preposition",
+   "p": [
+    "গাড়ি ও ট্যাক্সিতে in বসে, আর বাস, ট্রেন ও বিমানে on বসে। যেমন She is in a car. He is on the bus. কোন যানবাহনে যাতায়াত করো বলতে by বসে, আর by এর পরে a, an বা the বসে না: I go to school by bus.",
+    "ওঠা আর নামার শব্দও এই নিয়ম মেনে চলে। বাসে ওঠা get on, বাস থেকে নামা get off। গাড়িতে ওঠা get into, গাড়ি থেকে নামা get out of।"
+   ],
+   "table": {
+    "caption": "যানবাহনে preposition",
+    "headers": [
+     "যানবাহন",
+     "ভেতরে থাকা",
+     "ওঠা",
+     "নামা"
+    ],
+    "rows": [
+     [
+      "গাড়ি, ট্যাক্সি",
+      "in a car",
+      "get into",
+      "get out of"
+     ],
+     [
+      "বাস, ট্রেন",
+      "on a bus, on a train",
+      "get on",
+      "get off"
+     ],
+     [
+      "বিমান",
+      "on a plane",
+      "get on",
+      "get off"
+     ],
+     [
+      "সাইকেল",
+      "on a bicycle",
+      "get on",
+      "get off"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "আরও দরকারি কিছু preposition",
+   "p": [
+    "in, on, at ছাড়াও প্রতিদিনের বাক্যে under, over, between, among, into, since, for, by ও with বেশি লাগে। জোড়ায় জোড়ায় শিখলে পার্থক্য সহজে মনে থাকে। যেমন in মানে ভেতরে থাকা, into মানে বাইরে থেকে ভেতরে ঢোকা: He jumped into the pond. He is swimming in the pond."
+   ],
+   "table": {
+    "caption": "কাছাকাছি অর্থের preposition",
+    "headers": [
+     "জোড়া",
+     "পার্থক্য",
+     "উদাহরণ"
+    ],
+    "rows": [
+     [
+      "under ও over",
+      "নিচে ও ওপরে",
+      "The cat is under the table. A bird flew over the house."
+     ],
+     [
+      "between ও among",
+      "আলাদা আলাদা দুইয়ের মাঝে ও দলের মধ্যে",
+      "between Rina and Mitu; among the students"
+     ],
+     [
+      "since ও for",
+      "শুরুর সময় ও মোট সময়",
+      "since 2022; for two years"
+     ],
+     [
+      "by ও with",
+      "কাজের মাধ্যম বা কর্তা ও হাতিয়ার",
+      "a poem by Rabindranath; write with a pen"
+     ],
+     [
+      "beside ও besides",
+      "পাশে ও এ ছাড়া",
+      "Sit beside me. Besides English, she knows French."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Appropriate preposition কী",
+   "p": [
+    "কিছু শব্দের পরে নির্দিষ্ট একটি preposition বসে, যাকে স্কুলের ব্যাকরণে appropriate preposition বলা হয়। যেমন good at, afraid of, interested in, depend on. বাংলা অনুবাদ দেখে এসব preposition অনুমান করা যায় না। তাই শব্দ আর preposition একসঙ্গে একটি জোড়া হিসেবে শেখো।"
+   ],
+   "bullets": [
+    "good at: She is good at maths.",
+    "afraid of: The child is afraid of dogs.",
+    "interested in: I am interested in science.",
+    "different from: This book is different from that one.",
+    "depend on: Plants depend on sunlight.",
+    "angry with (মানুষের ওপর), angry about (ঘটনা নিয়ে): He was angry with his brother.",
+    "discuss এর পরে about বসে না: We discussed the problem."
+   ]
+  },
+  {
+   "h": "in, on, at নিয়ে সাধারণ ভুল",
+   "p": [
+    "সবচেয়ে বেশি ভুল হয় বাংলা “এ” বা “তে” দেখে সরাসরি in বসালে। বাংলায় শুক্রবারে, টেবিলে আর সাতটায় প্রায় একই ধরনের বিভক্তি, কিন্তু ইংরেজিতে on Friday, on the table আর at seven. বাক্য লেখার আগে নিজেকে প্রশ্ন করো: ঘড়ির সময়, একটি দিন, না বড় সময়?"
+   ],
+   "table": {
+    "caption": "ভুল বাক্য ও ঠিক বাক্য",
+    "headers": [
+     "ভুল",
+     "ঠিক",
+     "কারণ"
+    ],
+    "rows": [
+     [
+      "I was born in 5 March.",
+      "I was born on 5 March.",
+      "তারিখে on"
+     ],
+     [
+      "The exam starts in 10 o’clock.",
+      "The exam starts at 10 o’clock.",
+      "ঘড়ির সময়ে at"
+     ],
+     [
+      "She lives at Bangladesh.",
+      "She lives in Bangladesh.",
+      "দেশে in"
+     ],
+     [
+      "I will come on next Monday.",
+      "I will come next Monday.",
+      "next এর আগে on নয়"
+     ],
+     [
+      "We go to school by a bus.",
+      "We go to school by bus.",
+      "by এর পরে a নয়"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "নিজে করে দেখো: ঘরের জিনিসের খেলা",
+   "p": [
+    "ঘরের জিনিস দিয়ে দশ মিনিটেই in, on, at এর অনুশীলন করা যায়। একটি কলম, একটি বাক্স আর একটি টেবিল নাও; কলমটি জায়গা বদলাবে, আর প্রতিবার তুমি ইংরেজিতে একটি পুরো বাক্য বলবে। সঙ্গে ভাই, বোন বা বন্ধু থাকলে একজন কলম রাখবে, অন্যজন বাক্য বলবে।"
+   ],
+   "steps": [
+    "কলমটি বাক্সের ভেতরে রাখো আর বলো: The pen is in the box.",
+    "কলমটি টেবিলের ওপরে রাখো আর বলো: The pen is on the table.",
+    "দরজার কাছে দাঁড়াও আর বলো: I am at the door.",
+    "এবার নিজের দিনের তিনটি সময় লেখো: কখন ঘুম থেকে ওঠো, কোন দিন ছুটি, কোন মাসে জন্মদিন।",
+    "প্রতিটি বাক্যে at, on, in ঠিক বসেছে কি না ওপরের ছকের সঙ্গে মেলাও। নমুনা: I get up at 6 o’clock. My birthday is in May."
+   ]
+  },
+  {
+   "h": "অনুশীলনী ও উত্তর",
+   "p": [
+    "শূন্যস্থানে ঠিক preposition বসাও। প্রথমে উত্তর ঢেকে রেখে দশটি বাক্য খাতায় লেখো, তারপর মেলাও। উত্তর ভুল হলে ঠিক শব্দের পাশে নিয়মটিও লেখো, কারণ নিয়ম লিখলে একই ভুল আবার হয় না; নিয়ম হতে পারে ঘড়ির সময়, দিন, বড় সময়, ভেতর, তল, বিন্দু বা যানবাহন।"
+   ],
+   "bullets": [
+    "১. The class starts ___ 8 o’clock. উত্তর: at, ঘড়ির সময়।",
+    "২. My birthday is ___ 5 March. উত্তর: on, তারিখ।",
+    "৩. Mangoes ripen ___ summer. উত্তর: in, ঋতু।",
+    "৪. The pen is ___ the box. উত্তর: in, ভেতরে।",
+    "৫. The clock is ___ the wall. উত্তর: on, তল।",
+    "৬. Wait for me ___ the bus stop. উত্তর: at, বিন্দু।",
+    "৭. We went to Sylhet ___ train. উত্তর: by, যাতায়াতের মাধ্যম।",
+    "৮. He has been ill ___ Monday. উত্তর: since, শুরুর সময়।",
+    "৯. We play cricket ___ Friday afternoon. উত্তর: on, নির্দিষ্ট দিনের বিকেল।",
+    "১০. She got ___ the bus near the school. উত্তর: on, বাসে ওঠা get on।"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "জন্মদিন বোঝাতে in বসে, না on বসে?",
+   "a": "পুরো তারিখ বললে on বসে, যেমন My birthday is on 5 March. শুধু মাস বললে in বসে, যেমন My birthday is in March. জন্মদিনের দিনটি বোঝাতেও on বসে: on my birthday."
+  },
+  {
+   "q": "Eid এর আগে at বসে, না on বসে?",
+   "a": "ঈদের একটি নির্দিষ্ট দিন বোঝাতে on Eid day লেখা যায়। কয়েক দিনের উৎসবের সময় বোঝাতে at Eid চলে। ব্রিটিশ ইংরেজিতে at Christmas আর on Christmas Day একই নিয়মে চলে।"
+  },
+  {
+   "q": "between আর among এর পার্থক্য কী?",
+   "a": "স্কুলের সাধারণ নিয়মে দুইয়ের মাঝে between, দুইয়ের বেশির মধ্যে among বসে। তবে তিন বা তার বেশি জিনিস আলাদা আলাদা করে নাম ধরে বললে between-ও চলে, যেমন between Dhaka, Sylhet and Khulna. দল হিসেবে বোঝালে among লেখো, যেমন among the trees."
+  },
+  {
+   "q": "in the bus লিখলে কি ভুল হবে?",
+   "a": "যাত্রী হিসেবে বাসে থাকা বোঝাতে on the bus লেখাই স্বাভাবিক। বাসের ভেতরের জায়গা আলাদা করে বোঝাতে inside the bus লেখা যায়। পরীক্ষার শূন্যস্থানে bus, train বা plane থাকলে সাধারণত on হবে।"
+  },
+  {
+   "q": "tomorrow এর আগে কি on বসে?",
+   "a": "না, tomorrow, today ও yesterday এর আগে on, in বা at বসে না। ঠিক বাক্য হলো I will come tomorrow. একই ভাবে next week আর last month এর আগেও preposition লাগে না।"
+  }
+ ],
+ "refs": []
+}
