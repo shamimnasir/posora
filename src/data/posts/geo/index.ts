@@ -122,34 +122,40 @@ import r118 from './porimaper-jontro.json';
 import r119 from './porjobekkhon-ar-onumaner-parthokko.json';
 import r120 from './poromanu-ar-onur-parthokko-ki.json';
 import r121 from './poromanur-gothon.json';
-import r122 from './proyojon-ar-icchar-parthokko.json';
-import r123 from './rag-hole-shorir-mone-ki-hoy.json';
-import r124 from './ranna-korle-khabarer-ki-bodle.json';
-import r125 from './salokshongshleshon-kake-bole.json';
-import r126 from './satellite-space-mission-guide.json';
-import r127 from './seasonal-fol-shobji-khawa-bhalo-ken.json';
-import r128 from './serial-ar-parallel-circuit-parthokko.json';
-import r129 from './shishuke-takar-hisab-shekhano.json';
-import r130 from './shishur-jonno-roj-porar-obhyash.json';
-import r131 from './shishur-jonno-sohoj-budget-kibhabe.json';
-import r132 from './shishur-nirapotta-sporsho.json';
-import r133 from './shishur-rag-samlano.json';
-import r134 from './shobdo-kibhabe-chole.json';
-import r135 from './shokti-poriborton-er-porikkha.json';
-import r136 from './shoktir-rupantor.json';
-import r137 from './shorkora-protein-fat-er-kaj-ki.json';
-import r138 from './shorol-ar-chokrobiddhi-suder-parthokko.json';
-import r139 from './shushom-khabar-thala.json';
-import r140 from './social-manners-responsibility-guide.json';
-import r141 from './somarthok-shobdo-kake-bole.json';
-import r142 from './somotullo-bhognangsho-kibhabe-bujhbo.json';
-import r143 from './sorol-o-chokrobriddhi-sud.json';
-import r144 from './spices-how-they-work-guide.json';
-import r145 from './static-bidyut-kibhabe-toiri-hoy.json';
-import r146 from './sushom-khabarer-thala-kemon.json';
-import r147 from './taka-ferot-hishab-kibhabe.json';
-import r148 from './taka-jomano-lokkho-thik-korbo-kibhabe.json';
-import r149 from './vor-ar-vor-er-parthokko.json';
+import r122 from './pranir-shrenibibhag.json';
+import r123 from './proyojon-ar-icchar-parthokko.json';
+import r124 from './rag-hole-shorir-mone-ki-hoy.json';
+import r125 from './ranna-korle-khabarer-ki-bodle.json';
+import r126 from './rannaghorer-roshayon.json';
+import r127 from './ritu-poriborton-kiser-karone.json';
+import r128 from './rocket-kibhabe-orbit-e-uthe.json';
+import r129 from './salokshongshleshon-kake-bole.json';
+import r130 from './satellite-space-mission-guide.json';
+import r131 from './seasonal-fol-shobji-khawa-bhalo-ken.json';
+import r132 from './serial-ar-parallel-circuit-parthokko.json';
+import r133 from './shishuke-takar-hisab-shekhano.json';
+import r134 from './shishur-jonno-roj-porar-obhyash.json';
+import r135 from './shishur-jonno-sohoj-budget-kibhabe.json';
+import r136 from './shishur-nirapotta-sporsho.json';
+import r137 from './shishur-rag-samlano.json';
+import r138 from './shobdo-kibhabe-chole.json';
+import r139 from './shokti-poriborton-er-porikkha.json';
+import r140 from './shoktir-rupantor.json';
+import r141 from './shorkora-protein-fat-er-kaj-ki.json';
+import r142 from './shorol-ar-chokrobiddhi-suder-parthokko.json';
+import r143 from './shushom-khabar-thala.json';
+import r144 from './social-manners-responsibility-guide.json';
+import r145 from './somarthok-shobdo-kake-bole.json';
+import r146 from './somotullo-bhognangsho-kibhabe-bujhbo.json';
+import r147 from './sorol-jontro-kake-bole.json';
+import r148 from './sorol-o-chokrobriddhi-sud.json';
+import r149 from './sourojogoter-groho.json';
+import r150 from './spices-how-they-work-guide.json';
+import r151 from './static-bidyut-kibhabe-toiri-hoy.json';
+import r152 from './sushom-khabarer-thala-kemon.json';
+import r153 from './taka-ferot-hishab-kibhabe.json';
+import r154 from './taka-jomano-lokkho-thik-korbo-kibhabe.json';
+import r155 from './vor-ar-vor-er-parthokko.json';
 
 export type Rewrite = Partial<Pick<Post, 'title' | 'description' | 'featuredAnswer' | 'intro' | 'sections' | 'faq' | 'refs'>>;
 export const REWRITES: Record<string, Rewrite> = {
@@ -275,32 +281,38 @@ export const REWRITES: Record<string, Rewrite> = {
   'porjobekkhon-ar-onumaner-parthokko': r119,
   'poromanu-ar-onur-parthokko-ki': r120,
   'poromanur-gothon': r121,
-  'proyojon-ar-icchar-parthokko': r122,
-  'rag-hole-shorir-mone-ki-hoy': r123,
-  'ranna-korle-khabarer-ki-bodle': r124,
-  'salokshongshleshon-kake-bole': r125,
-  'satellite-space-mission-guide': r126,
-  'seasonal-fol-shobji-khawa-bhalo-ken': r127,
-  'serial-ar-parallel-circuit-parthokko': r128,
-  'shishuke-takar-hisab-shekhano': r129,
-  'shishur-jonno-roj-porar-obhyash': r130,
-  'shishur-jonno-sohoj-budget-kibhabe': r131,
-  'shishur-nirapotta-sporsho': r132,
-  'shishur-rag-samlano': r133,
-  'shobdo-kibhabe-chole': r134,
-  'shokti-poriborton-er-porikkha': r135,
-  'shoktir-rupantor': r136,
-  'shorkora-protein-fat-er-kaj-ki': r137,
-  'shorol-ar-chokrobiddhi-suder-parthokko': r138,
-  'shushom-khabar-thala': r139,
-  'social-manners-responsibility-guide': r140,
-  'somarthok-shobdo-kake-bole': r141,
-  'somotullo-bhognangsho-kibhabe-bujhbo': r142,
-  'sorol-o-chokrobriddhi-sud': r143,
-  'spices-how-they-work-guide': r144,
-  'static-bidyut-kibhabe-toiri-hoy': r145,
-  'sushom-khabarer-thala-kemon': r146,
-  'taka-ferot-hishab-kibhabe': r147,
-  'taka-jomano-lokkho-thik-korbo-kibhabe': r148,
-  'vor-ar-vor-er-parthokko': r149,
+  'pranir-shrenibibhag': r122,
+  'proyojon-ar-icchar-parthokko': r123,
+  'rag-hole-shorir-mone-ki-hoy': r124,
+  'ranna-korle-khabarer-ki-bodle': r125,
+  'rannaghorer-roshayon': r126,
+  'ritu-poriborton-kiser-karone': r127,
+  'rocket-kibhabe-orbit-e-uthe': r128,
+  'salokshongshleshon-kake-bole': r129,
+  'satellite-space-mission-guide': r130,
+  'seasonal-fol-shobji-khawa-bhalo-ken': r131,
+  'serial-ar-parallel-circuit-parthokko': r132,
+  'shishuke-takar-hisab-shekhano': r133,
+  'shishur-jonno-roj-porar-obhyash': r134,
+  'shishur-jonno-sohoj-budget-kibhabe': r135,
+  'shishur-nirapotta-sporsho': r136,
+  'shishur-rag-samlano': r137,
+  'shobdo-kibhabe-chole': r138,
+  'shokti-poriborton-er-porikkha': r139,
+  'shoktir-rupantor': r140,
+  'shorkora-protein-fat-er-kaj-ki': r141,
+  'shorol-ar-chokrobiddhi-suder-parthokko': r142,
+  'shushom-khabar-thala': r143,
+  'social-manners-responsibility-guide': r144,
+  'somarthok-shobdo-kake-bole': r145,
+  'somotullo-bhognangsho-kibhabe-bujhbo': r146,
+  'sorol-jontro-kake-bole': r147,
+  'sorol-o-chokrobriddhi-sud': r148,
+  'sourojogoter-groho': r149,
+  'spices-how-they-work-guide': r150,
+  'static-bidyut-kibhabe-toiri-hoy': r151,
+  'sushom-khabarer-thala-kemon': r152,
+  'taka-ferot-hishab-kibhabe': r153,
+  'taka-jomano-lokkho-thik-korbo-kibhabe': r154,
+  'vor-ar-vor-er-parthokko': r155,
 };
