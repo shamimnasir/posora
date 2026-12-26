@@ -27,27 +27,33 @@ import r23 from './bij-theke-charagach-gajay-kibhabe.json';
 import r24 from './black-hole-ki-shobkichu-gile-khay.json';
 import r25 from './bondhur-sathe-jhogra-mitabo-kibhabe.json';
 import r26 from './borof-gole-pani-howar-poriborton.json';
-import r27 from './chander-kola-o-grohon.json';
-import r28 from './durjog-prostuti-jruri-bag.json';
-import r29 from './gacher-ongsho-o-kaj.json';
-import r30 from './ghore-boshe-biggan-porikkha.json';
-import r31 from './hater-lekha-bhalo-korar-upay.json';
-import r32 from './jantrik-subidha.json';
-import r33 from './khaddyer-upadan.json';
-import r34 from './nirapod-khabar.json';
-import r35 from './online-nirapotta-shishu.json';
-import r36 from './panichokro-kake-bole.json';
-import r37 from './podarther-obostha.json';
-import r38 from './porimap-ekok-rupantor.json';
-import r39 from './porimaper-jontro.json';
-import r40 from './poromanur-gothon.json';
-import r41 from './salokshongshleshon-kake-bole.json';
-import r42 from './shishuke-takar-hisab-shekhano.json';
-import r43 from './shishur-nirapotta-sporsho.json';
-import r44 from './shishur-rag-samlano.json';
-import r45 from './shoktir-rupantor.json';
-import r46 from './shushom-khabar-thala.json';
-import r47 from './sorol-o-chokrobriddhi-sud.json';
+import r27 from './business-entrepreneurship-beginners-guide.json';
+import r28 from './cash-ar-digital-payment-er-parthokko.json';
+import r29 from './chal-theke-bhat-howar-journey.json';
+import r30 from './chander-kola-o-grohon.json';
+import r31 from './chemical-reactions-everyday-guide.json';
+import r32 from './chhoto-engineering-design-process.json';
+import r33 from './chumbok-ki-shob-dhatuke-tane.json';
+import r34 from './durjog-prostuti-jruri-bag.json';
+import r35 from './gacher-ongsho-o-kaj.json';
+import r36 from './ghore-boshe-biggan-porikkha.json';
+import r37 from './hater-lekha-bhalo-korar-upay.json';
+import r38 from './jantrik-subidha.json';
+import r39 from './khaddyer-upadan.json';
+import r40 from './nirapod-khabar.json';
+import r41 from './online-nirapotta-shishu.json';
+import r42 from './panichokro-kake-bole.json';
+import r43 from './podarther-obostha.json';
+import r44 from './porimap-ekok-rupantor.json';
+import r45 from './porimaper-jontro.json';
+import r46 from './poromanur-gothon.json';
+import r47 from './salokshongshleshon-kake-bole.json';
+import r48 from './shishuke-takar-hisab-shekhano.json';
+import r49 from './shishur-nirapotta-sporsho.json';
+import r50 from './shishur-rag-samlano.json';
+import r51 from './shoktir-rupantor.json';
+import r52 from './shushom-khabar-thala.json';
+import r53 from './sorol-o-chokrobriddhi-sud.json';
 
 export type Rewrite = Partial<Pick<Post, 'title' | 'description' | 'featuredAnswer' | 'intro' | 'sections' | 'faq' | 'refs'>>;
 export const REWRITES: Record<string, Rewrite> = {
@@ -78,25 +84,31 @@ export const REWRITES: Record<string, Rewrite> = {
   'black-hole-ki-shobkichu-gile-khay': r24,
   'bondhur-sathe-jhogra-mitabo-kibhabe': r25,
   'borof-gole-pani-howar-poriborton': r26,
-  'chander-kola-o-grohon': r27,
-  'durjog-prostuti-jruri-bag': r28,
-  'gacher-ongsho-o-kaj': r29,
-  'ghore-boshe-biggan-porikkha': r30,
-  'hater-lekha-bhalo-korar-upay': r31,
-  'jantrik-subidha': r32,
-  'khaddyer-upadan': r33,
-  'nirapod-khabar': r34,
-  'online-nirapotta-shishu': r35,
-  'panichokro-kake-bole': r36,
-  'podarther-obostha': r37,
-  'porimap-ekok-rupantor': r38,
-  'porimaper-jontro': r39,
-  'poromanur-gothon': r40,
-  'salokshongshleshon-kake-bole': r41,
-  'shishuke-takar-hisab-shekhano': r42,
-  'shishur-nirapotta-sporsho': r43,
-  'shishur-rag-samlano': r44,
-  'shoktir-rupantor': r45,
-  'shushom-khabar-thala': r46,
-  'sorol-o-chokrobriddhi-sud': r47,
+  'business-entrepreneurship-beginners-guide': r27,
+  'cash-ar-digital-payment-er-parthokko': r28,
+  'chal-theke-bhat-howar-journey': r29,
+  'chander-kola-o-grohon': r30,
+  'chemical-reactions-everyday-guide': r31,
+  'chhoto-engineering-design-process': r32,
+  'chumbok-ki-shob-dhatuke-tane': r33,
+  'durjog-prostuti-jruri-bag': r34,
+  'gacher-ongsho-o-kaj': r35,
+  'ghore-boshe-biggan-porikkha': r36,
+  'hater-lekha-bhalo-korar-upay': r37,
+  'jantrik-subidha': r38,
+  'khaddyer-upadan': r39,
+  'nirapod-khabar': r40,
+  'online-nirapotta-shishu': r41,
+  'panichokro-kake-bole': r42,
+  'podarther-obostha': r43,
+  'porimap-ekok-rupantor': r44,
+  'porimaper-jontro': r45,
+  'poromanur-gothon': r46,
+  'salokshongshleshon-kake-bole': r47,
+  'shishuke-takar-hisab-shekhano': r48,
+  'shishur-nirapotta-sporsho': r49,
+  'shishur-rag-samlano': r50,
+  'shoktir-rupantor': r51,
+  'shushom-khabar-thala': r52,
+  'sorol-o-chokrobriddhi-sud': r53,
 };
