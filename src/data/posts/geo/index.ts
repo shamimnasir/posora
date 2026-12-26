@@ -12,6 +12,12 @@ import r8 from './ghore-boshe-biggan-porikkha.json';
 import r9 from './hater-lekha-bhalo-korar-upay.json';
 import r10 from './jantrik-subidha.json';
 import r11 from './khaddyer-upadan.json';
+import r12 from './poromanur-gothon.json';
+import r13 from './salokshongshleshon-kake-bole.json';
+import r14 from './shishuke-takar-hisab-shekhano.json';
+import r15 from './shishur-nirapotta-sporsho.json';
+import r16 from './shishur-rag-samlano.json';
+import r17 from './shoktir-rupantor.json';
 
 export type Rewrite = Partial<Pick<Post, 'title' | 'description' | 'featuredAnswer' | 'intro' | 'sections' | 'faq' | 'refs'>>;
 export const REWRITES: Record<string, Rewrite> = {
@@ -27,4 +33,10 @@ export const REWRITES: Record<string, Rewrite> = {
   'hater-lekha-bhalo-korar-upay': r9,
   'jantrik-subidha': r10,
   'khaddyer-upadan': r11,
+  'poromanur-gothon': r12,
+  'salokshongshleshon-kake-bole': r13,
+  'shishuke-takar-hisab-shekhano': r14,
+  'shishur-nirapotta-sporsho': r15,
+  'shishur-rag-samlano': r16,
+  'shoktir-rupantor': r17,
 };
