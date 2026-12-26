@@ -52,80 +52,86 @@ import r48 from './durjog-prostuti-jruri-bag.json';
 import r49 from './empathy-inclusion-teamwork-guide.json';
 import r50 from './english-bridge-bangla-learners-guide.json';
 import r51 from './food-label-e-ki-ki-dekhbo.json';
-import r52 from './gacher-kon-ongser-ki-kaj.json';
-import r53 from './gacher-ongsho-o-kaj.json';
-import r54 from './galaxy-universe-guide.json';
-import r55 from './geometry-shapes-measurement-guide.json';
-import r56 from './ghonotto-kibhabe-vasha-doba-bujhay.json';
-import r57 from './ghore-boshe-biggan-porikkha.json';
-import r58 from './ghorshon-ki-shobshomoy-kharap.json';
-import r59 from './ghurnijhorer-age-kibhabe-prostuti.json';
-import r60 from './golpo-pore-ghotonar-krom-bujhbo.json';
-import r61 from './graph-e-tothyo-porbo-kibhabe.json';
-import r62 from './groho-surjer-charpashe-ghore-ken.json';
-import r63 from './gun-ar-jog-kokhon-korbo.json';
-import r64 from './hater-lekha-bhalo-korar-upay.json';
-import r65 from './hridoy-rokto-shorire-kibhabe-chalay.json';
-import r66 from './inventions-history-design-guide.json';
-import r67 from './jantrik-subidha.json';
-import r68 from './jiboboichitro-rokkhar-upay.json';
-import r69 from './kar-chinho-kibhabe-shobdo-gore.json';
-import r70 from './kenar-age-dam-tulona-korbo-kibhabe.json';
-import r71 from './khaddyer-upadan.json';
-import r72 from './khaddyo-shrinkhol-o-jal-ki.json';
-import r73 from './landforms-earth-surface-guide.json';
-import r74 from './market-economy-prices-guide.json';
-import r75 from './medicinal-spice-plants-guide.json';
-import r76 from './mishron-ar-joug-er-parthokko.json';
-import r77 from './money-income-work-guide.json';
-import r78 from './money-safety-scam-guide.json';
-import r79 from './nijer-shorirer-sima-o-shommoti.json';
-import r80 from './nirapod-khabar.json';
-import r81 from './nirapod-khabarer-panchti-obhyash.json';
-import r82 from './notun-poristhitite-uddheg-komabo.json';
-import r83 from './online-e-byaktigoto-tothyo-rokkha.json';
-import r84 from './online-nirapotta-shishu.json';
-import r85 from './onnoke-bad-dewa-o-ontorbhukti.json';
-import r86 from './panichokro-kake-bole.json';
-import r87 from './paribesh-dushon-prani-gachhe-prabhav.json';
-import r88 from './pathor-ar-fossil-kibhabe-toiri.json';
-import r89 from './patterns-logic-puzzles-guide.json';
-import r90 from './periodic-table-beginner-guide.json';
-import r91 from './plastic-borjo-komabo-kibhabe.json';
-import r92 from './podarther-obostha.json';
-import r93 from './porimap-ekok-rupantor.json';
-import r94 from './porimap-er-jonno-shothik-jontra.json';
-import r95 from './porimaper-jontro.json';
-import r96 from './porjobekkhon-ar-onumaner-parthokko.json';
-import r97 from './poromanu-ar-onur-parthokko-ki.json';
-import r98 from './poromanur-gothon.json';
-import r99 from './proyojon-ar-icchar-parthokko.json';
-import r100 from './rag-hole-shorir-mone-ki-hoy.json';
-import r101 from './ranna-korle-khabarer-ki-bodle.json';
-import r102 from './salokshongshleshon-kake-bole.json';
-import r103 from './satellite-space-mission-guide.json';
-import r104 from './seasonal-fol-shobji-khawa-bhalo-ken.json';
-import r105 from './serial-ar-parallel-circuit-parthokko.json';
-import r106 from './shishuke-takar-hisab-shekhano.json';
-import r107 from './shishur-jonno-roj-porar-obhyash.json';
-import r108 from './shishur-jonno-sohoj-budget-kibhabe.json';
-import r109 from './shishur-nirapotta-sporsho.json';
-import r110 from './shishur-rag-samlano.json';
-import r111 from './shobdo-kibhabe-chole.json';
-import r112 from './shokti-poriborton-er-porikkha.json';
-import r113 from './shoktir-rupantor.json';
-import r114 from './shorkora-protein-fat-er-kaj-ki.json';
-import r115 from './shorol-ar-chokrobiddhi-suder-parthokko.json';
-import r116 from './shushom-khabar-thala.json';
-import r117 from './social-manners-responsibility-guide.json';
-import r118 from './somotullo-bhognangsho-kibhabe-bujhbo.json';
-import r119 from './sorol-o-chokrobriddhi-sud.json';
-import r120 from './spices-how-they-work-guide.json';
-import r121 from './static-bidyut-kibhabe-toiri-hoy.json';
-import r122 from './sushom-khabarer-thala-kemon.json';
-import r123 from './taka-ferot-hishab-kibhabe.json';
-import r124 from './taka-jomano-lokkho-thik-korbo-kibhabe.json';
-import r125 from './vor-ar-vor-er-parthokko.json';
+import r52 from './gacher-khabar-toiri-kibhabe.json';
+import r53 from './gacher-kon-ongser-ki-kaj.json';
+import r54 from './gacher-ongsho-o-kaj.json';
+import r55 from './galaxy-universe-guide.json';
+import r56 from './geometry-shapes-measurement-guide.json';
+import r57 from './ghonotto-kibhabe-vasha-doba-bujhay.json';
+import r58 from './ghore-boshe-biggan-porikkha.json';
+import r59 from './ghorshon-ki-shobshomoy-kharap.json';
+import r60 from './ghurnijhorer-age-kibhabe-prostuti.json';
+import r61 from './golpo-pore-ghotonar-krom-bujhbo.json';
+import r62 from './gor-moddhok-prochurok-kake-bole.json';
+import r63 from './graph-e-tothyo-porbo-kibhabe.json';
+import r64 from './groho-surjer-charpashe-ghore-ken.json';
+import r65 from './gun-ar-jog-kokhon-korbo.json';
+import r66 from './hater-lekha-bhalo-korar-upay.json';
+import r67 from './hridoy-rokto-shorire-kibhabe-chalay.json';
+import r68 from './inventions-history-design-guide.json';
+import r69 from './jantrik-subidha.json';
+import r70 from './jiboboichitro-rokkhar-upay.json';
+import r71 from './jolobayu-poriborton-greenhouse-probhab.json';
+import r72 from './jukto-borno-bhenge-porbo-kibhabe.json';
+import r73 from './juktoborno-bhanga.json';
+import r74 from './juktoborno-talika-udaharon.json';
+import r75 from './kar-chinho-kibhabe-shobdo-gore.json';
+import r76 from './kenar-age-dam-tulona-korbo-kibhabe.json';
+import r77 from './khaddyer-upadan.json';
+import r78 from './khaddyo-shrinkhol-o-jal-ki.json';
+import r79 from './landforms-earth-surface-guide.json';
+import r80 from './market-economy-prices-guide.json';
+import r81 from './medicinal-spice-plants-guide.json';
+import r82 from './mishron-ar-joug-er-parthokko.json';
+import r83 from './money-income-work-guide.json';
+import r84 from './money-safety-scam-guide.json';
+import r85 from './nijer-shorirer-sima-o-shommoti.json';
+import r86 from './nirapod-khabar.json';
+import r87 from './nirapod-khabarer-panchti-obhyash.json';
+import r88 from './notun-poristhitite-uddheg-komabo.json';
+import r89 from './online-e-byaktigoto-tothyo-rokkha.json';
+import r90 from './online-nirapotta-shishu.json';
+import r91 from './onnoke-bad-dewa-o-ontorbhukti.json';
+import r92 from './panichokro-kake-bole.json';
+import r93 from './paribesh-dushon-prani-gachhe-prabhav.json';
+import r94 from './pathor-ar-fossil-kibhabe-toiri.json';
+import r95 from './patterns-logic-puzzles-guide.json';
+import r96 from './periodic-table-beginner-guide.json';
+import r97 from './plastic-borjo-komabo-kibhabe.json';
+import r98 from './podarther-obostha.json';
+import r99 from './porimap-ekok-rupantor.json';
+import r100 from './porimap-er-jonno-shothik-jontra.json';
+import r101 from './porimaper-jontro.json';
+import r102 from './porjobekkhon-ar-onumaner-parthokko.json';
+import r103 from './poromanu-ar-onur-parthokko-ki.json';
+import r104 from './poromanur-gothon.json';
+import r105 from './proyojon-ar-icchar-parthokko.json';
+import r106 from './rag-hole-shorir-mone-ki-hoy.json';
+import r107 from './ranna-korle-khabarer-ki-bodle.json';
+import r108 from './salokshongshleshon-kake-bole.json';
+import r109 from './satellite-space-mission-guide.json';
+import r110 from './seasonal-fol-shobji-khawa-bhalo-ken.json';
+import r111 from './serial-ar-parallel-circuit-parthokko.json';
+import r112 from './shishuke-takar-hisab-shekhano.json';
+import r113 from './shishur-jonno-roj-porar-obhyash.json';
+import r114 from './shishur-jonno-sohoj-budget-kibhabe.json';
+import r115 from './shishur-nirapotta-sporsho.json';
+import r116 from './shishur-rag-samlano.json';
+import r117 from './shobdo-kibhabe-chole.json';
+import r118 from './shokti-poriborton-er-porikkha.json';
+import r119 from './shoktir-rupantor.json';
+import r120 from './shorkora-protein-fat-er-kaj-ki.json';
+import r121 from './shorol-ar-chokrobiddhi-suder-parthokko.json';
+import r122 from './shushom-khabar-thala.json';
+import r123 from './social-manners-responsibility-guide.json';
+import r124 from './somotullo-bhognangsho-kibhabe-bujhbo.json';
+import r125 from './sorol-o-chokrobriddhi-sud.json';
+import r126 from './spices-how-they-work-guide.json';
+import r127 from './static-bidyut-kibhabe-toiri-hoy.json';
+import r128 from './sushom-khabarer-thala-kemon.json';
+import r129 from './taka-ferot-hishab-kibhabe.json';
+import r130 from './taka-jomano-lokkho-thik-korbo-kibhabe.json';
+import r131 from './vor-ar-vor-er-parthokko.json';
 
 export type Rewrite = Partial<Pick<Post, 'title' | 'description' | 'featuredAnswer' | 'intro' | 'sections' | 'faq' | 'refs'>>;
 export const REWRITES: Record<string, Rewrite> = {
@@ -181,78 +187,84 @@ export const REWRITES: Record<string, Rewrite> = {
   'empathy-inclusion-teamwork-guide': r49,
   'english-bridge-bangla-learners-guide': r50,
   'food-label-e-ki-ki-dekhbo': r51,
-  'gacher-kon-ongser-ki-kaj': r52,
-  'gacher-ongsho-o-kaj': r53,
-  'galaxy-universe-guide': r54,
-  'geometry-shapes-measurement-guide': r55,
-  'ghonotto-kibhabe-vasha-doba-bujhay': r56,
-  'ghore-boshe-biggan-porikkha': r57,
-  'ghorshon-ki-shobshomoy-kharap': r58,
-  'ghurnijhorer-age-kibhabe-prostuti': r59,
-  'golpo-pore-ghotonar-krom-bujhbo': r60,
-  'graph-e-tothyo-porbo-kibhabe': r61,
-  'groho-surjer-charpashe-ghore-ken': r62,
-  'gun-ar-jog-kokhon-korbo': r63,
-  'hater-lekha-bhalo-korar-upay': r64,
-  'hridoy-rokto-shorire-kibhabe-chalay': r65,
-  'inventions-history-design-guide': r66,
-  'jantrik-subidha': r67,
-  'jiboboichitro-rokkhar-upay': r68,
-  'kar-chinho-kibhabe-shobdo-gore': r69,
-  'kenar-age-dam-tulona-korbo-kibhabe': r70,
-  'khaddyer-upadan': r71,
-  'khaddyo-shrinkhol-o-jal-ki': r72,
-  'landforms-earth-surface-guide': r73,
-  'market-economy-prices-guide': r74,
-  'medicinal-spice-plants-guide': r75,
-  'mishron-ar-joug-er-parthokko': r76,
-  'money-income-work-guide': r77,
-  'money-safety-scam-guide': r78,
-  'nijer-shorirer-sima-o-shommoti': r79,
-  'nirapod-khabar': r80,
-  'nirapod-khabarer-panchti-obhyash': r81,
-  'notun-poristhitite-uddheg-komabo': r82,
-  'online-e-byaktigoto-tothyo-rokkha': r83,
-  'online-nirapotta-shishu': r84,
-  'onnoke-bad-dewa-o-ontorbhukti': r85,
-  'panichokro-kake-bole': r86,
-  'paribesh-dushon-prani-gachhe-prabhav': r87,
-  'pathor-ar-fossil-kibhabe-toiri': r88,
-  'patterns-logic-puzzles-guide': r89,
-  'periodic-table-beginner-guide': r90,
-  'plastic-borjo-komabo-kibhabe': r91,
-  'podarther-obostha': r92,
-  'porimap-ekok-rupantor': r93,
-  'porimap-er-jonno-shothik-jontra': r94,
-  'porimaper-jontro': r95,
-  'porjobekkhon-ar-onumaner-parthokko': r96,
-  'poromanu-ar-onur-parthokko-ki': r97,
-  'poromanur-gothon': r98,
-  'proyojon-ar-icchar-parthokko': r99,
-  'rag-hole-shorir-mone-ki-hoy': r100,
-  'ranna-korle-khabarer-ki-bodle': r101,
-  'salokshongshleshon-kake-bole': r102,
-  'satellite-space-mission-guide': r103,
-  'seasonal-fol-shobji-khawa-bhalo-ken': r104,
-  'serial-ar-parallel-circuit-parthokko': r105,
-  'shishuke-takar-hisab-shekhano': r106,
-  'shishur-jonno-roj-porar-obhyash': r107,
-  'shishur-jonno-sohoj-budget-kibhabe': r108,
-  'shishur-nirapotta-sporsho': r109,
-  'shishur-rag-samlano': r110,
-  'shobdo-kibhabe-chole': r111,
-  'shokti-poriborton-er-porikkha': r112,
-  'shoktir-rupantor': r113,
-  'shorkora-protein-fat-er-kaj-ki': r114,
-  'shorol-ar-chokrobiddhi-suder-parthokko': r115,
-  'shushom-khabar-thala': r116,
-  'social-manners-responsibility-guide': r117,
-  'somotullo-bhognangsho-kibhabe-bujhbo': r118,
-  'sorol-o-chokrobriddhi-sud': r119,
-  'spices-how-they-work-guide': r120,
-  'static-bidyut-kibhabe-toiri-hoy': r121,
-  'sushom-khabarer-thala-kemon': r122,
-  'taka-ferot-hishab-kibhabe': r123,
-  'taka-jomano-lokkho-thik-korbo-kibhabe': r124,
-  'vor-ar-vor-er-parthokko': r125,
+  'gacher-khabar-toiri-kibhabe': r52,
+  'gacher-kon-ongser-ki-kaj': r53,
+  'gacher-ongsho-o-kaj': r54,
+  'galaxy-universe-guide': r55,
+  'geometry-shapes-measurement-guide': r56,
+  'ghonotto-kibhabe-vasha-doba-bujhay': r57,
+  'ghore-boshe-biggan-porikkha': r58,
+  'ghorshon-ki-shobshomoy-kharap': r59,
+  'ghurnijhorer-age-kibhabe-prostuti': r60,
+  'golpo-pore-ghotonar-krom-bujhbo': r61,
+  'gor-moddhok-prochurok-kake-bole': r62,
+  'graph-e-tothyo-porbo-kibhabe': r63,
+  'groho-surjer-charpashe-ghore-ken': r64,
+  'gun-ar-jog-kokhon-korbo': r65,
+  'hater-lekha-bhalo-korar-upay': r66,
+  'hridoy-rokto-shorire-kibhabe-chalay': r67,
+  'inventions-history-design-guide': r68,
+  'jantrik-subidha': r69,
+  'jiboboichitro-rokkhar-upay': r70,
+  'jolobayu-poriborton-greenhouse-probhab': r71,
+  'jukto-borno-bhenge-porbo-kibhabe': r72,
+  'juktoborno-bhanga': r73,
+  'juktoborno-talika-udaharon': r74,
+  'kar-chinho-kibhabe-shobdo-gore': r75,
+  'kenar-age-dam-tulona-korbo-kibhabe': r76,
+  'khaddyer-upadan': r77,
+  'khaddyo-shrinkhol-o-jal-ki': r78,
+  'landforms-earth-surface-guide': r79,
+  'market-economy-prices-guide': r80,
+  'medicinal-spice-plants-guide': r81,
+  'mishron-ar-joug-er-parthokko': r82,
+  'money-income-work-guide': r83,
+  'money-safety-scam-guide': r84,
+  'nijer-shorirer-sima-o-shommoti': r85,
+  'nirapod-khabar': r86,
+  'nirapod-khabarer-panchti-obhyash': r87,
+  'notun-poristhitite-uddheg-komabo': r88,
+  'online-e-byaktigoto-tothyo-rokkha': r89,
+  'online-nirapotta-shishu': r90,
+  'onnoke-bad-dewa-o-ontorbhukti': r91,
+  'panichokro-kake-bole': r92,
+  'paribesh-dushon-prani-gachhe-prabhav': r93,
+  'pathor-ar-fossil-kibhabe-toiri': r94,
+  'patterns-logic-puzzles-guide': r95,
+  'periodic-table-beginner-guide': r96,
+  'plastic-borjo-komabo-kibhabe': r97,
+  'podarther-obostha': r98,
+  'porimap-ekok-rupantor': r99,
+  'porimap-er-jonno-shothik-jontra': r100,
+  'porimaper-jontro': r101,
+  'porjobekkhon-ar-onumaner-parthokko': r102,
+  'poromanu-ar-onur-parthokko-ki': r103,
+  'poromanur-gothon': r104,
+  'proyojon-ar-icchar-parthokko': r105,
+  'rag-hole-shorir-mone-ki-hoy': r106,
+  'ranna-korle-khabarer-ki-bodle': r107,
+  'salokshongshleshon-kake-bole': r108,
+  'satellite-space-mission-guide': r109,
+  'seasonal-fol-shobji-khawa-bhalo-ken': r110,
+  'serial-ar-parallel-circuit-parthokko': r111,
+  'shishuke-takar-hisab-shekhano': r112,
+  'shishur-jonno-roj-porar-obhyash': r113,
+  'shishur-jonno-sohoj-budget-kibhabe': r114,
+  'shishur-nirapotta-sporsho': r115,
+  'shishur-rag-samlano': r116,
+  'shobdo-kibhabe-chole': r117,
+  'shokti-poriborton-er-porikkha': r118,
+  'shoktir-rupantor': r119,
+  'shorkora-protein-fat-er-kaj-ki': r120,
+  'shorol-ar-chokrobiddhi-suder-parthokko': r121,
+  'shushom-khabar-thala': r122,
+  'social-manners-responsibility-guide': r123,
+  'somotullo-bhognangsho-kibhabe-bujhbo': r124,
+  'sorol-o-chokrobriddhi-sud': r125,
+  'spices-how-they-work-guide': r126,
+  'static-bidyut-kibhabe-toiri-hoy': r127,
+  'sushom-khabarer-thala-kemon': r128,
+  'taka-ferot-hishab-kibhabe': r129,
+  'taka-jomano-lokkho-thik-korbo-kibhabe': r130,
+  'vor-ar-vor-er-parthokko': r131,
 };
