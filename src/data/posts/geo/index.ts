@@ -58,20 +58,26 @@ import r54 from './gun-ar-jog-kokhon-korbo.json';
 import r55 from './hater-lekha-bhalo-korar-upay.json';
 import r56 from './jantrik-subidha.json';
 import r57 from './khaddyer-upadan.json';
-import r58 from './nirapod-khabar.json';
-import r59 from './online-nirapotta-shishu.json';
-import r60 from './panichokro-kake-bole.json';
-import r61 from './podarther-obostha.json';
-import r62 from './porimap-ekok-rupantor.json';
-import r63 from './porimaper-jontro.json';
-import r64 from './poromanur-gothon.json';
-import r65 from './salokshongshleshon-kake-bole.json';
-import r66 from './shishuke-takar-hisab-shekhano.json';
-import r67 from './shishur-nirapotta-sporsho.json';
-import r68 from './shishur-rag-samlano.json';
-import r69 from './shoktir-rupantor.json';
-import r70 from './shushom-khabar-thala.json';
-import r71 from './sorol-o-chokrobriddhi-sud.json';
+import r58 from './landforms-earth-surface-guide.json';
+import r59 from './market-economy-prices-guide.json';
+import r60 from './medicinal-spice-plants-guide.json';
+import r61 from './mishron-ar-joug-er-parthokko.json';
+import r62 from './money-income-work-guide.json';
+import r63 from './money-safety-scam-guide.json';
+import r64 from './nirapod-khabar.json';
+import r65 from './online-nirapotta-shishu.json';
+import r66 from './panichokro-kake-bole.json';
+import r67 from './podarther-obostha.json';
+import r68 from './porimap-ekok-rupantor.json';
+import r69 from './porimaper-jontro.json';
+import r70 from './poromanur-gothon.json';
+import r71 from './salokshongshleshon-kake-bole.json';
+import r72 from './shishuke-takar-hisab-shekhano.json';
+import r73 from './shishur-nirapotta-sporsho.json';
+import r74 from './shishur-rag-samlano.json';
+import r75 from './shoktir-rupantor.json';
+import r76 from './shushom-khabar-thala.json';
+import r77 from './sorol-o-chokrobriddhi-sud.json';
 
 export type Rewrite = Partial<Pick<Post, 'title' | 'description' | 'featuredAnswer' | 'intro' | 'sections' | 'faq' | 'refs'>>;
 export const REWRITES: Record<string, Rewrite> = {
@@ -133,18 +139,24 @@ export const REWRITES: Record<string, Rewrite> = {
   'hater-lekha-bhalo-korar-upay': r55,
   'jantrik-subidha': r56,
   'khaddyer-upadan': r57,
-  'nirapod-khabar': r58,
-  'online-nirapotta-shishu': r59,
-  'panichokro-kake-bole': r60,
-  'podarther-obostha': r61,
-  'porimap-ekok-rupantor': r62,
-  'porimaper-jontro': r63,
-  'poromanur-gothon': r64,
-  'salokshongshleshon-kake-bole': r65,
-  'shishuke-takar-hisab-shekhano': r66,
-  'shishur-nirapotta-sporsho': r67,
-  'shishur-rag-samlano': r68,
-  'shoktir-rupantor': r69,
-  'shushom-khabar-thala': r70,
-  'sorol-o-chokrobriddhi-sud': r71,
+  'landforms-earth-surface-guide': r58,
+  'market-economy-prices-guide': r59,
+  'medicinal-spice-plants-guide': r60,
+  'mishron-ar-joug-er-parthokko': r61,
+  'money-income-work-guide': r62,
+  'money-safety-scam-guide': r63,
+  'nirapod-khabar': r64,
+  'online-nirapotta-shishu': r65,
+  'panichokro-kake-bole': r66,
+  'podarther-obostha': r67,
+  'porimap-ekok-rupantor': r68,
+  'porimaper-jontro': r69,
+  'poromanur-gothon': r70,
+  'salokshongshleshon-kake-bole': r71,
+  'shishuke-takar-hisab-shekhano': r72,
+  'shishur-nirapotta-sporsho': r73,
+  'shishur-rag-samlano': r74,
+  'shoktir-rupantor': r75,
+  'shushom-khabar-thala': r76,
+  'sorol-o-chokrobriddhi-sud': r77,
 };
