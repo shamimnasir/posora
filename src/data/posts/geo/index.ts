@@ -79,17 +79,23 @@ import r75 from './online-nirapotta-shishu.json';
 import r76 from './onnoke-bad-dewa-o-ontorbhukti.json';
 import r77 from './panichokro-kake-bole.json';
 import r78 from './paribesh-dushon-prani-gachhe-prabhav.json';
-import r79 from './podarther-obostha.json';
-import r80 from './porimap-ekok-rupantor.json';
-import r81 from './porimaper-jontro.json';
-import r82 from './poromanur-gothon.json';
-import r83 from './salokshongshleshon-kake-bole.json';
-import r84 from './shishuke-takar-hisab-shekhano.json';
-import r85 from './shishur-nirapotta-sporsho.json';
-import r86 from './shishur-rag-samlano.json';
-import r87 from './shoktir-rupantor.json';
-import r88 from './shushom-khabar-thala.json';
-import r89 from './sorol-o-chokrobriddhi-sud.json';
+import r79 from './pathor-ar-fossil-kibhabe-toiri.json';
+import r80 from './patterns-logic-puzzles-guide.json';
+import r81 from './periodic-table-beginner-guide.json';
+import r82 from './plastic-borjo-komabo-kibhabe.json';
+import r83 from './podarther-obostha.json';
+import r84 from './porimap-ekok-rupantor.json';
+import r85 from './porimap-er-jonno-shothik-jontra.json';
+import r86 from './porimaper-jontro.json';
+import r87 from './porjobekkhon-ar-onumaner-parthokko.json';
+import r88 from './poromanur-gothon.json';
+import r89 from './salokshongshleshon-kake-bole.json';
+import r90 from './shishuke-takar-hisab-shekhano.json';
+import r91 from './shishur-nirapotta-sporsho.json';
+import r92 from './shishur-rag-samlano.json';
+import r93 from './shoktir-rupantor.json';
+import r94 from './shushom-khabar-thala.json';
+import r95 from './sorol-o-chokrobriddhi-sud.json';
 
 export type Rewrite = Partial<Pick<Post, 'title' | 'description' | 'featuredAnswer' | 'intro' | 'sections' | 'faq' | 'refs'>>;
 export const REWRITES: Record<string, Rewrite> = {
@@ -172,15 +178,21 @@ export const REWRITES: Record<string, Rewrite> = {
   'onnoke-bad-dewa-o-ontorbhukti': r76,
   'panichokro-kake-bole': r77,
   'paribesh-dushon-prani-gachhe-prabhav': r78,
-  'podarther-obostha': r79,
-  'porimap-ekok-rupantor': r80,
-  'porimaper-jontro': r81,
-  'poromanur-gothon': r82,
-  'salokshongshleshon-kake-bole': r83,
-  'shishuke-takar-hisab-shekhano': r84,
-  'shishur-nirapotta-sporsho': r85,
-  'shishur-rag-samlano': r86,
-  'shoktir-rupantor': r87,
-  'shushom-khabar-thala': r88,
-  'sorol-o-chokrobriddhi-sud': r89,
+  'pathor-ar-fossil-kibhabe-toiri': r79,
+  'patterns-logic-puzzles-guide': r80,
+  'periodic-table-beginner-guide': r81,
+  'plastic-borjo-komabo-kibhabe': r82,
+  'podarther-obostha': r83,
+  'porimap-ekok-rupantor': r84,
+  'porimap-er-jonno-shothik-jontra': r85,
+  'porimaper-jontro': r86,
+  'porjobekkhon-ar-onumaner-parthokko': r87,
+  'poromanur-gothon': r88,
+  'salokshongshleshon-kake-bole': r89,
+  'shishuke-takar-hisab-shekhano': r90,
+  'shishur-nirapotta-sporsho': r91,
+  'shishur-rag-samlano': r92,
+  'shoktir-rupantor': r93,
+  'shushom-khabar-thala': r94,
+  'sorol-o-chokrobriddhi-sud': r95,
 };
