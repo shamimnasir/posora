@@ -1,0 +1,394 @@
+{
+ "description": "Subject নিজে কাজ করলে active voice, subject এর ওপর কাজ হলে passive voice। Passive এর নিয়ম: be verb + V3। সব tense এর ছক, উদাহরণ ও অনুশীলনী।",
+ "featuredAnswer": "যে বাক্যে subject নিজে কাজ করে, সেই বাক্য active voice, যেমন Rina wrote a poem. যে বাক্যে subject এর ওপর কাজ হয়, সেই বাক্য passive voice, যেমন A poem was written by Rina. Passive বানাতে object সামনে আসে, verb হয় be + past participle (V3), আর কর্তা বসে by এর পরে।",
+ "intro": [
+  "বাংলা ব্যাকরণে voice এর কাছাকাছি ধারণার নাম বাচ্য। Active voice কে কর্তৃবাচ্য আর passive voice কে কর্মবাচ্য বলা হয়। তবে ইংরেজিতে verb বদলানোর নিয়ম আলাদা, তাই এই লেখায় শুধু ইংরেজি voice বোঝানো হয়েছে।"
+ ],
+ "sections": [
+  {
+   "h": "Voice কাকে বলে ও কত প্রকার",
+   "p": [
+    "Verb এর যে রূপ দেখে বোঝা যায় subject নিজে কাজ করছে নাকি subject এর ওপর কাজ হচ্ছে, তাকে voice বলে। Voice দুই প্রকার: active voice ও passive voice। দুই বাক্যের মূল খবর একই থাকে, শুধু নজর কর্তা থেকে সরে কাজের ওপর বা যার ওপর কাজ হলো তার ওপর যায়।",
+    "The boy kicks the ball. বাক্যে নজর ছেলেটির ওপর। The ball is kicked by the boy. বাক্যে নজর বলের ওপর।"
+   ],
+   "table": {
+    "caption": "Active ও passive voice এর পার্থক্য",
+    "headers": [
+     "বিষয়",
+     "Active voice",
+     "Passive voice"
+    ],
+    "rows": [
+     [
+      "Subject কী করে",
+      "নিজে কাজ করে",
+      "কাজের ফল পায়"
+     ],
+     [
+      "Verb এর রূপ",
+      "tense অনুযায়ী মূল verb",
+      "be এর রূপ + V3"
+     ],
+     [
+      "কর্তা কোথায়",
+      "বাক্যের শুরুতে",
+      "by এর পরে, অথবা বাদ"
+     ],
+     [
+      "উদাহরণ",
+      "Rafi cleaned the room.",
+      "The room was cleaned by Rafi."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Active থেকে passive করার নিয়ম",
+   "p": [
+    "Active থেকে passive করতে তিনটি কাজ করতে হয়। প্রথমে active বাক্যের object কে subject এর জায়গায় বসাও, তারপর tense ঠিক রেখে be এর রূপ ও মূল verb এর V3 লেখো, শেষে আগের subject কে by এর পরে বসাও। Pronoun থাকলে তার রূপও বদলাতে হবে।",
+    "The cat killed a rat. বাক্যটি ধাপে ধাপে বদলে দেখা যাক।"
+   ],
+   "steps": [
+    "Object খুঁজে সামনে আনো। কাকে বা কী মেরেছে? a rat। তাই শুরু হবে A rat দিয়ে।",
+    "Tense চেনো। killed হলো past indefinite, তাই be এর রূপ হবে was বা were।",
+    "Subject একবচন না বহুবচন দেখো। A rat একবচন, তাই was killed।",
+    "আগের subject by এর পরে বসাও: by the cat।",
+    "পুরো বাক্য লেখো: A rat was killed by the cat."
+   ]
+  },
+  {
+   "h": "Tense অনুযায়ী passive voice এর ছক",
+   "p": [
+    "Passive করার সময় বাক্যের tense বদলায় না, বদলায় শুধু be এর রূপ। Present indefinite এ am, is, are বসে; past indefinite এ was, were; continuous এ being; perfect এ been; আর future বা modal এর পরে be বসে। মূল verb সব জায়গায় past participle, অর্থাৎ V3 থাকে।",
+    "Perfect continuous tense এবং future continuous tense এর passive ইংরেজিতে খুব কম দেখা যায়। তাই ছকে সেগুলো রাখা হয়নি।"
+   ],
+   "table": {
+    "caption": "প্রতিটি tense এ active ও passive",
+    "headers": [
+     "Tense",
+     "Passive এর গঠন",
+     "Active",
+     "Passive"
+    ],
+    "rows": [
+     [
+      "Present indefinite",
+      "am/is/are + V3",
+      "She writes a letter.",
+      "A letter is written by her."
+     ],
+     [
+      "Present continuous",
+      "am/is/are + being + V3",
+      "They are building a bridge.",
+      "A bridge is being built by them."
+     ],
+     [
+      "Present perfect",
+      "has/have + been + V3",
+      "Rafi has broken the glass.",
+      "The glass has been broken by Rafi."
+     ],
+     [
+      "Past indefinite",
+      "was/were + V3",
+      "The cat killed a rat.",
+      "A rat was killed by the cat."
+     ],
+     [
+      "Past continuous",
+      "was/were + being + V3",
+      "Mother was cooking rice.",
+      "Rice was being cooked by Mother."
+     ],
+     [
+      "Past perfect",
+      "had + been + V3",
+      "He had finished the work.",
+      "The work had been finished by him."
+     ],
+     [
+      "Future indefinite",
+      "shall/will + be + V3",
+      "I will help you.",
+      "You will be helped by me."
+     ],
+     [
+      "Future perfect",
+      "shall/will + have been + V3",
+      "We will have planted the trees.",
+      "The trees will have been planted by us."
+     ],
+     [
+      "Modal",
+      "can/must/should + be + V3",
+      "You must obey the rules.",
+      "The rules must be obeyed by you."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Passive voice এ pronoun এর রূপ",
+   "p": [
+    "Active বাক্যের object যখন passive বাক্যের subject হয়, তখন pronoun subjective রূপ নেয়, যেমন me থেকে I। আবার active বাক্যের subject যখন by এর পরে যায়, তখন pronoun objective রূপ নেয়, যেমন he থেকে him। তাই He helped me. বদলে হয় I was helped by him.",
+    "Pronoun বদলানোর পর be verb নতুন subject এর সঙ্গে মেলাতে হবে। She helps them. বাক্যের passive তাই They are helped by her. এখানে is বসবে না, কারণ নতুন subject হলো They।"
+   ],
+   "table": {
+    "caption": "Pronoun এর দুই রূপ",
+    "headers": [
+     "Subject হলে",
+     "by এর পরে বা object হলে"
+    ],
+    "rows": [
+     [
+      "I",
+      "me"
+     ],
+     [
+      "we",
+      "us"
+     ],
+     [
+      "you",
+      "you"
+     ],
+     [
+      "he",
+      "him"
+     ],
+     [
+      "she",
+      "her"
+     ],
+     [
+      "it",
+      "it"
+     ],
+     [
+      "they",
+      "them"
+     ],
+     [
+      "who",
+      "whom"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Passive voice কখন ব্যবহার করব",
+   "p": [
+    "Passive voice তখন ব্যবহার করা হয়, যখন কাজটি কে করেছে তা জানা নেই, বলা জরুরি নয় অথবা সবাই জানে। British Council এর ব্যাখ্যা অনুযায়ী by + কর্তা অংশটি শুধু তখনই দরকার, যখন কর্তার পরিচয় গুরুত্বপূর্ণ। খবর, বিজ্ঞানের প্রতিবেদন ও নোটিশে passive বেশি দেখা যায়।",
+    "Subject যদি people, someone, somebody বা অনির্দিষ্ট they হয়, তবে passive বাক্যে by অংশ সাধারণত বাদ পড়ে।"
+   ],
+   "bullets": [
+    "কর্তা অজানা: My bicycle was stolen. (আমার সাইকেল চুরি হয়েছে।)",
+    "কর্তা জরুরি নয়: The road was repaired last week. (গত সপ্তাহে রাস্তা মেরামত হয়েছে।)",
+    "কর্তা সবাই জানে: The thief was arrested. (চোর ধরেছে পুলিশ, আলাদা করে বলার দরকার নেই।)",
+    "কর্তা জরুরি, তাই by আছে: Gitanjali was written by Rabindranath Tagore."
+   ]
+  },
+  {
+   "h": "প্রশ্ন ও আদেশের passive voice",
+   "p": [
+    "Yes/no প্রশ্নের passive করতে be, has, have বা modal বাক্যের শুরুতে বসে, যেমন Was the letter written by him? আদেশ বা imperative বাক্যের passive শুরু হয় Let দিয়ে: Let + object + be + V3। নিষেধ থাকলে Let এর পরে object, তারপর not be + V3 বসে।",
+    "অনুরোধের বাক্যে অনেক স্কুলের বই You are requested to দিয়ে লিখতে শেখায়। যেমন Please help me. থেকে You are requested to help me."
+   ],
+   "table": {
+    "caption": "প্রশ্ন ও আদেশ বদলানোর উদাহরণ",
+    "headers": [
+     "ধরন",
+     "Active",
+     "Passive"
+    ],
+    "rows": [
+     [
+      "Yes/no প্রশ্ন",
+      "Did he write the letter?",
+      "Was the letter written by him?"
+     ],
+     [
+      "Modal প্রশ্ন",
+      "Can you solve the sum?",
+      "Can the sum be solved by you?"
+     ],
+     [
+      "What দিয়ে প্রশ্ন",
+      "What did you see?",
+      "What was seen by you?"
+     ],
+     [
+      "Who দিয়ে প্রশ্ন",
+      "Who wrote this?",
+      "By whom was this written?"
+     ],
+     [
+      "আদেশ",
+      "Open the door.",
+      "Let the door be opened."
+     ],
+     [
+      "নিষেধ",
+      "Do not touch the wire.",
+      "Let the wire not be touched."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "দুটি object থাকলে passive করার নিয়ম",
+   "p": [
+    "give, show, send, tell, teach এর মতো verb এর দুটি object থাকতে পারে: একজন মানুষ আর একটি জিনিস। দুটির যেকোনোটিকে subject করে passive বানানো যায়, তবে মানুষকে subject করা রূপ ইংরেজিতে বেশি স্বাভাবিক শোনায়। জিনিসকে subject করলে মানুষের আগে সাধারণত to বসে।",
+    "Phrasal verb এর বেলায় verb এর ছোট অংশটি হারানো যাবে না। They called off the meeting. থেকে হবে The meeting was called off."
+   ],
+   "bullets": [
+    "Active: Father gave me a book.",
+    "মানুষ subject: I was given a book by Father.",
+    "জিনিস subject: A book was given to me by Father.",
+    "Phrasal verb: She looked after the child. থেকে The child was looked after by her. এখানে after বাদ দিলে ভুল হবে।"
+   ]
+  },
+  {
+   "h": "by ছাড়া অন্য preposition কখন বসে",
+   "p": [
+    "কিছু verb এর passive রূপের পরে by এর বদলে to, with, at বা in বসে। know এর পরে to, please ও fill এর পরে with, surprise এর পরে at এবং interest এর পরে in সবচেয়ে বেশি দেখা যায়। এই জোড়াগুলো নিয়ম দিয়ে নয়, ব্যবহার দেখে মনে রাখতে হয়।"
+   ],
+   "table": {
+    "caption": "by এর বদলে অন্য preposition",
+    "headers": [
+     "Verb",
+     "Preposition",
+     "উদাহরণ"
+    ],
+    "rows": [
+     [
+      "know",
+      "to",
+      "The man is known to me."
+     ],
+     [
+      "please, satisfy",
+      "with",
+      "Father was pleased with my result."
+     ],
+     [
+      "surprise, astonish",
+      "at",
+      "We were surprised at the news."
+     ],
+     [
+      "interest",
+      "in",
+      "She is interested in music."
+     ],
+     [
+      "fill",
+      "with",
+      "The jar is filled with water."
+     ],
+     [
+      "cover",
+      "with",
+      "The table is covered with dust."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "কোন verb এর passive voice হয় না",
+   "p": [
+    "যে verb এর object নেই, অর্থাৎ intransitive verb, তার passive voice হয় না। The sun rises. বা The baby is sleeping. বাক্যে object নেই, তাই passive এ সামনে আনার মতো কিছুই নেই। Verb কে “কী” বা “কাকে” দিয়ে প্রশ্ন করে উত্তর না পেলে বুঝবে verb টি intransitive।",
+    "কিছু verb এর object থাকলেও passive হয় না, যেমন have (থাকা অর্থে) এবং resemble। She has a red bag. বাক্যকে A red bag is had by her. লেখা ভুল।"
+   ]
+  },
+  {
+   "h": "Voice পরিবর্তনে সাধারণ ভুল",
+   "p": [
+    "Voice বদলানোর সময় সবচেয়ে বেশি ভুল হয় be verb বাদ দেওয়ায়, tense বদলে ফেলায় এবং V3 এর জায়গায় V2 লেখায়। Continuous tense এ being আর perfect tense এ been গুলিয়ে ফেলাও চেনা ভুল। উত্তর লেখার পর be, V3 ও tense এই তিনটি জিনিস মিলিয়ে দেখলে বেশির ভাগ ভুল ধরা পড়ে।"
+   ],
+   "table": {
+    "caption": "ভুল ও ঠিক রূপ",
+    "headers": [
+     "ভুল",
+     "ঠিক",
+     "কারণ"
+    ],
+    "rows": [
+     [
+      "The letter written by her.",
+      "The letter was written by her.",
+      "be verb নেই"
+     ],
+     [
+      "The song was sang by Mitu.",
+      "The song was sung by Mitu.",
+      "sang হলো V2, লাগবে V3 sung"
+     ],
+     [
+      "Rice is cooked by her. (মূল বাক্য: She cooked rice.)",
+      "Rice was cooked by her.",
+      "tense বদলে গেছে"
+     ],
+     [
+      "The wall is been painted.",
+      "The wall is being painted.",
+      "continuous এ being বসে"
+     ],
+     [
+      "The books was bought by us.",
+      "The books were bought by us.",
+      "subject বহুবচন"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "অনুশীলনী ও উত্তর",
+   "p": [
+    "নিচের দশটি বাক্যের voice নিজে বদলাও, তারপর উত্তর মেলাও। প্রতিটি বাক্যে আগে object খুঁজে নিচে দাগ দাও, পাশে tense এর নাম লেখো, তারপর passive বাক্য লেখো। একটি বাক্যের passive হয় না; কোনটি এবং কেন, সেই কারণও খাতায় লিখবে।"
+   ],
+   "bullets": [
+    "১. She sings a song. উত্তর: A song is sung by her.",
+    "২. They are painting the wall. উত্তর: The wall is being painted by them.",
+    "৩. Karim has bought a new bag. উত্তর: A new bag has been bought by Karim.",
+    "৪. The teacher will check the copies. উত্তর: The copies will be checked by the teacher.",
+    "৫. Shut the window. উত্তর: Let the window be shut.",
+    "৬. Did you see the moon? উত্তর: Was the moon seen by you?",
+    "৭. Somebody has cleaned the room. উত্তর: The room has been cleaned.",
+    "৮. The news surprised us. উত্তর: We were surprised at the news.",
+    "৯. The baby is crying. উত্তর: passive হয় না, কারণ cry verb এর object নেই।",
+    "১০. He taught us English. উত্তর: We were taught English by him."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Passive voice চেনার সহজ উপায় কী?",
+   "a": "বাক্যে be এর কোনো রূপের ঠিক পরে V3 আছে কি না দেখো, যেমন was written বা is being built। শেষে by + কর্তা থাকতেও পারে, না-ও থাকতে পারে।"
+  },
+  {
+   "q": "Imperative sentence এর passive কীভাবে করে?",
+   "a": "গঠন হলো Let + object + be + V3। যেমন Do the work. থেকে Let the work be done."
+  },
+  {
+   "q": "Someone বা people থাকলে by someone লিখতে হয় কি?",
+   "a": "সাধারণত লিখতে হয় না, কারণ কর্তা অনির্দিষ্ট। Someone has stolen my pen. থেকে My pen has been stolen. লিখলেই যথেষ্ট।"
+  },
+  {
+   "q": "got hurt কি passive voice?",
+   "a": "হ্যাঁ, কথ্য ইংরেজিতে be এর বদলে get বসিয়েও passive করা হয়। পরীক্ষার খাতায় be এর রূপ লেখাই নিরাপদ।"
+  },
+  {
+   "q": "Voice বদলালে কি tense বদলায়?",
+   "a": "না, tense একই থাকে। Active বাক্য past indefinite হলে passive বাক্যও past indefinite থাকবে, শুধু verb হবে was বা were + V3।"
+  }
+ ],
+ "refs": [
+  {
+   "label": "British Council LearnEnglish: Passives (B1-B2)",
+   "href": "https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/passives",
+   "note": "Tense অনুযায়ী passive এর গঠন এবং কখন by অংশ বাদ যায়।"
+  }
+ ]
+}
