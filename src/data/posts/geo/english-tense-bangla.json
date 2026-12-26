@@ -1,0 +1,362 @@
+{
+ "description": "Tense হলো verb-এর রূপ, যা কাজের সময় বোঝায়। Present, Past ও Future মিলিয়ে ১২টি tense-এর গঠন, বাংলা অর্থ, উদাহরণ, সাধারণ ভুল ও অনুশীলনী।",
+ "featuredAnswer": "Verb-এর যে রূপ দেখে কাজটি কখন হয় এবং কাজটি চলছে না শেষ হয়েছে তা বোঝা যায়, তাকে tense বলে। Tense প্রধানত তিন প্রকার: Present, Past ও Future। প্রতিটির চারটি রূপ আছে: Indefinite, Continuous, Perfect ও Perfect Continuous। তাই স্কুলের ব্যাকরণে মোট ১২টি tense পড়ানো হয়।",
+ "intro": [
+  "বাংলায় “পড়ি”, “পড়ছি” আর “পড়েছি” যেমন তিন রকম অর্থ দেয়, ইংরেজিতেও I read, I am reading আর I have read তিন রকম অর্থ দেয়। নিচে প্রতিটি tense-এর গঠন, না-বোধক ও প্রশ্নের রূপ, সাধারণ ভুল আর অনুশীলনী আছে।"
+ ],
+ "sections": [
+  {
+   "h": "Tense কাকে বলে ও কত প্রকার",
+   "p": [
+    "Tense হলো verb-এর রূপ, যা কাজের সময় ও অবস্থা জানায়। সময় তিনটি: Present মানে বর্তমান, Past মানে অতীত আর Future মানে ভবিষ্যৎ। কাজের অবস্থা চারটি: সাধারণভাবে ঘটা, চলতে থাকা, শেষ হওয়া এবং কিছু সময় ধরে চলতে থাকা, তাই ৩ × ৪ = ১২টি tense।",
+    "Indefinite tense-কে অনেক বইয়ে Simple tense বলে, আর Continuous tense-কে Progressive tense বলে। নাম দুটি হলেও নিয়ম একই।",
+    "অনেক আধুনিক ব্যাকরণে শুধু present ও past-কে tense বলা হয়, আর continuous ও perfect-কে বলা হয় aspect। তবে বাংলাদেশের স্কুলে ১২ ভাগের হিসাবই প্রচলিত, তাই এই লেখায় ১২টি ভাগ রাখা হয়েছে।"
+   ]
+  },
+  {
+   "h": "১২টি tense-এর গঠন ও উদাহরণ",
+   "p": [
+    "১২টি tense-এর গঠন মনে রাখতে verb-এর চারটি রূপ চিনতে হয়: V1 মূল রূপ, V2 অতীত রূপ, V3 past participle এবং V-ing। যেমন go, went, gone, going। নিচের ছকে Sub মানে subject, আর সব উদাহরণে read verb রাখা হয়েছে, যাতে শুধু গঠনের বদল চোখে পড়ে।",
+    "read শব্দের তিন রূপের বানান একই, কিন্তু উচ্চারণ আলাদা। V1 উচ্চারণ “রীড”, আর V2 ও V3 উচ্চারণ “রেড”।"
+   ],
+   "table": {
+    "caption": "১২টি tense এক নজরে (Sub মানে subject)",
+    "headers": [
+     "Tense",
+     "গঠন",
+     "English উদাহরণ",
+     "বাংলা অর্থ"
+    ],
+    "rows": [
+     [
+      "Present Indefinite",
+      "Sub + V1 (he/she/it হলে s/es)",
+      "I read a book. She reads a book.",
+      "আমি বই পড়ি। সে বই পড়ে।"
+     ],
+     [
+      "Present Continuous",
+      "Sub + am/is/are + V-ing",
+      "I am reading a book.",
+      "আমি বই পড়ছি।"
+     ],
+     [
+      "Present Perfect",
+      "Sub + have/has + V3",
+      "I have read the book.",
+      "আমি বইটি পড়েছি।"
+     ],
+     [
+      "Present Perfect Continuous",
+      "Sub + have/has been + V-ing + since/for",
+      "I have been reading for two hours.",
+      "আমি দুই ঘণ্টা ধরে পড়ছি।"
+     ],
+     [
+      "Past Indefinite",
+      "Sub + V2",
+      "I read the book yesterday.",
+      "আমি গতকাল বইটি পড়েছিলাম।"
+     ],
+     [
+      "Past Continuous",
+      "Sub + was/were + V-ing",
+      "I was reading then.",
+      "তখন আমি পড়ছিলাম।"
+     ],
+     [
+      "Past Perfect",
+      "Sub + had + V3",
+      "I had read the book before Mother came.",
+      "মা আসার আগে আমি বইটি পড়েছিলাম।"
+     ],
+     [
+      "Past Perfect Continuous",
+      "Sub + had been + V-ing + since/for",
+      "I had been reading for an hour when the light went out.",
+      "বিদ্যুৎ চলে যাওয়ার সময় আমি এক ঘণ্টা ধরে পড়ছিলাম।"
+     ],
+     [
+      "Future Indefinite",
+      "Sub + shall/will + V1",
+      "I will read the book tomorrow.",
+      "আমি কাল বইটি পড়ব।"
+     ],
+     [
+      "Future Continuous",
+      "Sub + shall/will be + V-ing",
+      "I will be reading at eight tonight.",
+      "আজ রাত আটটায় আমি পড়তে থাকব।"
+     ],
+     [
+      "Future Perfect",
+      "Sub + shall/will have + V3",
+      "I will have read the book by Friday.",
+      "শুক্রবারের মধ্যে আমি বইটি পড়ে ফেলব (পড়ে থাকব)।"
+     ],
+     [
+      "Future Perfect Continuous",
+      "Sub + shall/will have been + V-ing + for",
+      "By noon, I will have been reading for three hours.",
+      "দুপুর নাগাদ আমার তিন ঘণ্টা ধরে পড়া চলতে থাকবে।"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "না-বোধক ও প্রশ্নের গঠন",
+   "p": [
+    "না-বোধক বাক্যে সাহায্যকারী verb-এর পরে not বসে, আর প্রশ্নে সাহায্যকারী verb চলে আসে subject-এর আগে। Present Indefinite ও Past Indefinite বাক্যে সাহায্যকারী verb থাকে না, তাই do, does বা did আনতে হয়। do, does বা did এলে মূল verb আবার V1 রূপে ফিরে যায়।"
+   ],
+   "table": {
+    "caption": "একই বাক্যের তিন রূপ",
+    "headers": [
+     "Tense",
+     "হ্যাঁ-বোধক",
+     "না-বোধক",
+     "প্রশ্ন"
+    ],
+    "rows": [
+     [
+      "Present Indefinite",
+      "She plays.",
+      "She does not play.",
+      "Does she play?"
+     ],
+     [
+      "Past Indefinite",
+      "She played.",
+      "She did not play.",
+      "Did she play?"
+     ],
+     [
+      "Present Continuous",
+      "She is playing.",
+      "She is not playing.",
+      "Is she playing?"
+     ],
+     [
+      "Present Perfect",
+      "She has played.",
+      "She has not played.",
+      "Has she played?"
+     ],
+     [
+      "Future Indefinite",
+      "She will play.",
+      "She will not play.",
+      "Will she play?"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Tense চেনার চার ধাপ",
+   "p": [
+    "Tense চিনতে চারটি প্রশ্ন পরপর করতে হয়: কাজের সময় কোনটি, কাজটি কি চলছে, কাজটি কি শেষ, আর কাজটি কি কিছু সময় ধরে চলছে। প্রথম প্রশ্নে Present, Past বা Future ঠিক হয়। বাকি তিন প্রশ্নে ঠিক হয় Continuous, Perfect, Perfect Continuous না Indefinite।"
+   ],
+   "steps": [
+    "বাক্যটি নাও: “রিনা সকাল থেকে ছবি আঁকছে।”",
+    "সময় ঠিক করো: কাজটি এখনো চলছে, তাই Present।",
+    "চলছে কি না দেখো: “আঁকছে” মানে চলছে, তাই V-ing লাগবে।",
+    "সময়ের হিসাব খোঁজো: “সকাল থেকে” আছে, তাই Perfect Continuous।",
+    "বাক্য লেখো: Rina has been drawing since morning."
+   ]
+  },
+  {
+   "h": "Tense চেনার সংকেত শব্দ",
+   "p": [
+    "বাক্যের কিছু সময়বাচক শব্দ দেখে tense আন্দাজ করা যায়, যেমন every day থাকলে সাধারণত Present Indefinite আর yesterday থাকলে Past Indefinite হয়। তবে সংকেত শব্দ শতভাগ নিয়ম নয়। একই already শব্দ Present Perfect ও Past Perfect দুই জায়গাতেই বসতে পারে, তাই বাক্যের অর্থও দেখতে হবে।"
+   ],
+   "table": {
+    "caption": "সংকেত শব্দ ও উদাহরণ",
+    "headers": [
+     "Tense",
+     "সংকেত শব্দ",
+     "উদাহরণ"
+    ],
+    "rows": [
+     [
+      "Present Indefinite",
+      "every day, always, usually",
+      "The sun rises in the east."
+     ],
+     [
+      "Present Continuous",
+      "now, Look!, Listen!",
+      "Listen! The baby is crying."
+     ],
+     [
+      "Present Perfect",
+      "just, already, yet, ever",
+      "I have just finished my homework."
+     ],
+     [
+      "Present Perfect Continuous",
+      "since, for",
+      "It has been raining since morning."
+     ],
+     [
+      "Past Indefinite",
+      "yesterday, ago, last week",
+      "We went to Sylhet last year."
+     ],
+     [
+      "Past Continuous",
+      "while, when",
+      "I was sleeping when the phone rang."
+     ],
+     [
+      "Past Perfect",
+      "before, after",
+      "The train had left before we reached the station."
+     ],
+     [
+      "Future Indefinite",
+      "tomorrow, next week, soon",
+      "I will help you tomorrow."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Present Perfect ও Past Indefinite",
+   "p": [
+    "Present Perfect অতীতের কাজকে বর্তমানের সঙ্গে জোড়ে, আর Past Indefinite অতীতের শেষ হওয়া সময়ে কাজটি রেখে দেয়। I have lost my key মানে চাবিটি এখনো নেই। I lost my key yesterday মানে গতকাল হারিয়েছিল; এখন চাবি পাওয়া গেছে কি না, বাক্যটি জানায় না।",
+    "বাংলা অনুবাদে এখানে ভুল হয়, কারণ বাংলায় “গতকাল আমি বইটি পড়েছি” স্বাভাবিক বাক্য। ইংরেজিতে yesterday থাকলে have read বসে না। ঠিক বাক্য: I read the book yesterday."
+   ]
+  },
+  {
+   "h": "since ও for-এর ব্যবহার",
+   "p": [
+    "since বসে কাজ শুরুর নির্দিষ্ট সময়ের আগে, আর for বসে কাজ কতক্ষণ বা কত দিন চলছে সেই দৈর্ঘ্যের আগে। যেমন since Monday মানে সোমবার থেকে, for three days মানে তিন দিন ধরে। শুরুর বিন্দু হলে since, আর সময়ের পরিমাণ হলে for বসাও।"
+   ],
+   "bullets": [
+    "since 2024, since morning, since last Eid: সবগুলো শুরুর সময়।",
+    "for two hours, for a week, for five years: সবগুলো সময়ের দৈর্ঘ্য।",
+    "know, like ও understand ধরনের verb সাধারণত V-ing রূপে বসে না। তাই I have been knowing him for years নয়, I have known him for years হবে।"
+   ]
+  },
+  {
+   "h": "Tense-এর সাধারণ ভুল",
+   "p": [
+    "Tense লেখার পরিচিত ভুল হলো he, she বা it-এর পরে verb-এ s বা es না দেওয়া। আরেকটি ভুল হলো did-এর পরে V2 বসানো। ছোট একটি নিয়ম মনে রাখো: do, does, did, will ও shall-এর ঠিক পরে মূল verb সব সময় V1 রূপে বসে।"
+   ],
+   "table": {
+    "caption": "ভুল বাক্য ও ঠিক বাক্য",
+    "headers": [
+     "ভুল",
+     "ঠিক",
+     "কারণ"
+    ],
+    "rows": [
+     [
+      "He go to school.",
+      "He goes to school.",
+      "he-এর পরে goes"
+     ],
+     [
+      "She did not went.",
+      "She did not go.",
+      "did-এর পরে V1"
+     ],
+     [
+      "I have seen him yesterday.",
+      "I saw him yesterday.",
+      "yesterday শেষ হওয়া সময়"
+     ],
+     [
+      "I am understanding you.",
+      "I understand you.",
+      "understand অবস্থা বোঝায়"
+     ],
+     [
+      "I will call you when I will reach home.",
+      "I will call you when I reach home.",
+      "when-এর অংশে will বসে না"
+     ],
+     [
+      "I am reading for two hours.",
+      "I have been reading for two hours.",
+      "সময়ের দৈর্ঘ্য আছে"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "shall ও will কখন বসে",
+   "p": [
+    "ভবিষ্যৎ কাল বোঝাতে এখন প্রায় সব subject-এর সঙ্গেই will বসানো যায়। পুরোনো নিয়মে I ও we-এর সঙ্গে shall, আর বাকি subject-এর সঙ্গে will বসত। পরীক্ষায় তোমার পাঠ্যবই shall শেখালে সেই নিয়মই মেনে চলো এবং একই উত্তরে দুই রীতি মিশিয়ো না।",
+    "ভবিষ্যৎ বোঝাতে সব সময় will লাগে না। আগে থেকে ঠিক করা পরিকল্পনায় I am visiting my uncle on Friday বলা যায়, আর সময়সূচিতে The train leaves at six tomorrow বলা যায়।"
+   ]
+  },
+  {
+   "h": "নিজে করে দেখো: tense-এর চাকা",
+   "p": [
+    "একটি verb নিয়ে ১২টি বাক্য বানালে সব tense একসঙ্গে অনুশীলন হয়। এই কাজে একটি খাতা, একটি কলম আর ১২টি ছোট কাগজের টুকরো লাগে। প্রতিটি টুকরোয় একটি করে tense-এর নাম লিখে ভাঁজ করো, তারপর একটি করে তুলে সেই tense-এ বাক্য বানাও।"
+   ],
+   "steps": [
+    "একটি verb বেছে নাও, যেমন write, wrote, written, writing।",
+    "একটি কাগজ তোলো। ধরো উঠল Past Continuous।",
+    "গঠন মুখে বলো: Sub + was/were + V-ing।",
+    "বাক্য লেখো: I was writing a letter.",
+    "বাক্যটির বাংলা অর্থ লেখো: আমি একটি চিঠি লিখছিলাম।"
+   ]
+  },
+  {
+   "h": "অনুশীলনী ও উত্তর",
+   "p": [
+    "নিচের প্রথম ছয়টি প্রশ্নে বন্ধনীর verb-এর সঠিক রূপ বসাও, আর শেষ দুটি বাক্য ইংরেজিতে লেখো। আগে সংকেত শব্দের নিচে দাগ দাও, তারপর চার ধাপের নিয়ম কাজে লাগাও। উত্তর একই লাইনে আছে, তাই পড়ার সময় ডান পাশ কাগজ দিয়ে ঢেকে রাখো।"
+   ],
+   "bullets": [
+    "১. She (cook) rice now. উত্তর: is cooking",
+    "২. They (play) football every afternoon. উত্তর: play",
+    "৩. I (finish) my homework already. উত্তর: have finished",
+    "৪. It (rain) since morning. উত্তর: has been raining",
+    "৫. We (visit) our grandparents last Eid. উত্তর: visited",
+    "৬. The film (start) before we reached the hall. উত্তর: had started",
+    "৭. আমি কাল তোমাকে ফোন করব। উত্তর: I will call you tomorrow.",
+    "৮. যখন বৃষ্টি শুরু হলো, আমরা খেলছিলাম। উত্তর: We were playing when it started to rain."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "১২টি tense সহজে মনে রাখার উপায় কী?",
+   "a": "তিনটি সময়কে পাশে আর চারটি অবস্থাকে নিচে লিখে একটি ছক বানাও। এরপর একটি verb দিয়ে ১২টি ঘর পূরণ করো। ভিন্ন verb দিয়ে কয়েক দিন একই ছক লিখলে গঠন মনে থাকে।"
+  },
+  {
+   "q": "Past Perfect tense কখন ব্যবহার করতে হয়?",
+   "a": "অতীতের দুটি কাজের মধ্যে যে কাজটি আগে হয়েছে, সেই কাজে Past Perfect বসে। যেমন The train had left before we reached the station."
+  },
+  {
+   "q": "Present Continuous দিয়ে কি ভবিষ্যৎ বোঝানো যায়?",
+   "a": "হ্যাঁ, আগে থেকে ঠিক করা পরিকল্পনা বোঝানো যায়। যেমন I am meeting my teacher tomorrow."
+  },
+  {
+   "q": "know verb-এর সঙ্গে ing বসে না কেন?",
+   "a": "know কোনো চলমান কাজ নয়, একটি অবস্থা বোঝায়। তাই সাধারণত I am knowing him না বলে I know him বলা হয়।"
+  },
+  {
+   "q": "কোন tense আগে শেখা ভালো?",
+   "a": "Present Indefinite, Present Continuous, Past Indefinite ও Future Indefinite দিয়ে শুরু করা সুবিধাজনক। দৈনন্দিন কথার অনেকটাই এই চারটি tense দিয়ে বলা যায়।"
+  }
+ ],
+ "refs": [
+  {
+   "label": "British Council: Perfect aspect",
+   "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/perfect-aspect",
+   "note": "Present Perfect, Past Perfect ও Future Perfect-এর ব্যবহার (ইংরেজিতে)।"
+  },
+  {
+   "label": "British Council: Continuous aspect",
+   "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/continuous-aspect",
+   "note": "চলমান কাজ ও যেসব verb-এ সাধারণত ing বসে না (ইংরেজিতে)।"
+  },
+  {
+   "label": "British Council: Talking about the future",
+   "href": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/talking-about-future",
+   "note": "will, পরিকল্পনা, সময়সূচি ও when-এর পরে present-এর নিয়ম (ইংরেজিতে)।"
+  }
+ ]
+}

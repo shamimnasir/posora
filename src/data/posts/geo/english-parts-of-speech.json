@@ -1,0 +1,300 @@
+{
+ "description": "বাক্যে কাজ অনুযায়ী শব্দের শ্রেণিকে parts of speech বলে। প্রকার ৮টি: Noun, Pronoun, Adjective, Verb, Adverb, Preposition, Conjunction, Interjection।",
+ "featuredAnswer": "বাক্যে শব্দ যে কাজ করে, সেই কাজ অনুযায়ী শব্দের শ্রেণিকে parts of speech বলে। প্রচলিত ইংরেজি ব্যাকরণে parts of speech ৮ প্রকার: Noun, Pronoun, Adjective, Verb, Adverb, Preposition, Conjunction ও Interjection। একই শব্দ ভিন্ন বাক্যে ভিন্ন part of speech হতে পারে, তাই শব্দের কাজ দেখে শ্রেণি ঠিক করতে হয়।",
+ "intro": [
+  "বাংলা ব্যাকরণে পদ পড়া থাকলে ইংরেজি parts of speech বোঝা সহজ। অভিধানেও শব্দের পাশে n, v, adj বা adv লেখা থাকে, আর সেই চিহ্ন দেখে শব্দটি বাক্যে কীভাবে ব্যবহার করবে তা বোঝা যায়।"
+ ],
+ "sections": [
+  {
+   "h": "Parts of speech কাকে বলে",
+   "p": [
+    "ইংরেজি বাক্যে কাজ অনুযায়ী শব্দকে যে আটটি শ্রেণিতে ভাগ করা হয়, সেগুলোকে parts of speech বলে। কোনো শব্দ নাম বোঝায়, কোনো শব্দ কাজ বোঝায়, আবার কোনো শব্দ দুটি অংশ জোড়া দেয়। যেমন Birds fly বাক্যে Birds একটি Noun আর fly একটি Verb।",
+    "আটটির বেশি ভাগও দেখা যায়। অনেক আধুনিক ব্যাকরণে a, an, the, this, some এমন শব্দকে determiner নামে আলাদা শ্রেণিতে রাখা হয়। স্কুলের আট ভাগে a, an, the সাধারণত Adjective হিসেবে পড়ানো হয়।"
+   ]
+  },
+  {
+   "h": "Parts of speech কত প্রকার",
+   "p": [
+    "Parts of speech আট প্রকার: Noun, Pronoun, Adjective, Verb, Adverb, Preposition, Conjunction ও Interjection। Noun ও Pronoun নাম বোঝায়, Verb কাজ বা অবস্থা বোঝায়, Adjective ও Adverb বাড়তি তথ্য দেয়। Preposition ও Conjunction সম্পর্ক বা সংযোগ দেখায়, আর Interjection হঠাৎ অনুভূতি প্রকাশ করে।"
+   ],
+   "table": {
+    "caption": "Parts of speech: বাংলা নাম, কাজ ও উদাহরণ",
+    "headers": [
+     "Part of speech",
+     "বাংলা নাম",
+     "কাজ",
+     "উদাহরণ"
+    ],
+    "rows": [
+     [
+      "Noun",
+      "বিশেষ্য",
+      "ব্যক্তি, বস্তু, স্থান, গুণ বা ধারণার নাম",
+      "Rina, book, Dhaka, honesty"
+     ],
+     [
+      "Pronoun",
+      "সর্বনাম",
+      "Noun এর বদলে বসে",
+      "I, you, he, she, it, they"
+     ],
+     [
+      "Adjective",
+      "বিশেষণ",
+      "Noun বা Pronoun কেমন বা কয়টি বলে",
+      "red, tall, kind, three"
+     ],
+     [
+      "Verb",
+      "ক্রিয়া",
+      "কাজ বা অবস্থা বোঝায়",
+      "run, eat, is, become"
+     ],
+     [
+      "Adverb",
+      "ক্রিয়াবিশেষণ",
+      "Verb, Adjective বা অন্য Adverb সম্পর্কে বলে",
+      "slowly, today, here, very"
+     ],
+     [
+      "Preposition",
+      "পদান্বয়ী অব্যয়",
+      "Noun বা Pronoun এর সঙ্গে অন্য শব্দের সম্পর্ক দেখায়",
+      "in, on, at, under, from"
+     ],
+     [
+      "Conjunction",
+      "সংযোজক অব্যয়",
+      "শব্দ, বাক্যাংশ বা বাক্য জোড়া দেয়",
+      "and, but, or, because"
+     ],
+     [
+      "Interjection",
+      "আবেগসূচক অব্যয়",
+      "হঠাৎ অনুভূতি প্রকাশ করে",
+      "Oh, Wow, Alas, Hurrah"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Noun ও Pronoun চেনার উপায়",
+   "p": [
+    "Noun হলো কোনো ব্যক্তি, প্রাণী, বস্তু, স্থান, গুণ বা ধারণার নাম, আর Pronoun হলো Noun এর বদলে বসা শব্দ। Rina is my friend. She lives in Khulna. এখানে Rina, friend ও Khulna হলো Noun, আর দ্বিতীয় বাক্যের She হলো Pronoun, কারণ She বসেছে Rina এর জায়গায়।",
+    "অনেক Noun এর আগে a, an বা the বসানো যায়, আবার গোনা যায় এমন Noun এর বহুবচন হয়: a pen, two pens। মানুষ বা জায়গার নিজস্ব নাম বড় হাতের অক্ষরে শুরু হয়: Rahim, Sylhet।",
+    "Pronoun বসানোর আগে নামটি একবার বলা দরকার। শুধু He is late লিখলে পাঠক বুঝবে না, কার কথা বলা হচ্ছে।"
+   ]
+  },
+  {
+   "h": "Adjective ও Adverb এর পার্থক্য",
+   "p": [
+    "Adjective বলে Noun বা Pronoun কেমন, আর Adverb বলে কাজটি কীভাবে, কখন, কোথায় বা কতটা হলো। She is a careful driver বাক্যে careful শব্দটি driver সম্পর্কে বলছে, তাই Adjective। She drives carefully বাক্যে carefully বলছে গাড়ি চালানোর ধরন, তাই Adverb।",
+    "অনেক Adverb এর শেষে -ly থাকে, কিন্তু সব সময় নয়। fast, soon, here ও very শব্দে -ly নেই, তবু শব্দগুলো Adverb হতে পারে। আবার friendly ও lovely শব্দে -ly আছে, অথচ দুটিই Adjective।"
+   ],
+   "table": {
+    "caption": "Adjective ও Adverb তুলনা",
+    "headers": [
+     "Adjective",
+     "Adverb"
+    ],
+    "rows": [
+     [
+      "a slow bus",
+      "The bus moves slowly."
+     ],
+     [
+      "a happy child",
+      "The child smiled happily."
+     ],
+     [
+      "a good singer",
+      "She sings well."
+     ],
+     [
+      "a fast runner",
+      "He runs fast."
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Verb চেনার উপায়",
+   "p": [
+    "Verb এমন শব্দ, যা কাজ, ঘটনা বা অবস্থা বোঝায়। সময় বদলালে Verb এর রূপ বদলায়, তাই Verb চেনার সহজ উপায় হলো বাক্যের সামনে Yesterday বসানো। I walk to school বাক্যটি Yesterday দিয়ে বললে হয় Yesterday I walked to school; বদলে যাওয়া শব্দ walk হলো Verb।",
+    "সব Verb চোখে দেখা কাজ বোঝায় না। am, is, are, have, know ও like শব্দগুলোও Verb। বাংলায় “আমি ছাত্র” বললে ক্রিয়া চোখে পড়ে না, কিন্তু ইংরেজিতে am বাদ দেওয়া যায় না: I am a student."
+   ]
+  },
+  {
+   "h": "Preposition ও Conjunction এর পার্থক্য",
+   "p": [
+    "Preposition সাধারণত Noun বা Pronoun এর আগে বসে স্থান, সময় বা দিকের সম্পর্ক দেখায়, আর Conjunction দুটি শব্দ, বাক্যাংশ বা বাক্য জোড়া দেয়। The pen is on the table বাক্যে on হলো Preposition। I called him, but he did not answer বাক্যে but হলো Conjunction।",
+    "before, after ও since দুই কাজই করতে পারে। পরে শুধু Noun থাকলে Preposition: after lunch। পরে কর্তা ও ক্রিয়াসহ পুরো অংশ থাকলে Conjunction: after we ate lunch।",
+    "Interjection আলাদা ধরনের শব্দ। Oh, Wow বা Alas বাদ দিলেও বাকি বাক্যের ব্যাকরণ ঠিক থাকে।"
+   ]
+  },
+  {
+   "h": "বাংলা পদের সঙ্গে মিল",
+   "p": [
+    "বাংলার প্রচলিত পাঁচ পদ হলো বিশেষ্য, সর্বনাম, বিশেষণ, ক্রিয়া ও অব্যয়। Noun, Pronoun ও Verb মেলে বিশেষ্য, সর্বনাম ও ক্রিয়ার সঙ্গে। Adjective ও Adverb দুটিই পড়ে বিশেষণের ঘরে, আর Preposition, Conjunction ও Interjection মোটামুটি মেলে অব্যয়ের সঙ্গে, তবে মিলটি পুরোপুরি এক নয়।",
+    "নতুন কিছু বাংলা ব্যাকরণে অব্যয় ভেঙে অনুসর্গ, যোজক ও আবেগ নামে আলাদা শ্রেণি করা হয়েছে, আর ক্রিয়াবিশেষণও আলাদা। এই আট ভাগের সঙ্গে ইংরেজির আট ভাগ অনেক কাছাকাছি মেলে।",
+    "বড় পার্থক্য দেখা যায় Preposition নিয়ে। বাংলায় “টেবিলে” বা “বাড়ি থেকে” বলতে বিভক্তি বা অনুসর্গ শব্দের পরে বসে, কিন্তু ইংরেজিতে on the table বা from home বলতে সম্পর্কের শব্দ আগে বসে।"
+   ]
+  },
+  {
+   "h": "একটি বাক্য ভেঙে দেখো",
+   "p": [
+    "Oh! Rina and her little brother walked slowly to the river. এই বাক্যে আটটি part of speech এর সব কটিই আছে। প্রতিটি শব্দ ধরে ভাবো, শব্দটি বাক্যে কী কাজ করছে; নিচের তালিকায় প্রতিটি শব্দের উত্তর আর কারণ দেওয়া হলো।"
+   ],
+   "bullets": [
+    "Oh: Interjection, হঠাৎ অনুভূতি।",
+    "Rina, brother, river: Noun, ব্যক্তি ও স্থানের নাম।",
+    "and: Conjunction, Rina আর her little brother কে জোড়া দিয়েছে।",
+    "her: Pronoun এর possessive রূপ। brother এর আগে বসেছে বলে অনেক বইয়ে her কে possessive adjective বলা হয়।",
+    "little: Adjective, brother কেমন তা বলে।",
+    "walked: Verb, কাজ বোঝায়।",
+    "slowly: Adverb, কীভাবে হাঁটল তা বলে।",
+    "to: Preposition, কোন দিকে হাঁটল তা দেখায়।",
+    "the: Article, স্কুলের আট ভাগে Adjective ধরা হয়।"
+   ]
+  },
+  {
+   "h": "এক শব্দের একাধিক ব্যবহার",
+   "p": [
+    "একই ইংরেজি শব্দ আলাদা বাক্যে আলাদা part of speech হতে পারে। তাই শব্দ মুখস্থ করে part of speech বলা যায় না, বাক্যে শব্দের কাজ দেখতে হয়। যেমন water সাধারণত Noun, কিন্তু Water the plants বাক্যে water হলো Verb, কারণ এখানে গাছে পানি দিতে বলা হচ্ছে।"
+   ],
+   "table": {
+    "caption": "এক শব্দ, ভিন্ন part of speech",
+    "headers": [
+     "শব্দ",
+     "বাক্য",
+     "Part of speech"
+    ],
+    "rows": [
+     [
+      "light",
+      "Switch on the light.",
+      "Noun"
+     ],
+     [
+      "light",
+      "This bag is light.",
+      "Adjective"
+     ],
+     [
+      "light",
+      "Light the candle.",
+      "Verb"
+     ],
+     [
+      "fast",
+      "He is a fast runner.",
+      "Adjective"
+     ],
+     [
+      "fast",
+      "He runs fast.",
+      "Adverb"
+     ],
+     [
+      "fast",
+      "Many people fast in Ramadan.",
+      "Verb"
+     ],
+     [
+      "well",
+      "She sings well.",
+      "Adverb"
+     ],
+     [
+      "well",
+      "I am well now.",
+      "Adjective"
+     ],
+     [
+      "well",
+      "The village has a deep well.",
+      "Noun"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Part of speech চেনার ধাপ",
+   "p": [
+    "অচেনা শব্দের part of speech বের করতে আগে পুরো বাক্য পড়ো, তারপর শব্দটি কোন প্রশ্নের উত্তর দিচ্ছে দেখো। কে বা কী বোঝালে Noun বা Pronoun, কী করে বোঝালে Verb, কেমন বোঝালে Adjective, আর কীভাবে বা কখন বোঝালে সাধারণত Adverb হয়।"
+   ],
+   "steps": [
+    "বাক্যের Verb খুঁজে নাও। Yesterday বসিয়ে দেখো কোন শব্দের রূপ বদলায়।",
+    "কাজটি কে করল জিজ্ঞেস করো। উত্তরটি Noun বা Pronoun।",
+    "Noun এর আগে বা is, are এর পরে গুণ বোঝানো শব্দ থাকলে Adjective লেখো।",
+    "কাজটি কীভাবে, কখন বা কোথায় হলো বোঝানো শব্দ থাকলে Adverb লেখো।",
+    "in, on, under এমন সম্পর্কের শব্দে Preposition, আর and, but এমন জোড়ার শব্দে Conjunction লেখো।",
+    "শেষে অভিধানে মিলিয়ে নাও: n মানে Noun, v মানে Verb, adj মানে Adjective, adv মানে Adverb।"
+   ]
+  },
+  {
+   "h": "নিজে করে দেখো: শব্দের রঙিন খেলা",
+   "p": [
+    "একটি ছোট ইংরেজি গল্পের পাঁচটি বাক্য খাতায় লিখে আটটি রঙে আটটি part of speech দাগ দাও। রং আলাদা থাকলে চোখেই ধরা পড়ে কোন ধরনের শব্দ বেশি আর কোনটি কম। আট রঙের পেনসিল না থাকলে N, V, Adj এমন ছোট অক্ষর লিখলেও চলবে।"
+   ],
+   "steps": [
+    "প্রথমে সব Verb এর নিচে লাল দাগ দাও।",
+    "এরপর Noun নীল আর Pronoun সবুজ দাগে চিহ্নিত করো।",
+    "বাকি শব্দগুলোর জন্য অন্য রং বেছে নাও।",
+    "কোন শব্দে দ্বিধা হলো আলাদা লিখে অভিধানে দেখো।",
+    "একটি বাক্যের সব Adjective বদলে নতুন বাক্য বানাও, আর অর্থ কীভাবে বদলাল বলো।"
+   ]
+  },
+  {
+   "h": "অনুশীলনী ও উত্তর",
+   "p": [
+    "প্রতিটি ইংরেজি বাক্যের পরে একটি শব্দ দেওয়া আছে। বাক্যে শব্দটির কাজ দেখে part of speech লেখো, তারপর উত্তরের সঙ্গে মেলাও। শেষের তিনটি প্রশ্ন একটু কঠিন, তাই সময় নিয়ে ভাবো, কারণ সেখানে শব্দের চেনা রূপের চেয়ে বাক্যে শব্দের কাজ বেশি গুরুত্বপূর্ণ।"
+   ],
+   "bullets": [
+    "১. The sun rises in the east. শব্দ rises। উত্তর: Verb।",
+    "২. Karim is very honest. শব্দ very। উত্তর: Adverb, honest কতটা তা বলছে।",
+    "৩. Hurrah! We have won. শব্দ Hurrah। উত্তর: Interjection।",
+    "৪. The cat is under the bed. শব্দ under। উত্তর: Preposition।",
+    "৫. I was tired, but I finished the work. শব্দ but। উত্তর: Conjunction।",
+    "৬. Honesty is the best policy. শব্দ Honesty। উত্তর: Noun, একটি গুণের নাম।",
+    "৭. She has a friendly dog. শব্দ friendly। উত্তর: Adjective, শেষে -ly থাকলেও dog কেমন তা বলছে।",
+    "৮. Please water the plants. শব্দ water। উত্তর: Verb।",
+    "৯. We left after the rain stopped. শব্দ after। উত্তর: Conjunction, কারণ পরে the rain stopped পুরো একটি অংশ আছে।"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Article কি আলাদা part of speech?",
+   "a": "প্রচলিত আট ভাগে a, an, the কে সাধারণত Adjective ধরা হয়। অনেক আধুনিক ব্যাকরণে article থাকে determiner নামের আলাদা শ্রেণিতে।"
+  },
+  {
+   "q": "My, your, his কি Pronoun নাকি Adjective?",
+   "a": "my book বা your pen লিখলে my ও your বসে Noun এর আগে, তাই অনেক বইয়ে নাম possessive adjective। mine ও yours একা বসে, তাই Pronoun।"
+  },
+  {
+   "q": "This শব্দটি কোন part of speech?",
+   "a": "This is my pen বাক্যে This হলো Pronoun, কারণ একা বসেছে। This pen is new বাক্যে This বসেছে pen এর আগে, তাই Adjective বা determiner।"
+  },
+  {
+   "q": "-ing যুক্ত শব্দ কি সব সময় Verb?",
+   "a": "না। Swimming is fun বাক্যে Swimming কাজের নাম, তাই Noun এর মতো কাজ করছে এবং নাম gerund। She is swimming বাক্যে swimming হলো Verb এর অংশ।"
+  },
+  {
+   "q": "Parts of speech ৮টি নাকি ৯টি?",
+   "a": "স্কুলের প্রচলিত ব্যাকরণে ৮টি। কিছু বইয়ে determiner বা article আলাদা ধরে ৯টি বলা হয়, তাই পরীক্ষায় নিজের পাঠ্যবইয়ের সংখ্যা লেখো।"
+  }
+ ],
+ "refs": [
+  {
+   "label": "Blinn College Writing Center: Eight Parts of Speech",
+   "href": "https://www.blinn.edu/writing-centers/wide/eight-parts-of-speech.html",
+   "note": "আটটি ভাগের সংজ্ঞা, article কে adjective ধরা, her ও this এর ব্যবহার এবং gerund (ইংরেজি)।"
+  },
+  {
+   "label": "British Council: English grammar reference",
+   "href": "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference",
+   "note": "determiner কে আলাদা শ্রেণি হিসেবে দেখানো এবং শব্দশ্রেণির ব্যাখ্যা (ইংরেজি)।"
+  }
+ ]
+}
