@@ -1,0 +1,327 @@
+{
+ "description": "পরের শব্দ স্বরধ্বনিতে শুরু হলে an, ব্যঞ্জনধ্বনিতে শুরু হলে a, আর নির্দিষ্ট কিছু বোঝাতে the বসে। ছক, সাধারণ ভুল ও উত্তরসহ অনুশীলন।",
+ "featuredAnswer": "অনির্দিষ্ট, একবচন ও গণনাযোগ্য noun এর আগে a বা an বসে। পরের শব্দের প্রথম ধ্বনি ব্যঞ্জনধ্বনি হলে a (a book, a university), স্বরধ্বনি হলে an (an egg, an hour)। শ্রোতা বা পাঠক কোনটির কথা হচ্ছে জানলে the বসে, যেমন the sun বা the first day।",
+ "intro": [
+  "বাংলায় “একটা বই” ও “বইটা” বললেই অনির্দিষ্ট আর নির্দিষ্ট বোঝা যায়। ইংরেজিতে সেই কাজের জন্য noun এর আগে আলাদা শব্দ বসাতে হয়, তাই বাংলাভাষী শিক্ষার্থীরা article বাদ দিয়ে ফেলে।"
+ ],
+ "sections": [
+  {
+   "h": "Article কাকে বলে",
+   "p": [
+    "যে শব্দ noun এর আগে বসে noun টি নির্দিষ্ট না অনির্দিষ্ট তা বোঝায়, তাকে article বলে; ইংরেজিতে article তিনটি: a, an ও the। a ও an হলো indefinite article, যা যেকোনো একটি বোঝায়। the হলো definite article, যা নির্দিষ্ট কাউকে বা কিছুকে বোঝায়।",
+    "বাংলার সঙ্গে মেলালে পার্থক্য সহজ হয়। “I need a pen.” মানে আমার একটা কলম দরকার, যেকোনো কলম হলেই চলবে। “Give me the pen.” মানে কলমটা দাও, কোন কলম তা দুজনেই জানে।",
+    "প্রচলিত আট parts of speech এর ভাগে article কে adjective এর মধ্যে ধরা হয়। আধুনিক ব্যাকরণে article কে determiner বলা হয়।"
+   ]
+  },
+  {
+   "h": "Article বসানোর সহজ ধাপ",
+   "p": [
+    "Article বসানোর আগে noun নিয়ে তিনটি প্রশ্ন করো: শ্রোতা কি জানে কোনটির কথা হচ্ছে, noun টি কি গোনা যায়, আর noun টি কি একবচন? নির্দিষ্ট হলে the বসে, আর অনির্দিষ্ট, গণনাযোগ্য ও একবচন হলে a বা an বসে। বাকি ক্ষেত্রে সাধারণত article লাগে না।"
+   ],
+   "steps": [
+    "নামটি মানুষ, শহর বা দেশের নাম কি না দেখো। হলে সাধারণত article লাগে না।",
+    "শ্রোতা ঠিক কোনটি বুঝতে পারলে the বসাও।",
+    "না বুঝলে দেখো noun টি গণনাযোগ্য ও একবচন কি না।",
+    "একবচন হলে ঠিক পরের শব্দের প্রথম ধ্বনি শুনে a বা an বসাও।",
+    "বহুবচন বা অগণনীয় হলে a বা an বসাবে না।"
+   ],
+   "table": {
+    "caption": "কোন noun এর আগে কী বসে",
+    "headers": [
+     "Noun এর ধরন",
+     "অনির্দিষ্ট হলে",
+     "নির্দিষ্ট হলে"
+    ],
+    "rows": [
+     [
+      "গণনাযোগ্য একবচন",
+      "a book, an egg",
+      "the book, the egg"
+     ],
+     [
+      "গণনাযোগ্য বহুবচন",
+      "books",
+      "the books"
+     ],
+     [
+      "অগণনীয়",
+      "water, advice",
+      "the water in this glass"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "a ও an এর পার্থক্য",
+   "p": [
+    "a ও an এর অর্থ এক, পার্থক্য শুধু পরের শব্দের প্রথম ধ্বনিতে। ব্যঞ্জনধ্বনির আগে a বসে, যেমন a book, আর স্বরধ্বনির আগে an বসে, যেমন an apple। বানানের প্রথম অক্ষর নয়, মুখে উচ্চারণ করলে যে ধ্বনি প্রথমে আসে সেই ধ্বনি দেখতে হয়।",
+    "Article এর ঠিক পরে adjective থাকলে adjective এর প্রথম ধ্বনি দেখতে হয়। তাই an apple, কিন্তু a red apple। আবার a book, কিন্তু an old book।"
+   ],
+   "table": {
+    "caption": "ধ্বনি শুনে a ও an",
+    "headers": [
+     "Article",
+     "উদাহরণ",
+     "কারণ"
+    ],
+    "rows": [
+     [
+      "a",
+      "a mango, a cat",
+      "ব্যঞ্জনধ্বনি দিয়ে শুরু"
+     ],
+     [
+      "an",
+      "an egg, an umbrella",
+      "স্বরধ্বনি দিয়ে শুরু"
+     ],
+     [
+      "an",
+      "an hour, an honest man",
+      "h উচ্চারিত হয় না"
+     ],
+     [
+      "a",
+      "a university, a useful book",
+      "শুরুর ধ্বনি ইউ"
+     ],
+     [
+      "a",
+      "a European country",
+      "শুরুর ধ্বনি ইউ"
+     ],
+     [
+      "a",
+      "a one-taka coin",
+      "শুরুর ধ্বনি ওয়"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "সংক্ষিপ্ত শব্দের আগে a না an",
+   "p": [
+    "সংক্ষিপ্ত শব্দ অক্ষর ধরে পড়লে প্রথম অক্ষরের নাম শুনে a বা an বসাও। M অক্ষরের নাম “এম”, শুরু স্বরধ্বনিতে, তাই an MBA; U অক্ষরের নাম “ইউ”, ইংরেজিতে শুরু y ধ্বনিতে, তাই a UN report। অক্ষরটি নিজে vowel কি না, তা দেখলে ভুল হবে।"
+   ],
+   "bullets": [
+    "নামের শুরু স্বরধ্বনিতে, তাই an: A, E, F, H, I, L, M, N, O, R, S, X।",
+    "নামের শুরু ব্যঞ্জনধ্বনিতে, তাই a: B, C, D, G, J, K, P, Q, T, U, V, W, Y, Z।",
+    "উদাহরণ: an SSC candidate, an HSC student, an X-ray, a BBC programme, a TV show।",
+    "UNESCO একটি শব্দের মতো “ইউনেস্কো” পড়া হয়, তাই a UNESCO officer।"
+   ]
+  },
+  {
+   "h": "the কোথায় বসে",
+   "p": [
+    "শ্রোতা বা পাঠক যখন জানে ঠিক কোনটির কথা হচ্ছে, তখন noun এর আগে the বসে। আগে একবার বলা জিনিস, পৃথিবীতে একটিমাত্র জিনিস, superlative এবং ক্রমবাচক সংখ্যার আগে the বসে। যেমন “I saw a dog. The dog was hungry.” বাক্যে দ্বিতীয়বার কুকুরটি নির্দিষ্ট হয়ে গেছে।"
+   ],
+   "table": {
+    "caption": "the এর প্রধান ব্যবহার",
+    "headers": [
+     "কখন বসে",
+     "উদাহরণ"
+    ],
+    "rows": [
+     [
+      "একটিমাত্র জিনিস",
+      "the sun, the moon"
+     ],
+     [
+      "পরিস্থিতি থেকে বোঝা যায়",
+      "Please close the door."
+     ],
+     [
+      "superlative",
+      "the tallest boy, the best answer"
+     ],
+     [
+      "ক্রমবাচক সংখ্যা",
+      "the first day, the third chapter"
+     ],
+     [
+      "বাদ্যযন্ত্র",
+      "She plays the flute."
+     ],
+     [
+      "adjective দিয়ে একদল মানুষ",
+      "the poor, the elderly"
+     ],
+     [
+      "সংবাদপত্র ও কিছু বিখ্যাত স্থাপনা",
+      "The Times, the Taj Mahal"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "নদী, দেশ ও জায়গার নামে the",
+   "p": [
+    "নদী, সাগর, মহাসাগর, পর্বতমালা ও দ্বীপপুঞ্জের নামের আগে the বসে। বেশির ভাগ মহাদেশ, দেশ, শহর, হ্রদ ও একক পর্বতের নামের আগে the বসে না। দেশের নামে kingdom, states বা republic থাকলে কিংবা নামটি বহুবচন হলে the বসে, যেমন the United States ও the Netherlands।"
+   ],
+   "table": {
+    "caption": "জায়গার নামে article",
+    "headers": [
+     "the বসে",
+     "the বসে না"
+    ],
+    "rows": [
+     [
+      "the Padma, the Meghna",
+      "Bangladesh, India"
+     ],
+     [
+      "the Bay of Bengal",
+      "Dhaka, Khulna"
+     ],
+     [
+      "the Himalayas",
+      "Mount Everest"
+     ],
+     [
+      "the United Kingdom",
+      "Asia, Africa"
+     ],
+     [
+      "the Sundarbans",
+      "Lake Victoria"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "a ও the বদলালে অর্থের পার্থক্য",
+   "p": [
+    "একই বাক্যে a এর জায়গায় the বসালে অর্থ বদলে যায়, কারণ a যেকোনো একটি বোঝায় আর the নির্দিষ্ট একটি বোঝায়। “I want a mango.” বললে যেকোনো আম হলেই চলে। “I want the mango.” বললে শ্রোতা জানে কোন আমটির কথা বলা হচ্ছে, যেমন টেবিলে রাখা আমটি।",
+    "গল্প লেখার সময় এই পার্থক্য খুব কাজে লাগে। নতুন চরিত্র এলে a বা an, আর চরিত্রটি আবার এলে the বসে।",
+    "উদাহরণ: “A farmer had a cow. One day the farmer took the cow to the river.” প্রথম বাক্যে কৃষক ও গরু নতুন, দ্বিতীয় বাক্যে দুটিই পাঠকের চেনা।"
+   ]
+  },
+  {
+   "h": "কোথায় article বসে না",
+   "p": [
+    "মানুষের নাম, বেশির ভাগ দেশ ও শহর, ভাষা, খেলা এবং সাধারণ অর্থে বহুবচন বা অগণনীয় noun এর আগে article বসে না। যেমন Rina speaks English, We play cricket এবং Water is essential for life। একই noun নির্দিষ্ট হয়ে গেলে the বসতে পারে, যেমন the water in this glass।"
+   ],
+   "bullets": [
+    "ভাষা: She speaks Bangla. কিন্তু the Bangla language।",
+    "খেলা: They play football.",
+    "সাধারণ অর্থে খাবারের বেলা: We have lunch at one.",
+    "দিন ও মাস: on Friday, in July।",
+    "my, your, this, that থাকলে: my book, this pen। my এর সঙ্গে a বা the বসে না।"
+   ]
+  },
+  {
+   "h": "school ও the school এর পার্থক্য",
+   "p": [
+    "school এর আগে the না থাকলে পড়াশোনার উদ্দেশ্যে যাওয়া বোঝায়, আর the school বললে নির্দিষ্ট স্কুল ভবন বা অন্য কাজে যাওয়া বোঝায়। যেমন “Mitu goes to school.” মানে মিতু পড়তে যায়। “Her mother went to the school to meet the teacher.” মানে মা শিক্ষকের সঙ্গে দেখা করতে গেছেন।",
+    "university, hospital ও prison শব্দেও একই নিয়ম দেখা যায়। ব্রিটিশ ইংরেজিতে রোগী হিসেবে ভর্তি থাকলে in hospital বলে, কিন্তু আমেরিকান ইংরেজিতে in the hospital প্রচলিত।",
+    "go to bed, start work ও stay at home বাক্যাংশেও the বসে না। এমন বাক্যাংশ পুরোটা একসঙ্গে মনে রাখা সহজ। যেমন “I go to bed at ten.” মানে আমি দশটায় ঘুমাতে যাই, কিন্তু “I sat on the bed.” মানে আমি নির্দিষ্ট বিছানাটিতে বসেছিলাম।"
+   ]
+  },
+  {
+   "h": "Article ব্যবহারে সাধারণ ভুল",
+   "p": [
+    "Article ব্যবহারে সবচেয়ে পরিচিত তিনটি ভুল হলো বানানের অক্ষর দেখে a বা an বসানো, অগণনীয় noun এর আগে a বসানো এবং সাধারণ কথায় বাড়তি the বসানো। প্রতিটি ভুলের কারণ জানলে নিজের লেখা নিজেই ঠিক করা যায়। নিচের ছকে ভুল, ঠিক রূপ ও কারণ পাশাপাশি আছে।"
+   ],
+   "table": {
+    "caption": "ভুল ও ঠিক বাক্য",
+    "headers": [
+     "ভুল",
+     "ঠিক",
+     "কারণ"
+    ],
+    "rows": [
+     [
+      "He is honest man.",
+      "He is an honest man.",
+      "একবচন noun এর আগে article চাই"
+     ],
+     [
+      "She is an university student.",
+      "She is a university student.",
+      "শুরুর ধ্বনি ইউ"
+     ],
+     [
+      "I have a good news.",
+      "I have good news.",
+      "news অগণনীয়"
+     ],
+     [
+      "He gave me an advice.",
+      "He gave me some advice.",
+      "advice অগণনীয়"
+     ],
+     [
+      "The honesty is the best policy.",
+      "Honesty is the best policy.",
+      "সাধারণ অর্থে গুণের নাম"
+     ],
+     [
+      "Sun is a star.",
+      "The sun is a star.",
+      "একটিমাত্র জিনিস"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "নিজে করে দেখো: ঘরের জিনিসে article",
+   "p": [
+    "ঘরের দশটি জিনিসের ইংরেজি নাম লিখে article বসালে a, an ও the এর পার্থক্য দ্রুত বোঝা যায়। প্রথমে জিনিসটির নাম মুখে উচ্চারণ করো, তারপর a বা an বসাও; এরপর একই জিনিস নিয়ে দ্বিতীয় বাক্য লেখো, যেখানে the বসবে। একজন বন্ধু থাকলে খাতা বদলে মিলিয়ে নাও।"
+   ],
+   "steps": [
+    "দশটি নাম লেখো, যেমন umbrella, chair, egg, old clock।",
+    "প্রতিটির আগে a বা an বসাও।",
+    "একটি বাক্য লেখো: There is an umbrella near the door.",
+    "একই জিনিস নিয়ে আরেকটি বাক্য লেখো: The umbrella is wet.",
+    "দ্বিতীয় বাক্যে the কেন এল, এক লাইনে লেখো।"
+   ]
+  },
+  {
+   "h": "অনুশীলনী ও উত্তর",
+   "p": [
+    "শূন্যস্থানে a, an বা the বসাও; কোনো article না লাগলে x লেখো। আগে পুরো বাক্য জোরে পড়ো, কারণ a আর an ঠিক করতে ধ্বনি শোনা দরকার। উত্তর মেলানোর সময় পাশের কারণটিও পড়ো, তাহলে একই ধরনের নতুন বাক্যে আর ভুল হবে না।"
+   ],
+   "bullets": [
+    "১. I saw ___ elephant at the zoo. উত্তর: an, স্বরধ্বনি।",
+    "২. ___ elephant was eating bananas. উত্তর: The, আগে বলা হয়েছে।",
+    "৩. He is ___ European writer. উত্তর: a, শুরুর ধ্বনি ইউ।",
+    "৪. Please wait for ___ hour. উত্তর: an, h উচ্চারিত হয় না।",
+    "৫. ___ Padma is a big river. উত্তর: The, নদীর নাম।",
+    "৬. My uncle lives in ___ Khulna. উত্তর: x, শহরের নাম।",
+    "৭. Mitu is ___ tallest girl in our class. উত্তর: the, superlative।",
+    "৮. They play ___ football after school. উত্তর: x, খেলার নাম।",
+    "৯. We should help ___ poor. উত্তর: the, একদল মানুষ।",
+    "১০. She bought ___ old bicycle. উত্তর: an, পরের শব্দ old।"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "hour এর আগে an কিন্তু house এর আগে a কেন?",
+   "a": "hour শব্দে h উচ্চারিত হয় না, শুরু হয় স্বরধ্বনিতে, তাই an hour। house শব্দে h উচ্চারিত হয়, তাই a house।"
+  },
+  {
+   "q": "MBA এর আগে a না an বসে?",
+   "a": "an MBA ঠিক। M অক্ষরের নাম “এম”, যা স্বরধ্বনি দিয়ে শুরু। বানানে M ব্যঞ্জনবর্ণ হলেও উচ্চারণ দেখেই article ঠিক হয়।"
+  },
+  {
+   "q": "Bangladesh এর আগে the বসে না কেন?",
+   "a": "বেশির ভাগ দেশের নামের আগে the বসে না, তাই শুধু Bangladesh। তবে পুরো নামে Republic থাকায় the People's Republic of Bangladesh লেখা হয়।"
+  },
+  {
+   "q": "একই বাক্যে a ও the দুটিই বসতে পারে কি?",
+   "a": "পারে, তবে আলাদা noun এর আগে। যেমন “The Padma is a big river.” একটি noun এর আগে একসঙ্গে a ও the বসে না।"
+  },
+  {
+   "q": "the এর উচ্চারণ কি সব জায়গায় এক?",
+   "a": "না। সাধারণত ব্যঞ্জনধ্বনির আগে the “দ্য” এর মতো আর স্বরধ্বনির আগে “দি” এর মতো শোনায়। তাই the book আর the apple বলার সময় the আলাদা শোনায়।"
+  }
+ ],
+ "refs": [
+  {
+   "label": "British Council LearnEnglish: a/an, the or no article",
+   "href": "https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-the-or-no-article",
+   "note": "school ও the school এর পার্থক্য, জায়গার নামে article (ইংরেজিতে)।"
+  }
+ ]
+}
