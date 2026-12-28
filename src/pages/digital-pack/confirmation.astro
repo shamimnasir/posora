@@ -26,7 +26,7 @@ const state = paid ? 'paid'
   : 'failed';
 const product = productBySlug(order?.product_slug);
 const family = order?.product_slug === FAMILY_SLUG;
-const retry = family ? '/digital-pack/checkout/?plan=family' : '/digital-pack/checkout/';
+const retry = '/digital-pack/checkout/';
 const title = { paid: family ? 'পেমেন্ট সফল! পরিবার প্ল্যান চালু' : 'পেমেন্ট সফল! ফাইল তৈরি', 'paid-nokey': 'পেমেন্ট সফল', review: 'অর্ডার যাচাই হচ্ছে', cancelled: 'পেমেন্ট বাতিল হয়েছে', pending: 'পেমেন্ট এখনো নিশ্চিত হয়নি', failed: 'পেমেন্ট সম্পূর্ণ হয়নি' }[state];
 const via = order?.gateway === 'bkash' ? 'বিকাশ' : 'SSLCommerz';
 const query = paid ? `?order=${encodeURIComponent(paid.tran_id)}&k=${key}` : '';
@@ -67,7 +67,7 @@ const query = paid ? `?order=${encodeURIComponent(paid.tran_id)}&k=${key}` : '';
         </>
       )}
       {tranId && <p class="fine">অর্ডার: {tranId}</p>}
-      <p class="back"><a href={family ? '/family/' : '/digital-pack/'}>{family ? 'প্ল্যানের পাতায় ফিরে যাও' : 'বান্ডলে ফিরে যাও'}</a> · <a href="/">পসরার হোম</a></p>
+      <p class="back"><a href={family ? '/account/' : '/digital-pack/'}>{family ? 'আমার পসরা় ফিরে যাও' : 'বান্ডলে ফিরে যাও'}</a> · <a href="/">পসরার হোম</a></p>
     </section>
   </div>
 </Base>

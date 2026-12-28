@@ -42,7 +42,7 @@ export type Coverage = {
    * How many worlds and categories the site has.
    *
    * These live here for the same reason every other count does: copy that says
-   * "১১টি ভুবন" or "৮৭টি বিভাগে" was typed by hand in six places, and a hand
+   * "১১টি টপিক" or "৮৭টি বিভাগে" was typed by hand in six places, and a hand
    * typed number is right until the day somebody adds a category, after which
    * the site is quietly lying on the home page, the family page, the school
    * page and the printables page at once.

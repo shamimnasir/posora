@@ -74,7 +74,7 @@ const first = shelves[0];
         <b class="num" id="have">০</b>
         <span class="lbl">/ {bn(total)} সংগ্রহে</span>
         <span class="tbar" aria-hidden="true"><i id="tbar"></i></span>
-        <span class="tnote" id="tnote">শুরু করতে যেকোনো ভুবনে যাও</span>
+        <span class="tnote" id="tnote">শুরু করতে যেকোনো টপিকে যাও</span>
       </div>
     </header>
 
@@ -110,7 +110,7 @@ const first = shelves[0];
           </div>
           <p class="pick" id="pick" role="status" aria-live="polite">একটা জিনিসে ক্লিক করো, নাম দেখাবে।</p>
           <div class="sgo">
-            <a class="btn btn-primary" id="sh-go" href="/">ভুবনে যাও →</a>
+            <a class="btn btn-primary" id="sh-go" href="/">টপিকে যাও →</a>
             <span class="snote" id="snote"></span>
           </div>
         </section>
@@ -136,7 +136,7 @@ const first = shelves[0];
     </div>
 
     <section class="card allworlds">
-      <div class="card-h"><span class="lbl">ভুবন ধরে</span><span class="lbl">যেগুলো তাকে রাখা যায়</span></div>
+      <div class="card-h"><span class="lbl">টপিক ধরে</span><span class="lbl">যেগুলো তাকে রাখা যায়</span></div>
       <div class="wrows" id="wrows">
         {worlds.map((w) => (
           <a class="wrow" href={w.open ? '/space/' : `/${w.slug}/`} data-w={w.slug} style={`--w:${w.hue}`}>
@@ -276,7 +276,7 @@ const first = shelves[0];
     $('#have').textContent = bn(have);
     $('#tbar').style.width = `${(have / TOTAL) * 100}%`;
     $('#tnote').textContent = have === 0
-      ? 'শুরু করতে যেকোনো ভুবনে যাও'
+      ? 'শুরু করতে যেকোনো টপিকে যাও'
       : have >= TOTAL ? 'সব কটাই সংগ্রহে! পুরো তাক ভরা।'
         : `আর ${bn(TOTAL - have)}টা বাকি`;
     root.querySelectorAll<HTMLElement>('.wrow').forEach((r) => {
@@ -321,7 +321,7 @@ const first = shelves[0];
       : 'একটা জিনিসে ক্লিক করো, নাম দেখাবে। ফাঁকা জায়গাগুলো এখনো দেখা হয়নি।';
     const href = s.w === 'space' && s.ci === 0 ? '/space/' : `/${s.w}/?cat=${s.ci}`;
     $<HTMLAnchorElement>('#sh-go').href = href;
-    $<HTMLAnchorElement>('#sh-go').textContent = `${s.wn} ভুবনে যাও →`;
+    $<HTMLAnchorElement>('#sh-go').textContent = `${s.wn} টপিকে যাও →`;
     $('#snote').textContent = n === s.slots.length ? 'সব দেখা হয়ে গেছে' : `${bn(s.slots.length - n)}টা এখনো ফাঁকা`;
     root.style.setProperty('--w', s.hue);
     shelf?.set(slotsFor(s), s.hue);
@@ -347,8 +347,8 @@ const first = shelves[0];
       if (!it) return;
       const pick = $('#pick');
       const b = document.createElement('b'); b.textContent = it[0];
-      if (got(s, it)) pick.replaceChildren(document.createTextNode('এটা '), b, document.createTextNode(` - ${s.c} থেকে, ${s.wn} ভুবনে।`));
-      else pick.replaceChildren(b, document.createTextNode(' এখনো দেখা হয়নি। ভুবনে গিয়ে খুলে দেখলেই এই জায়গাটা ভরে যাবে।'));
+      if (got(s, it)) pick.replaceChildren(document.createTextNode('এটা '), b, document.createTextNode(` - ${s.c} থেকে, ${s.wn} টপিকে।`));
+      else pick.replaceChildren(b, document.createTextNode(' এখনো দেখা হয়নি। টপিকে গিয়ে খুলে দেখলেই এই জায়গাটা ভরে যাবে।'));
     });
     // Start on the first shelf that still has gaps, because that is the one
     // with something to do in it.

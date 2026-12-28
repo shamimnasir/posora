@@ -1,4 +1,4 @@
-/** মহাকাশ ভুবন · সৌরজগৎ - the flagship explorer's content. */
+/** মহাকাশ টপিক · সৌরজগৎ - the flagship explorer's content. */
 export type Visual = {
   type: 'sun' | 'rocky' | 'gas' | 'earth' | 'ice';
   colors: [string, string, string];

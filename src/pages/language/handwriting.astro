@@ -16,11 +16,11 @@ const payload = { letters: [...vowels, ...consonants], kars };
   hue={HUE}
 >
   <div class="wrap page" id="lab">
-    <p class="crumbs"><a href="/#worlds">ভুবন</a> <span>/</span> <a href="/language/">ভাষা</a> <span>/</span> হাতের লেখা</p>
+    <p class="crumbs"><a href="/#worlds">টপিক</a> <span>/</span> <a href="/language/">ভাষা</a> <span>/</span> হাতের লেখা</p>
     <ModelReturnLink world="language" cat={2} item={0} label="হাতের লেখা" />
 
     <header class="head">
-      <p class="eyebrow">ভাষা ভুবন · বিভাগ পরিচিতি</p>
+      <p class="eyebrow">ভাষা টপিক · বিভাগ পরিচিতি</p>
       <h1>হাতের লেখা</h1>
       <p class="lede">
         হাতের লেখা চোখে দেখে শেখা যায় না, হাত নাড়িয়ে শিখতে হয়। নিচের পাতাগুলোতে আঙুল
@@ -142,7 +142,7 @@ const payload = { letters: [...vowels, ...consonants], kars };
       </section>
     </div>
 
-    <p class="back"><a href="/language/">← ভাষা ভুবনে ফিরে যাও</a></p>
+    <p class="back"><a href="/language/">← ভাষা টপিকে ফিরে যাও</a></p>
   </div>
   <script is:inline type="application/json" id="hand-data" set:html={JSON.stringify(payload)}></script>
   <CategoryReading world="language" category={2} />

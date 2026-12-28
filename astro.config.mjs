@@ -17,6 +17,8 @@ export default defineConfig({
   // check must be off so the payment provider can reach its callback.
   security: { checkOrigin: false },
   compressHTML: true,
+  // The family plan page is gone; old links and search results land on the home page.
+  redirects: { '/family': '/' },
   // Fetch the next page while the pointer is still on its way to the link.
   // Every navigation here is a full server render of a heavy page, so the
   // difference between clicking and seeing is mostly this round trip.

@@ -27,6 +27,7 @@ if (questions.length === 0) return Astro.rewrite('/404');
 
 const member = await getMember(Astro);
 const plan = hasPlan(member);
+if (!plan) return Astro.redirect(`/${w.slug}/?cat=${cat}&item=0#model-stage`, 302);
 const child = activeChild(Astro, member);
 const unlocked = plan && !!child;
 const need = passMark(questions.length);
@@ -34,7 +35,7 @@ const payload = { world: w.slug, cat, questions: unlocked ? questions : question
 ---
 <Base title={`যাচাই · ${c.n}`} description={`${w.bn} - ${c.n} বিভাগের যাচাই, পড়া থেকেই তৈরি ${bn(questions.length)}টি প্রশ্ন।`} hue={w.hue} noindex>
   <div class="wrap page" id="quiz" data-unlocked={unlocked ? '1' : '0'}>
-    <p class="crumbs"><a href="/#worlds">ভুবন</a> <span>/</span> <a href={`/${w.slug}/`}>{w.bn}</a> <span>/</span> যাচাই</p>
+    <p class="crumbs"><a href="/#worlds">টপিক</a> <span>/</span> <a href={`/${w.slug}/`}>{w.bn}</a> <span>/</span> যাচাই</p>
 
     <header class="qh">
       <div>
@@ -74,18 +75,9 @@ const payload = { world: w.slug, cat, questions: unlocked ? questions : question
 
     {!unlocked && (
       <section class="card gate">
-        <p class="eyebrow">পসরা পরিবার</p>
-        <h2>{plan ? 'আগে একজন সন্তানের নাম বেছে নিন' : `বাকি ${bn(questions.length - 1)}টি প্রশ্ন আর ফল জমা থাকা পরিবার প্ল্যানে`}</h2>
-        <p>
-          {plan
-            ? 'যাচাইয়ের ফল কার নামে জমা হবে তা ঠিক করতে আমার পসরা-য় গিয়ে একজন সন্তান যোগ করুন বা বেছে নিন।'
-            : 'উপরের প্রশ্নটা সবার জন্য খোলা, দেখে নিন জিনিসটা কেমন। পুরো যাচাই, প্রতিটি সন্তানের নামে ফল জমা থাকা আর ভুবন শেষে সার্টিফিকেট - এগুলো পসরা পরিবারে। পড়ার লেখা আর মডেল আগের মতোই ফ্রি।'}
-        </p>
-        <div class="qacts">
-          {plan
-            ? <a class="btn btn-primary" href="/account/">আমার পসরা →</a>
-            : <><a class="btn btn-primary" href="/family/">পরিবার প্ল্যান দেখুন →</a>{!member && <a class="btn" href="/account/">আগেই সদস্য? ঢুকুন</a>}</>}
-        </div>
+        <h2>আগে একজন সন্তানের নাম বেছে নিন</h2>
+        <p>যাচাইয়ের ফল কার নামে জমা হবে তা ঠিক করতে আমার পসরা-য় গিয়ে একজন সন্তান যোগ করুন বা বেছে নিন।</p>
+        <div class="qacts"><a class="btn btn-primary" href="/account/">আমার পসরা →</a></div>
       </section>
     )}
 
@@ -190,13 +182,13 @@ const payload = { world: w.slug, cat, questions: unlocked ? questions : question
   next.addEventListener('click', () => { i++; show(); });
 
   async function finish() {
-    if (!unlocked) { fb.textContent += ' বাকি প্রশ্নগুলো পসরা পরিবারে।'; return; }
+    if (!unlocked) { return; }
     const total = data.questions.length, pass = score >= data.need;
     $('qcard').hidden = true;
     const done = $('qdone'); done.hidden = false;
     $('qresult').textContent = `${bn(score)} / ${bn(total)} ${pass ? '- পাশ!' : ''}`;
     $('qnote').textContent = pass
-      ? 'ফল জমা হয়ে গেছে। এই ভুবনের সব বিভাগ পাশ হলে আর সব বিষয় দেখা হলে সার্টিফিকেট তৈরি হবে।'
+      ? 'ফল জমা হয়ে গেছে। এই টপিকের সব বিভাগ পাশ হলে আর সব বিষয় দেখা হলে সার্টিফিকেট তৈরি হবে।'
       : `পাশ করতে ${bn(data.need)}টি ঠিক লাগে। আরেকবার দিলে একই প্রশ্ন আসবে, তাই আগে পড়াটা আরেকবার দেখে নাও।`;
     track('quiz_done', { world: data.world, category: String(data.cat), score, total });
     try {

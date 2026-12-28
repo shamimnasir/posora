@@ -24,7 +24,7 @@ const first = picks[0]!;
     </div>
   )}
   <div class="pn-stage"><ItemStage id={`${id}-stage`} poster={itemThumb(first.w, first.c, first.i)} name={label(first.n)} /></div>
-  <p class="pn-more"><a href={first.href}>{first.wn} ভুবনে এমন আরও আছে →</a></p>
+  <p class="pn-more"><a href={first.href}>{first.wn} টপিকে এমন আরও আছে →</a></p>
 </div>
 
 <script>
@@ -41,7 +41,7 @@ const first = picks[0]!;
     async function open(n: number) {
       j = n; const p = picks[n]!; root.style.setProperty('--w', p.hue);
       root.querySelectorAll<HTMLButtonElement>('.pn-picks button').forEach((b) => { const on = +b.dataset.j! === n; b.setAttribute('aria-pressed', String(on)); if (on && st) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
-      more.href = p.href; more.textContent = `${p.wn} ভুবনে এমন আরও আছে →`;
+      more.href = p.href; more.textContent = `${p.wn} টপিকে এমন আরও আছে →`;
       try { const s = await boot(); const ok = await s.show({ world: p.w, cat: p.c, catName: p.cn, name: p.n, index: n, total: picks.length }); if (!ok) root.hidden = true; }
       catch (error) { st = null; console.error('[Posora 3D] play-now stage failed', error); stageEl.querySelector('.ist-busy')!.textContent = 'থ্রিডি মডেলটা এই যন্ত্রে খোলা যায়নি। পাতাটা একবার নতুন করে লোড করে দেখো।'; }
     }

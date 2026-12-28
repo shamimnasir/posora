@@ -1,17 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { digitalPackReady, usableGateways, liveGateways, familyOnSale, BUNDLE_PRODUCT, FAMILY_PRODUCT, FAMILY_DAYS, FAMILY_REFUND_DAYS } from '../../lib/shop';
+import { digitalPackReady, usableGateways, liveGateways, BUNDLE_PRODUCT } from '../../lib/shop';
 import { getMember } from '../../lib/members';
 import { library } from '../../lib/pack-files';
 import { bn, bnNum } from '../../lib/bn';
 
 export const prerender = false;
 Astro.response.headers.set('cache-control', 'no-store');
-const family = Astro.url.searchParams.get('plan') === 'family';
-if (family && !familyOnSale()) return Astro.redirect('/family/');
-const product = family ? FAMILY_PRODUCT : BUNDLE_PRODUCT;
-// The family plan is sold through bKash alone: one payment for one year.
-const rails = usableGateways().filter((r) => !family || r === 'bkash');
+const product = BUNDLE_PRODUCT;
+const rails = usableGateways();
 const filesReady = digitalPackReady();
 const ready = filesReady && rails.length > 0;
 // A rail in sandbox mode takes no real money; say so plainly on the page.
@@ -22,7 +19,7 @@ const bkashError = Astro.url.searchParams.get('e') === 'bkash';
 // wallet number on its own page, so on that rail the email is all we need.
 const emailOnly = !rails.includes('sslcommerz');
 const member = await getMember(Astro).catch(() => null);
-const backHref = family ? '/family/' : '/digital-pack/';
+const backHref = '/digital-pack/';
 ---
 
 <Base title={`${product.name} চেকআউট`} description="পসরার নিরাপদ চেকআউট: বিকাশে পেমেন্ট, সঙ্গে সঙ্গে চালু।" noindex>
@@ -31,33 +28,22 @@ const backHref = family ? '/family/' : '/digital-pack/';
     <div class="checkout-grid">
       <section class="card intro">
         <p class="eyebrow">{product.name}</p>
-        <div class="order"><span>{family ? `${bn(FAMILY_DAYS)} দিন, একবারের পেমেন্ট, নিজে থেকে আর টাকা কাটবে না` : 'একবারের দাম, কোনো সাবস্ক্রিপশন নয়'}</span><b>৳{bnNum(product.amount)}</b></div>
+        <div class="order"><span>একবারের দাম, কোনো সাবস্ক্রিপশন নয়</span><b>৳{bnNum(product.amount)}</b></div>
         <ul>
-          {family ? (
-            <>
-              <li>পেমেন্টের সঙ্গে সঙ্গে প্ল্যান চালু, এক অ্যাকাউন্টে {bn(6)} জন সন্তান পর্যন্ত</li>
-              <li>{lib.totalPages ? `${bn(lib.totalPages)} পাতার ` : ''}পুরো ডাউনলোড বান্ডলও সঙ্গে আসে</li>
-              <li>{bn(FAMILY_REFUND_DAYS)} দিনের মধ্যে কাজে না লাগলে এক লাইন লিখলেই পুরো টাকা ফেরত</li>
-            </>
-          ) : (
-            <>
-              <li>পেমেন্টের সঙ্গে সঙ্গে এই পাতাতেই ডাউনলোড খুলবে, ফোনে বা কম্পিউটারে</li>
+                        <li>পেমেন্টের সঙ্গে সঙ্গে এই পাতাতেই ডাউনলোড খুলবে, ফোনে বা কম্পিউটারে</li>
               <li>{lib.totalPages ? `মোট ${bn(lib.totalPages)} পাতা, ` : ''}{bn(lib.files.length)}টি PDF, একটা ZIP-এও</li>
               <li>ফাইল না খুললে আমরা ঠিক করে দেব, না পারলে টাকা ফেরত</li>
-            </>
-          )}
           <li>বিকাশের পিন বা কার্ডের তথ্য পসরা কখনো দেখে না, জমাও রাখে না</li>
         </ul>
-        <a href={backHref}>{family ? 'প্ল্যানে কী কী আছে দেখো →' : 'বান্ডলে কী কী আছে দেখুন →'}</a>
+        <a href={backHref}>বান্ডলে কী কী আছে দেখুন →</a>
       </section>
 
       {ready ? (
         <form class="card form" id="checkout-form" novalidate data-item={product.ga} data-name={product.name} data-price={product.amount}>
-          {family && <input type="hidden" name="plan" value="family" />}
           {testMode && <p class="test">পরীক্ষামূলক মোড: এখন কোনো আসল টাকা কাটা হবে না।</p>}
           {bkashError && <p class="msg">বিকাশ থেকে ফেরার সময় অর্ডারটি খুঁজে পাওয়া যায়নি। আবার চেষ্টা করুন।</p>}
           <h1>পেমেন্ট</h1>
-          <label>{family ? 'আপনার ইমেইল (অ্যাকাউন্ট এই ঠিকানায় হবে)' : 'আপনার ইমেইল (ফাইলের লিংক ও রসিদ এখানে যাবে)'}
+          <label>আপনার ইমেইল (ফাইলের লিংক ও রসিদ এখানে যাবে)
             <input name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" value={member?.email ?? ''} placeholder="you@gmail.com" />
           </label>
           <p class="hint" id="email-hint" hidden></p>
@@ -83,7 +69,7 @@ const backHref = family ? '/family/' : '/digital-pack/';
           <p class="eyebrow">চেকআউট প্রস্তুত হচ্ছে</p>
           <h2>{rails.length === 0 ? 'পেমেন্ট এখনো চালু হয়নি' : 'ফাইল প্রকাশের কাজ চলছে'}</h2>
           <p>{rails.length === 0 ? 'বিকাশ পেমেন্ট চালু হলেই এই পাতায় চেকআউট খুলবে। এখন কোনো টাকা নেওয়া হচ্ছে না।' : 'পেমেন্ট নেওয়ার আগে সব ফাইল প্রকাশ করা হবে। প্রস্তুত হলেই এই পাতায় চেকআউট খুলবে।'}</p>
-          <a class="btn btn-primary" href="/family/#join">খবর পেতে নাম লেখাও →</a>
+          <a class="btn btn-primary" href="/contact/">খবর পেতে জানান →</a>
         </section>
       )}
     </div>

@@ -39,6 +39,7 @@ if (!sheets.length) return Astro.rewrite('/404');
 
 const member = await getMember(Astro);
 const unlocked = hasPlan(member);
+if (!unlocked) return Astro.redirect(`/${w.slug}/`, 302);
 const blanks = sheets.reduce((s, x) => s + x.ws.blanks.length, 0);
 const matches = sheets.reduce((s, x) => s + x.ws.matchKey.length, 0);
 // one sheet page and one key page each, which is what a parent has to feed in
@@ -46,17 +47,17 @@ const pages = sheets.length * 2;
 ---
 <Base
   title={`অনুশীলনী প্যাক · ${w.bn}`}
-  description={`${w.bn} ভুবনের ${bn(sheets.length)}টি বিভাগের পুরো ছাপার অনুশীলনী এক সঙ্গে, উত্তরপত্র আলাদা পাতায়।`}
+  description={`${w.bn} টপিকের ${bn(sheets.length)}টি বিভাগের পুরো ছাপার অনুশীলনী এক সঙ্গে, উত্তরপত্র আলাদা পাতায়।`}
   hue={w.hue}
   noindex
 >
   <div class="wrap page">
-    <p class="crumbs no-print"><a href="/#worlds">ভুবন</a> <span>/</span> <a href={`/${w.slug}/`}>{w.bn}</a> <span>/</span> অনুশীলনী প্যাক</p>
+    <p class="crumbs no-print"><a href="/#worlds">টপিক</a> <span>/</span> <a href={`/${w.slug}/`}>{w.bn}</a> <span>/</span> অনুশীলনী প্যাক</p>
 
     <header class="wh no-print">
       <div>
         <p class="eyebrow">অনুশীলনী প্যাক</p>
-        <h1>{w.bn} ভুবনের পুরো প্যাক</h1>
+        <h1>{w.bn} টপিকের পুরো প্যাক</h1>
         <p class="lede">
           {bn(sheets.length)}টি বিভাগ, {bn(blanks)}টি শূন্যস্থান আর {bn(matches)}টি মিলানো - সব একসঙ্গে।
           একবার ছাপুন চাপলে প্রায় {bn(pages)} পাতা বেরোবে: আগে সব অনুশীলনী, তারপর সব উত্তরপত্র।
@@ -123,23 +124,7 @@ const pages = sheets.length * 2;
           <footer class="pf">পসরা · posora.com · {w.bn} · উত্তরপত্র</footer>
         </div>
       </>
-    ) : (
-      <section class="card gate no-print">
-        <p class="eyebrow">পসরা পরিবার</p>
-        <h2>পুরো প্যাকটা পরিবার প্ল্যানের সঙ্গে আসে</h2>
-        <p>
-          {w.bn} ভুবনের {bn(sheets.length)}টি বিভাগের অনুশীলনী, {bn(blanks)}টি শূন্যস্থান আর
-          {' '}{bn(matches)}টি মিলানো, উত্তরপত্র সহ - এক চাপে {bn(pages)} পাতা। এই ভুবনের পড়া আর
-          মডেল আগের মতোই ফ্রি; অনুশীলনী প্যাকটা তার চারপাশের জিনিস।
-        </p>
-        <div class="acts">
-          <a class="btn btn-primary" href="/family/">পরিবার প্ল্যান দেখুন →</a>
-          {!member && <a class="btn" href="/account/">আগেই সদস্য? ঢুকুন</a>}
-          <a class="btn" href="/printables/">ফ্রি ছাপার শিটগুলো</a>
-        </div>
-        <p class="fine">এটি পরিবার প্ল্যানের অনুশীলনী। ১১টি ভুবনের এককালীন ডাউনলোড বান্ডলটি আলাদা পণ্য; <a href="/digital-pack/">তার ভেতরের নমুনা দেখুন</a>।</p>
-      </section>
-    )}
+    ) : null}
   </div>
 </Base>
 

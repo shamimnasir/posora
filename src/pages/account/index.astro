@@ -62,17 +62,17 @@ if (member && plan && child) {
   });
 }
 ---
-<Base title={member ? 'আমার পসরা' : 'ঢুকুন'} description="পসরা পরিবার অ্যাকাউন্ট - সন্তানের প্রোফাইল, পড়ার হিসাব আর যাচাইয়ের ফল এক জায়গায়। পাসওয়ার্ড দিয়ে বা ইমেইলে পাঠানো কোড দিয়ে ঢোকা যায়।" noindex>
+<Base title={member ? 'আমার পসরা' : 'ঢুকুন'} description="পসরা অ্যাকাউন্ট - সন্তানের প্রোফাইল, পড়ার হিসাব আর যাচাইয়ের ফল এক জায়গায়। পাসওয়ার্ড দিয়ে বা ইমেইলে পাঠানো কোড দিয়ে ঢোকা যায়।" noindex>
   <div class="wrap page">
     {!ready ? (
       <div class="card box">
         <h1>এখনো চালু হয়নি</h1>
-        <p>পরিবারের অ্যাকাউন্ট এই মুহূর্তে বন্ধ আছে। <a href="/family/">পসরা পরিবার</a> সম্পর্কে পড়ুন, বা <a href="/contact/">যোগাযোগ</a> করুন।</p>
+        <p>অ্যাকাউন্ট এই মুহূর্তে বন্ধ আছে। <a href="/contact/">যোগাযোগ</a> করুন।</p>
       </div>
     ) : !member ? (
       <div class="signin">
         <div class="card box">
-          <p class="eyebrow">পসরা পরিবার</p>
+          <p class="eyebrow">আমার পসরা</p>
           <h1 id="shead">পাসওয়ার্ড দিয়ে ঢুকুন</h1>
 
           {/* Two ways in, and the emailed code is still one of them. A password
@@ -135,11 +135,6 @@ if (member && plan && child) {
 
           <p class="fine">এই ফর্মটা অভিভাবকের জন্য। সন্তানের কোনো অ্যাকাউন্ট হয় না, হবেও না।</p>
         </div>
-        <aside class="card side">
-          <p class="eyebrow">এখনো পরিবারে নেই?</p>
-          <p>ঢুকতে পারবেন যেকোনো সময়, ফ্রি। পরিবার প্ল্যানের জিনিসগুলো, যেমন সন্তানের প্রোফাইল আর যাচাই, খোলে প্ল্যান চালু হলে।</p>
-          <a class="btn" href="/family/">পসরা পরিবার কী →</a>
-        </aside>
       </div>
     ) : (
       <div class="dash">
@@ -148,9 +143,7 @@ if (member && plan && child) {
           <div>
             <p class="eyebrow">আমার পসরা</p>
             <h1>{member.name ?? member.email}</h1>
-            <p class="lede">{plan
-              ? `পসরা পরিবার চালু আছে${familyEnd ? `, ${when(familyEnd)} পর্যন্ত` : ''}।`
-              : 'এখনো পরিবার প্ল্যান চালু হয়নি। ঢুকে থাকতে পারেন, ফ্রি জিনিস সবই আছে; সন্তানের প্রোফাইল, যাচাই আর অনুশীলনী খুলবে প্ল্যান চালু হলে।'}</p>
+            {plan && <p class="lede">{familyEnd ? `আপনার প্ল্যান ${when(familyEnd)} পর্যন্ত চালু।` : 'আপনার প্ল্যান চালু আছে।'}</p>}
           </div>
           <form method="post" action="/api/account/logout"><button class="btn" type="submit">বেরিয়ে যান</button></form>
         </header>
@@ -158,7 +151,7 @@ if (member && plan && child) {
         {digitalPack && (
           <>
             <section class="card box pack-status">
-              <div class="sh"><h2>সব-ডাউনলোড বান্ডল</h2><span class="lbl ok-label">{boughtPack ? 'কেনা' : 'পরিবার প্ল্যানে'}</span></div>
+              <div class="sh"><h2>সব-ডাউনলোড বান্ডল</h2><span class="lbl ok-label">{boughtPack ? 'কেনা' : 'প্ল্যানে'}</span></div>
               {packReady ? (
                 <>
                   <p class="note">ফাইলগুলো এখান থেকে যতবার দরকার নামান। লিংক শুধু আপনার অ্যাকাউন্টে কাজ করে।</p>
@@ -169,8 +162,8 @@ if (member && plan && child) {
             </section>
 
             <section class="card box play-room">
-              <div class="sh"><h2>প্যাকের সঙ্গী অনলাইন খেলাঘর</h2><span class="lbl">১১টি ভুবন</span></div>
-              <p class="note">প্রিন্টের কাজের পর একই বিষয় অনলাইনে ঘুরে দেখুন। প্রতিটি ভুবনে বিনা মূল্যের ইন্টারঅ্যাকটিভ শেখা ও মিশন আছে। এগুলো সাইটে সবার জন্য খোলা; এখানে আপনার প্যাকের সঙ্গে মিলিয়ে সাজানো হয়েছে।</p>
+              <div class="sh"><h2>প্যাকের সঙ্গী অনলাইন খেলাঘর</h2><span class="lbl">১১টি টপিক</span></div>
+              <p class="note">প্রিন্টের কাজের পর একই বিষয় অনলাইনে ঘুরে দেখুন। প্রতিটি টপিকে বিনা মূল্যের ইন্টারঅ্যাকটিভ শেখা ও মিশন আছে। এগুলো সাইটে সবার জন্য খোলা; এখানে আপনার প্যাকের সঙ্গে মিলিয়ে সাজানো হয়েছে।</p>
               <div class="play-grid">
                 {digitalPacks.map((p) => (
                   <a class="play-link" href={`/${p.worldSlug}/`} style={`--pack:${p.color}`}>
@@ -185,13 +178,6 @@ if (member && plan && child) {
           </>
         )}
 
-        {!plan && (
-          <section class="card box gate">
-            <h2>পরিবার প্ল্যান</h2>
-            <p>সন্তানের প্রোফাইল, সব ডিভাইসে অগ্রগতি, যাচাই, সনদ আর পুরো ছাপার বান্ডল। বছরে একবারের পেমেন্ট, বিকাশে।</p>
-            <a class="btn btn-primary" href="/family/">পরিবার প্ল্যান দেখুন →</a>
-          </section>
-        )}
 
         {plan && (
           <section class="card box">
@@ -262,7 +248,7 @@ if (member && plan && child) {
 
         {plan && child && (
           <section class="card box">
-            <div class="sh"><h2>{child.nickname} কতদূর</h2><span class="lbl">ভুবন ধরে</span></div>
+            <div class="sh"><h2>{child.nickname} কতদূর</h2><span class="lbl">টপিক ধরে</span></div>
             <ul class="worlds">
               {rows.map((r) => (
                 <li style={`--w:${r.hue}`}>

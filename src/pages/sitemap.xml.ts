@@ -25,7 +25,6 @@ export const GET: APIRoute = async ({ site }) => {
     { loc: '/' },
     { loc: '/today/' },
     { loc: '/space/' },
-    { loc: '/family/' },
     { loc: '/collection/' },
     { loc: '/ladder/' },
     { loc: '/printables/' },

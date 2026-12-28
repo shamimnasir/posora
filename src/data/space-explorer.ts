@@ -1,5 +1,5 @@
 /**
- * মহাকাশ ভুবন - per-item reading for the four categories that are not one of
+ * মহাকাশ টপিক - per-item reading for the four categories that are not one of
  * the eleven solar-system bodies, aligned to worlds.ts (slug "space").
  *
  * The bodies themselves already have their own pages, built from `bodies` in

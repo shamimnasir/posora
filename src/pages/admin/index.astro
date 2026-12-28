@@ -47,7 +47,7 @@ const lastEdit = all.reduce((m, w) => Math.max(m, w.updatedAt), 0);
         <div class="card">
           <h2>প্রথম ধাপ</h2>
           <p>
-            ডেটাবেসে এখনো কোনো ভুবন নেই। নিচের বোতামে ক্লিক করলে <code>src/data/</code>-এর বর্তমান সব
+            ডেটাবেসে এখনো কোনো টপিক নেই। নিচের বোতামে ক্লিক করলে <code>src/data/</code>-এর বর্তমান সব
             কনটেন্ট D1-এ চলে আসবে। এতে সাইটের কিছুই বদলাবে না - শুধু সম্পাদনাযোগ্য হবে।
           </p>
           <button class="btn btn-primary" id="seed" type="button">কনটেন্ট আমদানি করো</button>
@@ -90,7 +90,7 @@ const lastEdit = all.reduce((m, w) => Math.max(m, w.updatedAt), 0);
     }
 
     <div class="stat-row" style="margin-bottom:18px">
-      <div class="s"><b>{bn(live.length)}</b><span>লাইভ ভুবন</span></div>
+      <div class="s"><b>{bn(live.length)}</b><span>লাইভ টপিক</span></div>
       <div class="s"><b>{bn(drafts.length)}</b><span>খসড়া</span></div>
       <div class="s"><b>{bn(totals.cats)}</b><span>বিভাগ</span></div>
       <div class="s"><b>{bnNum(totals.items)}</b><span>আইটেম</span></div>
@@ -98,7 +98,7 @@ const lastEdit = all.reduce((m, w) => Math.max(m, w.updatedAt), 0);
 
     <div class="card">
       <div class="spread" style="margin-bottom:14px">
-        <h2 style="margin:0">ভুবনসমূহ</h2>
+        <h2 style="margin:0">টপিকসমূহ</h2>
         <a class="btn btn-sm" href="/admin/worlds">সব দেখো →</a>
       </div>
       {
@@ -203,7 +203,7 @@ const lastEdit = all.reduce((m, w) => Math.max(m, w.updatedAt), 0);
       const res = await fetch('/api/admin/seed', { method: 'POST' });
       const data = (await res.json()) as { ok?: boolean; created?: number; error?: string };
       if (!res.ok || !data.ok) throw new Error(data.error ?? `HTTP ${res.status}`);
-      if (out) out.textContent = `${data.created}টি ভুবন আমদানি হয়েছে। পেজ রিলোড হচ্ছে…`;
+      if (out) out.textContent = `${data.created}টি টপিক আমদানি হয়েছে। পেজ রিলোড হচ্ছে…`;
       location.reload();
     } catch (e) {
       btn.disabled = false;
@@ -227,7 +227,7 @@ const lastEdit = all.reduce((m, w) => Math.max(m, w.updatedAt), 0);
       const res = await fetch('/api/admin/seed?force=1', { method: 'POST' });
       const data = (await res.json()) as { ok?: boolean; created?: number; datasets?: number; error?: string };
       if (!res.ok || !data.ok) throw new Error(data.error ?? `HTTP ${res.status}`);
-      if (fOut) fOut.textContent = `${data.created}টি ভুবন কোড থেকে বসানো হয়েছে। পেজ রিলোড হচ্ছে…`;
+      if (fOut) fOut.textContent = `${data.created}টি টপিক কোড থেকে বসানো হয়েছে। পেজ রিলোড হচ্ছে…`;
       location.reload();
     } catch (e) {
       fBtn.disabled = false;

@@ -1,5 +1,5 @@
 /**
- * গণিত ভুবন · per-item "more info", aligned to the math category/item order
+ * গণিত টপিক · per-item "more info", aligned to the math category/item order
  * in worlds.ts. Each category maps to one array.  পরিমাপ also has a working
  * tool page, but it keeps short per-item records so an exploded model can
  * explain what the child is looking at before they open that tool.

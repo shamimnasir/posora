@@ -142,7 +142,7 @@ const schema = [{
       </div>
       <p class="rd-text" id="rd-text">লেখাটা আসছে…</p>
       <div class="rd-go">
-        <a class="btn" id="rd-link" href={first ? `/${first.w}/?cat=${first.ci}` : '/'}>ভুবনে গিয়ে দেখো →</a>
+        <a class="btn" id="rd-link" href={first ? `/${first.w}/?cat=${first.ci}` : '/'}>টপিকে গিয়ে দেখো →</a>
         <span class="rd-note" id="rd-note"></span>
       </div>
     </section>
@@ -353,7 +353,7 @@ const schema = [{
     $('#rd-where').textContent = r.wn;
     $('#rd-text').textContent = 'লেখাটা আসছে…';
     $<HTMLAnchorElement>('#rd-link').href = `/${r.w}/?cat=${r.ci}`;
-    $<HTMLAnchorElement>('#rd-link').textContent = `${r.wn} ভুবনে গিয়ে দেখো →`;
+    $<HTMLAnchorElement>('#rd-link').textContent = `${r.wn} টপিকে গিয়ে দেখো →`;
     try {
       const res = await fetch(`/api/read?w=${encodeURIComponent(r.w)}&c=${r.ci}&i=${r.ii}`);
       const data = (await res.json()) as { ok?: boolean; l1?: string; fun?: string };
@@ -363,7 +363,7 @@ const schema = [{
       $('#rd-note').textContent = data.fun ?? '';
     } catch {
       if (id !== loading) return;
-      $('#rd-text').textContent = 'লেখাটা আনা গেল না। ভুবনে গিয়ে পড়ে আসতে পারো।';
+      $('#rd-text').textContent = 'লেখাটা আনা গেল না। টপিকে গিয়ে পড়ে আসতে পারো।';
     }
     if (mark && markSeen(r.w, r.k)) {
       seen.add(`${r.w}::${r.k}`);

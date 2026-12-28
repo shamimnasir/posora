@@ -14,14 +14,14 @@ const when = (ms: number) =>
   ms ? new Intl.DateTimeFormat('bn-BD', { dateStyle: 'short' }).format(ms) : '-';
 ---
 
-<Admin title="ভুবন" section="worlds">
+<Admin title="টপিক" section="worlds">
   <div class="a-wrap">
     <div class="spread" style="margin-bottom:18px">
       <div>
-        <h1 class="a-h">ভুবন</h1>
-        <p class="a-sub" style="margin:0">{bn(all.length)}টি ভুবন। খসড়া শুধু অ্যাডমিনে দেখা যায়।</p>
+        <h1 class="a-h">টপিক</h1>
+        <p class="a-sub" style="margin:0">{bn(all.length)}টি টপিক। খসড়া শুধু অ্যাডমিনে দেখা যায়।</p>
       </div>
-      <a class="btn btn-primary" href="/admin/worlds/new">নতুন ভুবন</a>
+      <a class="btn btn-primary" href="/admin/worlds/new">নতুন টপিক</a>
     </div>
 
     {
@@ -34,7 +34,7 @@ const when = (ms: number) =>
           <table class="a-list">
             <thead>
               <tr>
-                <th>ভুবন</th><th>ফেজ</th><th>বিভাগ</th><th>আইটেম</th>
+                <th>টপিক</th><th>ফেজ</th><th>বিভাগ</th><th>আইটেম</th>
                 <th>সম্পাদিত</th><th>অবস্থা</th><th />
               </tr>
             </thead>

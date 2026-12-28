@@ -42,7 +42,7 @@ export const POST: APIRoute = async ({ request, url }) => {
   // inbox. Anything unrecognised is treated as a normal message rather than
   // trusted into the subject line.
   const raw = clip(body.topic, 24);
-  const topic = raw === 'school' || raw === 'family' ? raw : 'general';
+  const topic = raw === 'school' ? raw : 'general';
 
   // The list lives in the database as well as the inbox, so the admin panel
   // can show it. A failure here must never lose the email.
@@ -59,7 +59,6 @@ export const POST: APIRoute = async ({ request, url }) => {
       from: { email: e.CONTACT_FROM ?? 'no-reply@posora.com', name: 'পসরা যোগাযোগ ফর্ম' },
       replyTo,
       subject: topic === 'school' ? `পসরা স্কুল পাইলট: ${name}`
-        : topic === 'family' ? `পসরা পরিবার তালিকা: ${name}`
         : `পসরা: ${name} লিখেছেন`,
       text,
       html: `<p><b>নাম:</b> ${esc(name)}<br><b>যোগাযোগ:</b> ${esc(contact)}</p><p>${esc(message).replace(/\n/g, '<br>')}</p>`,

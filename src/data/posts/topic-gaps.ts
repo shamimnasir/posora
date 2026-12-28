@@ -350,8 +350,8 @@ function makeGuide(seed: Guide): Post {
     ...seed,
     updated:'2026-10-04', generatedCover:true,
     refs:[
-      {label:`${world.bn} ভুবনে বিষয়টি খুঁজে দেখো`,href:`/${world.slug}/#all`,note:'এই ভুবনের বিভাগ ও হাতে-কলমে শেখার মডেল দেখো।'},
-      {label:`${world.bn} ভুবনের মূল পরিচিতি`,href:`/blog/${pillar}/`,note:'ভুবনের কেন্দ্রীয় ধারণাগুলো দিয়ে শুরু করো।'},
+      {label:`${world.bn} টপিকে বিষয়টি খুঁজে দেখো`,href:`/${world.slug}/#all`,note:'এই টপিকের বিভাগ ও হাতে-কলমে শেখার মডেল দেখো।'},
+      {label:`${world.bn} টপিকের মূল পরিচিতি`,href:`/blog/${pillar}/`,note:'টপিকের কেন্দ্রীয় ধারণাগুলো দিয়ে শুরু করো।'},
       EDITORIAL_SOURCES[seed.cluster],
     ],
   };

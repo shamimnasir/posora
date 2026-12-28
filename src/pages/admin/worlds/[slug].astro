@@ -26,13 +26,13 @@ const blank: AdminWorld = {
 const w = world ?? blank;
 ---
 
-<Admin title={creating ? 'নতুন ভুবন' : w.bn} section="worlds">
+<Admin title={creating ? 'নতুন টপিক' : w.bn} section="worlds">
   <div class="a-wrap">
     <div class="spread" style="margin-bottom:18px">
       <div>
-        <h1 class="a-h">{creating ? 'নতুন ভুবন' : w.bn}</h1>
+        <h1 class="a-h">{creating ? 'নতুন টপিক' : w.bn}</h1>
         <p class="a-sub" style="margin:0">
-          <a href="/admin/worlds">← সব ভুবন</a>
+          <a href="/admin/worlds">← সব টপিক</a>
           {!creating && <> · <a href={`/${w.slug}?preview=1`} target="_blank" rel="noopener">প্রিভিউ ↗</a></>}
         </p>
       </div>

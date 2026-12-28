@@ -74,11 +74,11 @@ const schema = [{
 >
   <div class="wrap page" id="lab" data-world={w.slug} data-cat={cat} data-name={c.n}>
     <p class="crumbs">
-      <a href="/#worlds">ভুবন</a> <span>/</span> <a href={`/${w.slug}/`}>{w.bn}</a> <span>/</span> {title}
+      <a href="/#worlds">টপিক</a> <span>/</span> <a href={`/${w.slug}/`}>{w.bn}</a> <span>/</span> {title}
     </p>
 
     <header class="head">
-      <p class="eyebrow">{w.bn} ভুবন · হাতে-কলমে · বিভাগ {pad2(cat + 1)}</p>
+      <p class="eyebrow">{w.bn} টপিক · হাতে-কলমে · বিভাগ {pad2(cat + 1)}</p>
       <h1>{title}</h1>
       <p class="lede">{lab.lede}</p>
       <nav class="quicknav" aria-label="এই পাতার কার্ড">
@@ -106,13 +106,13 @@ const schema = [{
 
     {otherLabs.length > 0 && (
       <nav class="more-labs" aria-labelledby="more-labs-h">
-        <h2 id="more-labs-h">{w.bn} ভুবনের আরও হাতে-কলমে</h2>
+        <h2 id="more-labs-h">{w.bn} টপিকের আরও হাতে-কলমে</h2>
         <p>{otherLabs.map((l) => <a class="pill pill-w" href={l.href}>{l.n}</a>)}</p>
       </nav>
     )}
 
     <p class="back">
-      <a href={modelHref}>← {c.n} মডেলে ফিরে যাও</a> · <a href="/#worlds">সব ভুবন</a>
+      <a href={modelHref}>← {c.n} মডেলে ফিরে যাও</a> · <a href="/#worlds">সব টপিক</a>
     </p>
   </div>
 </Base>

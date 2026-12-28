@@ -79,16 +79,16 @@ table.sol td,table.sol th{font-size:10.5pt;padding:1.6mm 1.8mm}
 /* ---------------- start here ---------------- */
 export function buildStartHere(data, packInfo) {
   const packRows = data.packs.map((pk) => block(`<div class="frow"><span><span class="swatch" style="background:${pk.color}"></span><b>${esc(pk.title)}</b></span><span>${esc(pk.world)}</span><span class="n">${bn(packInfo[pk.slug]?.pages ?? 0)}</span></div>`));
-  const extraRows = [['৩০ দিনের পরিকল্পনা', 'প্রতিদিনের কাজ আর তারার চার্ট', 4], ['দেয়াল-চার্ট', 'বর্ণমালা, সংখ্যা, সৌরজগৎ, টাকা আর ১০টি ছবির চার্ট', packInfo.wallPages], ['সনদপত্র', '১১টি ভুবনের আর একটি মহা-সনদপত্র', 12]].map(([t, d, n]) => block(`<div class="frow"><span><b>${esc(t)}</b></span><span class="small">${esc(d)}</span><span class="n">${bn(n)}</span></div>`));
+  const extraRows = [['৩০ দিনের পরিকল্পনা', 'প্রতিদিনের কাজ আর তারার চার্ট', 4], ['দেয়াল-চার্ট', 'বর্ণমালা, সংখ্যা, সৌরজগৎ, টাকা আর ১০টি ছবির চার্ট', packInfo.wallPages], ['সনদপত্র', '১১টি টপিকের আর একটি মহা-সনদপত্র', 12]].map(([t, d, n]) => block(`<div class="frow"><span><b>${esc(t)}</b></span><span class="small">${esc(d)}</span><span class="n">${bn(n)}</span></div>`));
   const totalPages = data.packs.reduce((n, pk) => n + (packInfo[pk.slug]?.pages ?? 0), 0);
   const sections = [
     {
       id: 'welcome', cont: 'শুরু করার গাইড',
       parts: [
-        secHead('অভিভাবক ও শিক্ষকের জন্য', 'শুরু করার গাইড', `এই বান্ডলে ১১টি ভুবনের ১১টি প্যাক, মোট ${bn(totalPages)} পাতা। প্রতিটি পাতা পসরার সাইটের আসল, যাচাই করা পড়া থেকে তৈরি: তথ্য-কার্ড, অনুশীলনী, যাচাই, কাগজের মিশন আর শেষে উত্তরপত্র।`),
-        box('কোথা থেকে শুরু করবেন', `<ul><li>প্রথমে <b>৩০ দিনের পরিকল্পনা</b> খুলুন। প্রতিদিন কোন প্যাকের কোন পৃষ্ঠা, তা লেখা আছে।</li><li>শুধু সেই দিনের পাতাগুলো ছাপুন। পুরো প্যাক একবারে ছাপার দরকার নেই।</li><li>ছোটদের (৫-৭ বছর) জন্য ভাষা আর গণিত প্যাকের ★ চিহ্নের পাতা দিয়ে শুরু করুন: বর্ণ ট্রেসিং, সংখ্যা, ঘড়ি, দোকান খেলা।</li><li>বড়দের (৮-১৩ বছর) জন্য যেকোনো ভুবনের বিভাগ ১ থেকে শুরু করুন।</li></ul>`),
+        secHead('অভিভাবক ও শিক্ষকের জন্য', 'শুরু করার গাইড', `এই বান্ডলে ১১টি টপিকের ১১টি প্যাক, মোট ${bn(totalPages)} পাতা। প্রতিটি পাতা পসরার সাইটের আসল, যাচাই করা পড়া থেকে তৈরি: তথ্য-কার্ড, অনুশীলনী, যাচাই, কাগজের মিশন আর শেষে উত্তরপত্র।`),
+        box('কোথা থেকে শুরু করবেন', `<ul><li>প্রথমে <b>৩০ দিনের পরিকল্পনা</b> খুলুন। প্রতিদিন কোন প্যাকের কোন পৃষ্ঠা, তা লেখা আছে।</li><li>শুধু সেই দিনের পাতাগুলো ছাপুন। পুরো প্যাক একবারে ছাপার দরকার নেই।</li><li>ছোটদের (৫-৭ বছর) জন্য ভাষা আর গণিত প্যাকের ★ চিহ্নের পাতা দিয়ে শুরু করুন: বর্ণ ট্রেসিং, সংখ্যা, ঘড়ি, দোকান খেলা।</li><li>বড়দের (৮-১৩ বছর) জন্য যেকোনো টপিকের বিভাগ ১ থেকে শুরু করুন।</li></ul>`),
         subhead('বান্ডলের ফাইল'),
-        group('files', [...packRows, ...extraRows], `<div class="frow th"><span>প্যাক</span><span>ভুবন</span><span class="n">পাতা</span></div>`),
+        group('files', [...packRows, ...extraRows], `<div class="frow th"><span>প্যাক</span><span>টপিক</span><span class="n">পাতা</span></div>`),
       ],
     },
     {
@@ -212,7 +212,7 @@ export function buildPlan(data, packInfo) {
     {
       id: 'plan', cont: '৩০ দিনের পরিকল্পনা',
       parts: [
-        secHead('প্রতিদিন ১৫ মিনিট', '৩০ দিনের পরিকল্পনা', 'প্রতিটি সারিতে কোন প্যাকের কোন পৃষ্ঠাগুলো ছাপবেন আর করবেন, তা লেখা। প্রতি সপ্তম দিন মিশন দিন: সেই সপ্তাহের একটা ভুবনের কাগজের মিশন। নিজের গতিতে চলুন; একদিন বাদ গেলে পরের দিন সেখান থেকেই শুরু।'),
+        secHead('প্রতিদিন ১৫ মিনিট', '৩০ দিনের পরিকল্পনা', 'প্রতিটি সারিতে কোন প্যাকের কোন পৃষ্ঠাগুলো ছাপবেন আর করবেন, তা লেখা। প্রতি সপ্তম দিন মিশন দিন: সেই সপ্তাহের একটা টপিকের কাগজের মিশন। নিজের গতিতে চলুন; একদিন বাদ গেলে পরের দিন সেখান থেকেই শুরু।'),
         group('plan', rows, `<div class="prow th"><span>দিন</span><span>প্যাক</span><span>আজকের কাজ</span><span class="pg">পৃষ্ঠা</span><span>✓</span></div>`),
       ],
     },
@@ -228,7 +228,7 @@ export function buildPlan(data, packInfo) {
       id: 'notes', cont: 'আমি যা শিখলাম',
       parts: [
         secHead('প্রতি সপ্তাহের শেষে', 'আমি যা শিখলাম', 'সপ্তাহ শেষে তিনটি প্রশ্নের উত্তর লেখো বা আঁকো। ছোটরা বলবে, বড়রা লিখে দেবেন।'),
-        group('weeks', [1, 2, 3, 4].map((w) => block(`<div class="gbox"><p class="h3">সপ্তাহ ${bn(w)}</p><p>সবচেয়ে মজার তথ্য কোনটা ছিল?</p><div class="lines"><i></i></div><p>কোনটা কঠিন লেগেছিল, আর কীভাবে পারলে?</p><div class="lines"><i></i></div><p>পরের সপ্তাহে কোন ভুবনে যেতে চাও?</p><div class="lines"><i></i></div></div>`))),
+        group('weeks', [1, 2, 3, 4].map((w) => block(`<div class="gbox"><p class="h3">সপ্তাহ ${bn(w)}</p><p>সবচেয়ে মজার তথ্য কোনটা ছিল?</p><div class="lines"><i></i></div><p>কোনটা কঠিন লেগেছিল, আর কীভাবে পারলে?</p><div class="lines"><i></i></div><p>পরের সপ্তাহে কোন টপিকে যেতে চাও?</p><div class="lines"><i></i></div></div>`))),
       ],
     },
   ];
@@ -244,12 +244,12 @@ export function buildCertificates(data, packInfo) {
     const cats = w.readable.map((c) => c.name);
     return {
       id: `cert-${pk.slug}`,
-      cover: `<div class="cert" style="--cc:${pk.color}">${seal(pk.color)}<span class="brand">পসরা</span><span class="title">সনদপত্র</span><span class="world">${esc(w.bn)} ভুবন · ${esc(pk.title)}</span><span class="give">এই সনদ গর্বের সঙ্গে দেওয়া হলো</span><div class="name"></div><p class="what">যে ${esc(w.bn)} ভুবনের ${bn(cats.length)}টি বিভাগের কার্ড পড়েছে, অনুশীলনী আর যাচাই শেষ করেছে:</p><div class="cats">${cats.map((c) => `<span class="pill">${esc(c)}</span>`).join('')}</div><div class="sig"><div>তারিখ</div><div>অভিভাবক বা শিক্ষকের স্বাক্ষর</div></div></div>`,
+      cover: `<div class="cert" style="--cc:${pk.color}">${seal(pk.color)}<span class="brand">পসরা</span><span class="title">সনদপত্র</span><span class="world">${esc(w.bn)} টপিক · ${esc(pk.title)}</span><span class="give">এই সনদ গর্বের সঙ্গে দেওয়া হলো</span><div class="name"></div><p class="what">যে ${esc(w.bn)} টপিকের ${bn(cats.length)}টি বিভাগের কার্ড পড়েছে, অনুশীলনী আর যাচাই শেষ করেছে:</p><div class="cats">${cats.map((c) => `<span class="pill">${esc(c)}</span>`).join('')}</div><div class="sig"><div>তারিখ</div><div>অভিভাবক বা শিক্ষকের স্বাক্ষর</div></div></div>`,
     };
   });
   sections.push({
     id: 'cert-all',
-    cover: `<div class="cert" style="--cc:${BRAND}">${seal(BRAND)}<span class="brand">পসরা</span><span class="title">মহা-সনদপত্র</span><span class="world">এগারো ভুবনের অভিযাত্রী</span><span class="give">এই সনদ গর্বের সঙ্গে দেওয়া হলো</span><div class="name"></div><p class="what">যে পসরার এগারোটি ভুবন ঘুরে প্রতিটির পড়া, অনুশীলনী আর যাচাই শেষ করেছে:</p><div class="cats">${data.packs.map((pk) => `<span class="pill" style="border-color:${pk.color}">${esc(pk.world)}</span>`).join('')}</div><div class="sig"><div>তারিখ</div><div>অভিভাবক বা শিক্ষকের স্বাক্ষর</div></div></div>`,
+    cover: `<div class="cert" style="--cc:${BRAND}">${seal(BRAND)}<span class="brand">পসরা</span><span class="title">মহা-সনদপত্র</span><span class="world">এগারো টপিকের অভিযাত্রী</span><span class="give">এই সনদ গর্বের সঙ্গে দেওয়া হলো</span><div class="name"></div><p class="what">যে পসরার এগারোটি টপিক ঘুরে প্রতিটির পড়া, অনুশীলনী আর যাচাই শেষ করেছে:</p><div class="cats">${data.packs.map((pk) => `<span class="pill" style="border-color:${pk.color}">${esc(pk.world)}</span>`).join('')}</div><div class="sig"><div>তারিখ</div><div>অভিভাবক বা শিক্ষকের স্বাক্ষর</div></div></div>`,
   });
   return { title: 'সনদপত্র', world: 'সনদপত্র', color: BRAND, landscape: true, css: GUIDE_CSS, sections };
 }
@@ -276,7 +276,7 @@ export function buildWallCharts(data) {
   const posters = [['life', 0], ['life', 5], ['life', 6], ['life', 7], ['food', 3], ['physics', 2], ['nature', 3], ['space', 0], ['math', 3], ['discovery', 6]];
   posters.forEach(([slug, cat], i) => {
     const w = data.worlds.find((x) => x.slug === slug), items = w.catItems[cat].slice(0, 15);
-    sections.push({ id: `wc-pic-${i}`, cont: w.catNames[cat], parts: [secHead(`ছবির চার্ট · ${bn(i + 1)}`, w.catNames[cat], `${w.bn} ভুবনের ${bn(items.length)}টি ছবি। রোজ একটা ছবি দেখিয়ে জিজ্ঞেস করুন: এটা কী, কী কাজ করে?`), group(items.length > 12 ? 'poster many' : 'poster', items.map((it) => block(`<div class="pst">${picture(it.art)}<b>${escName(it.name)}</b></div>`)))] });
+    sections.push({ id: `wc-pic-${i}`, cont: w.catNames[cat], parts: [secHead(`ছবির চার্ট · ${bn(i + 1)}`, w.catNames[cat], `${w.bn} টপিকের ${bn(items.length)}টি ছবি। রোজ একটা ছবি দেখিয়ে জিজ্ঞেস করুন: এটা কী, কী কাজ করে?`), group(items.length > 12 ? 'poster many' : 'poster', items.map((it) => block(`<div class="pst">${picture(it.art)}<b>${escName(it.name)}</b></div>`)))] });
   });
   return { title: 'দেয়াল-চার্ট', world: 'দেয়াল-চার্ট', color: '#e0962d', css: GUIDE_CSS + '.wc{display:grid;grid-template-columns:repeat(5,1fr);gap:2.4mm}', sections };
 }

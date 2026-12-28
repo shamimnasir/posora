@@ -28,9 +28,9 @@ export function guidePost({ extraRefs = [], ...seed }: Guide, updated: string): 
     updated,
     generatedCover: true,
     refs: [
-      { label: `${world.bn} ভুবনে বিষয়টি খুঁজে দেখো`, href: `/${world.slug}/#all`, note: 'এই ভুবনের বিভাগ ও হাতে-কলমে শেখার মডেল দেখো।' },
+      { label: `${world.bn} টপিকে বিষয়টি খুঁজে দেখো`, href: `/${world.slug}/#all`, note: 'এই টপিকের বিভাগ ও হাতে-কলমে শেখার মডেল দেখো।' },
       ...extraRefs,
-      { label: `${world.bn} ভুবনের মূল পরিচিতি`, href: `/blog/${PILLAR[seed.cluster]}/`, note: 'ভুবনের কেন্দ্রীয় ধারণাগুলো দিয়ে শুরু করো।' },
+      { label: `${world.bn} টপিকের মূল পরিচিতি`, href: `/blog/${PILLAR[seed.cluster]}/`, note: 'টপিকের কেন্দ্রীয় ধারণাগুলো দিয়ে শুরু করো।' },
       EDITORIAL_SOURCES[seed.cluster],
     ],
   };

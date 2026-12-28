@@ -1,5 +1,5 @@
 /**
- * ব্যবসা ও টাকা ম্যানেজমেন্ট ভুবন - per-item "more info", aligned to
+ * ব্যবসা ও টাকা ম্যানেজমেন্ট টপিক - per-item "more info", aligned to
  * worlds.ts (slug "money").
  */
 import type { ItemDetail } from './explorer-types';

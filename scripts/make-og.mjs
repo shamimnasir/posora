@@ -55,7 +55,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
     <text x="90" y="232" font-size="34" fill="#9fb6d4">posora.com</text>
     <text x="86" y="366" font-size="60" font-weight="700">শেখা হোক খেলার মতো</text>
     <text x="86" y="432" font-size="33" fill="#cfe0f2">বাংলায় ইন্টারঅ্যাকটিভ শেখার জায়গা</text>
-    <text x="86" y="492" font-size="29" fill="#9fb6d4">১১টি ভুবন · থ্রিডি মডেল · মিশন · তিন গভীরতার লেখা</text>
+    <text x="86" y="492" font-size="29" fill="#9fb6d4">১১টি টপিক · থ্রিডি মডেল · মিশন · তিন গভীরতার লেখা</text>
   </g>
   <rect x="86" y="530" width="330" height="9" rx="4" fill="#ffd76a" opacity="0.92"/>
 </svg>`;

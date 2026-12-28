@@ -105,11 +105,11 @@ if (p.faq?.length) {
   rss
   crumbs={[
     { name: 'পসরা', url: 'https://posora.com/' },
-    { name: 'লেখা', url: 'https://posora.com/blog/' },
+    { name: 'Blog', url: 'https://posora.com/blog/' },
   ]}
 >
   <article class="wrap page reading">
-    <p class="crumbs"><a href="/">পসরা</a> <span>/</span> <a href="/blog/">লেখা</a> <span>/</span> {c.n}</p>
+    <p class="crumbs"><a href="/">পসরা</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> {c.n}</p>
 
     <header class="head">
       <h1>{p.title}</h1>
@@ -191,10 +191,10 @@ if (p.faq?.length) {
       <h2>মডেলে দেখো</h2>
       <ul class="link-list">
         {matchedTopic && topicToolHref && (
-          <li><a class="topic-next" href={topicToolHref}><b>{matchedTopic.category.n}</b><span>{worldName} ভুবনের {topicLab ? 'হাতে-কলমে পরীক্ষা' : 'এই বিভাগের মডেলগুলো'}</span></a></li>
+          <li><a class="topic-next" href={topicToolHref}><b>{matchedTopic.category.n}</b><span>{worldName} টপিকের {topicLab ? 'হাতে-কলমে পরীক্ষা' : 'এই বিভাগের মডেলগুলো'}</span></a></li>
         )}
         {localRefs.map((r) => <li><a href={r.href}><b>{r.label}</b><span>{r.note}</span></a></li>)}
-        {!topicToolHref && !localRefs.length && <li><a href={worldHref(ownWorld)}><b>{worldName} ভুবন</b><span>এই বিষয়ের সব মডেল</span></a></li>}
+        {!topicToolHref && !localRefs.length && <li><a href={worldHref(ownWorld)}><b>{worldName} টপিক</b><span>এই বিষয়ের সব মডেল</span></a></li>}
       </ul>
     </section>
 
@@ -220,7 +220,7 @@ if (p.faq?.length) {
       <p><a href={POSORA_AUTHOR.profile}>{POSORA_AUTHOR.name}</a><span>{POSORA_AUTHOR.bio}</span></p>
     </aside>
 
-    <p class="back"><a href="/blog/">← সব লেখা</a></p>
+    <p class="back"><a href="/blog/">← সব Blog</a></p>
   </article>
 </Base>
 

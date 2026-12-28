@@ -171,7 +171,7 @@ const schema = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'পসরা', item: 'https://posora.com/' },
-      { '@type': 'ListItem', position: 2, name: 'ভুবন', item: 'https://posora.com/#worlds' },
+      { '@type': 'ListItem', position: 2, name: 'টপিক', item: 'https://posora.com/#worlds' },
       { '@type': 'ListItem', position: 3, name: w.bn, item: pageUrl },
     ],
   },
@@ -203,7 +203,7 @@ const schema = [
 ---
 <Base title={`${w.bn}: ছোটদের জন্য থ্রিডি মডেল, পাঠ ও খেলা`} description={`${w.tag} - ${worldIntro}`} hue={w.hue} bare schema={schema} crumbs={[{ name: 'পসরা', url: 'https://posora.com/' }]}>
   <div class="wrap page" id="world" data-slug={w.slug} data-total={total} data-child={child?.id} data-plan={plan ? '1' : '0'}>
-    <p class="crumbs"><a href="/#worlds">ভুবন</a> <span>/</span> {w.bn}</p>
+    <p class="crumbs"><a href="/#worlds">টপিক</a> <span>/</span> {w.bn}</p>
 
     <div class="xp">
       <aside class="rail card" aria-label="বিভাগের তালিকা">
@@ -223,7 +223,7 @@ const schema = [
         <section class="stage card" id="model-stage">
           <header class="stage-h">
             <div>
-              <p class="eyebrow">ভুবন · {w.en}</p>
+              <p class="eyebrow">টপিক · {w.en}</p>
               <h1>{w.bn}</h1>
               <p class="tag">{w.tag}</p>
             </div>
@@ -418,8 +418,8 @@ const schema = [
             </button>
             <p class="items-h-s" id="items-h-s">{hasScenes(w.slug, 0) ? 'একটা ছবি চাপো। তার মডেল আর পুরো কথা খুলবে' : 'একটা নাম চাপো। তার পুরো কথা খুলবে'}</p>
             <div class="extras" id="extras" hidden={!firstReadable && !first.lab && catMission[0] === null}>
-              <a class="xbtn" id="x-quiz" href={`/${w.slug}/quiz/0/`} hidden={!firstReadable}>যাচাই দাও{plan ? '' : ' · পরিবার'}</a>
-              <a class="xbtn" id="x-ws" href={`/${w.slug}/worksheet/0/`} hidden={!firstReadable}>অনুশীলনী ছাপাও{plan ? '' : ' · পরিবার'}</a>
+              {plan && <a class="xbtn" id="x-quiz" href={`/${w.slug}/quiz/0/`} hidden={!firstReadable}>যাচাই দাও</a>}
+              {plan && <a class="xbtn" id="x-ws" href={`/${w.slug}/worksheet/0/`} hidden={!firstReadable}>অনুশীলনী ছাপাও</a>}
               <a class="xbtn" id="x-lab" href={first.lab ?? '/'} hidden={!first.lab}>হাতে-কলমে টুল</a>
               <button type="button" class="xbtn xbtn-play" id="x-mission" data-mi={catMission[0] ?? ''} hidden={catMission[0] === null}>এই বিভাগের মিশন ▶</button>
               {child && <span class="xwho">পড়ছে: <b>{child.nickname}</b> <a href="/account/">বদলাও</a></span>}
@@ -474,7 +474,7 @@ const schema = [
           </div>
           <p class="gcap" id="gcap"></p>
           <div class="agebox">
-            <p class="kg"><b id="prog-line">এই ভুবনে তোমার যাত্রা সবে শুরু।</b></p>
+            <p class="kg"><b id="prog-line">এই টপিকে তোমার যাত্রা সবে শুরু।</b></p>
             <span class="bar"><i id="prog-bar"></i></span>
             <button type="button" class="mini nextnew" id="next-new">পরের নতুনটা পড়ো →</button>
           </div>
@@ -516,10 +516,10 @@ const schema = [
             </a>
           </div>
 
-          {/* The footer says "সব ১১টি ভুবন" and stops. Here each one can say how
+          {/* The footer says "সব ১১টি টপিক" and stops. Here each one can say how
               big it is and how far this browser has already got into it, which
               is the part a list of names can never do. */}
-          <p class="ow-h lbl">বাকি {bn(otherWorlds.length)}টি ভুবন</p>
+          <p class="ow-h lbl">বাকি {bn(otherWorlds.length)}টি টপিক</p>
           <div class="ow-worlds">
             {otherWorlds.map((o) => (
               <a class="oww" href={o.slug === 'space' ? '/space/' : `/${o.slug}/`} style={`--o:${o.hue}`}
@@ -531,7 +531,7 @@ const schema = [
           </div>
 
           <div class="ow-records">
-            <div class="card-h"><span class="lbl">রেকর্ড</span><span class="lbl">এই ভুবনে</span></div>
+            <div class="card-h"><span class="lbl">রেকর্ড</span><span class="lbl">এই টপিকে</span></div>
             <div class="recs" id="recs">
               {seedRecords.map((r) => (
                 <button type="button" data-i={r.i}>
@@ -542,7 +542,7 @@ const schema = [
           </div>
 
           <p class="ow-foot">
-            বড়দের জন্য: <a href="/family/">পসরা পরিবার</a> · <a href="/contact/">প্রশ্ন বা পরামর্শ</a>
+            বড়দের জন্য: <a href="/contact/">প্রশ্ন বা পরামর্শ</a>
           </p>
         </section>
       </div>
@@ -593,7 +593,7 @@ const schema = [
                 </li>
               ))}
             </ul>
-            <p class="note">শুধু এই ভুবনে, শেষ সাত দিনে। এটা পরিবারের ভেতরের হিসাব - বাইরের কেউ নেই।</p>
+            <p class="note">শুধু এই টপিকে, শেষ সাত দিনে। এটা পরিবারের ভেতরের হিসাব - বাইরের কেউ নেই।</p>
           </section>
         )}
 
@@ -614,7 +614,7 @@ const schema = [
         </section>
 
         <section class="card">
-          <div class="card-h"><span class="lbl">এই ভুবনে যা যা করা যাবে</span></div>
+          <div class="card-h"><span class="lbl">এই টপিকে যা যা করা যাবে</span></div>
           <div class="keys">
             {w.keys.map((k, i) => w.keyCats[i] !== null ? (
               <button type="button" class="pill pill-w key-jump" data-cat={w.keyCats[i]}>{k}</button>
@@ -629,11 +629,11 @@ const schema = [
 
         <a class="card cta" href="/space/">
           <span class="lbl">থ্রিডি সৌরজগৎ ঘুরে আসবে?</span>
-          <b>মহাকাশ ভুবন খোলা আছে →</b>
+          <b>মহাকাশ টপিক খোলা আছে →</b>
         </a>
 
         <section class="card">
-          <div class="card-h"><span class="lbl">ভুবন পরিচিতি</span></div>
+          <div class="card-h"><span class="lbl">টপিক পরিচিতি</span></div>
           <div class="spec">
             <div class="row"><span class="k">কোন বয়সের জন্য</span><span class="v">{w.age}</span></div>
             <div class="row"><span class="k">বিভাগ</span><span class="v">{bn(w.cats.length)}</span></div>
@@ -656,7 +656,7 @@ const schema = [
       <div class="index-h">
         <div>
           <p class="eyebrow">সবকিছু এক জায়গায়</p>
-          <h2>{w.bn} ভুবনের পুরো তালিকা</h2>
+          <h2>{w.bn} টপিকের পুরো তালিকা</h2>
           <p class="index-s">
             {bn(w.cats.length)}টি বিভাগ, {bn(total)}টি বিষয়। নিচের যেকোনো শিরোনামে চাপলে
             ছোট লেখাটা খুলবে। “মডেলে কাছে গিয়ে দেখো” চাপলে উপরের দৃশ্যে সেই বিষয়টি আলাদা করে বড় হবে।
@@ -725,7 +725,7 @@ const schema = [
       <span class="bar"><i id="log-bar"></i></span>
       <span class="lbl num" id="log-text">০ / {bn(total)}</span>
     </div>
-    <p class="back"><a href="/#worlds">← সব ভুবন</a> · <a href="/space/">মহাকাশ</a> · <a href="/contact/">প্রশ্ন বা পরামর্শ?</a></p>
+    <p class="back"><a href="/#worlds">← সব টপিক</a> · <a href="/space/">মহাকাশ</a> · <a href="/contact/">প্রশ্ন বা পরামর্শ?</a></p>
 
     <ShopOffer placement="world" world={w.slug} />
 
@@ -2363,9 +2363,9 @@ const schema = [
     $('#spec-read').textContent = `${bn(done)} / ${bn(TOTAL)}`;
     $('#spec-meter').style.setProperty('--p', `${Math.round(pct)}%`);
     $('#prog-line').textContent = done === 0
-      ? 'এই ভুবনে তোমার যাত্রা সবে শুরু।'
+      ? 'এই টপিকে তোমার যাত্রা সবে শুরু।'
       : done === TOTAL
-        ? `পুরো ${cats.length === 1 ? 'বিভাগ' : 'ভুবন'} শেষ! ${bn(TOTAL)}টি জিনিসই খুলে দেখা হয়ে গেছে।`
+        ? `পুরো ${cats.length === 1 ? 'বিভাগ' : 'টপিক'} শেষ! ${bn(TOTAL)}টি জিনিসই খুলে দেখা হয়ে গেছে।`
         : `তুমি ${bn(done)} / ${bn(TOTAL)}টি জিনিস খুলে দেখেছ, বাকি আছে ${bn(TOTAL - done)}টি।`;
     rail.forEach((b, i) => b.classList.toggle('done', readCount(i, seen) === cats[i].items.length));
     $('#cat-prog-n').textContent = bn(readCount(curCat, seen));
@@ -2496,10 +2496,13 @@ const schema = [
     // the gated features follow the category
     const extras = $('#extras');
     extras.hidden = !readable(c) && !c.lab && c.mission === null;
-    const quiz = $<HTMLAnchorElement>('#x-quiz'), ws = $<HTMLAnchorElement>('#x-ws'), lab = $<HTMLAnchorElement>('#x-lab');
-    quiz.hidden = ws.hidden = !readable(c);
-    quiz.href = `/${slug}/quiz/${i}/`;
-    ws.href = `/${slug}/worksheet/${i}/`;
+    // quiz and ws exist only for someone who already holds a plan
+    const quiz = document.querySelector<HTMLAnchorElement>('#x-quiz'), ws = document.querySelector<HTMLAnchorElement>('#x-ws'), lab = $<HTMLAnchorElement>('#x-lab');
+    if (quiz && ws) {
+      quiz.hidden = ws.hidden = !readable(c);
+      quiz.href = `/${slug}/quiz/${i}/`;
+      ws.href = `/${slug}/worksheet/${i}/`;
+    }
     lab.hidden = !c.lab;
     if (c.lab) lab.href = c.lab;
     const play = $<HTMLButtonElement>('#x-mission');
@@ -2685,20 +2688,20 @@ const schema = [
       act = () => jumpTo(up);
     } else if (up) {
       const rest = cats.reduce((n, c, i) => n + (readable(c) ? c.items.filter((_x, ii) => !new Set(seenList()).has(keyOf(i, ii))).length : 0), 0);
-      text = `এই ভুবনে আরও <b>${bn(rest)}টা</b> বাকি আছে।`;
+      text = `এই টপিকে আরও <b>${bn(rest)}টা</b> বাকি আছে।`;
       label = `পরেরটা: ${cats[up.cat].items[up.item]} →`;
       act = () => jumpTo(up);
     } else if (lab && labLeft) {
       text = 'পড়া শেষ। এবার <b>হাতে-কলমে</b> করে দেখো।';
       label = `${lab.n} টুলে যাও →`;
       act = () => { location.href = lab.lab!; };
-    } else if (!t.done.includes('quiz')) {
+    } else if (!t.done.includes('quiz') && document.querySelector('#x-quiz')) {
       text = 'সব পড়া হয়ে গেছে - <b>কতটা মনে আছে</b> দেখি?';
       label = 'যাচাই দাও →';
       act = () => { location.href = `/${slug}/quiz/${curCat}/`; };
     } else {
-      text = 'এই ভুবনের সবটাই দেখা হয়ে গেছে। 🎉';
-      label = 'অন্য ভুবনে যাই →';
+      text = 'এই টপিকের সবটাই দেখা হয়ে গেছে। 🎉';
+      label = 'অন্য টপিকে যাই →';
       act = () => { location.href = '/#worlds'; };
     }
     why.innerHTML = text;
@@ -2775,7 +2778,7 @@ const schema = [
       for (const c of cats2) c.hidden = !c.querySelector('.ix:not([hidden])');
       ixCount.textContent = hit ? `${bn(hit)} / ${bn(all.length)}${deep ? ' · লেখার ভেতরে' : ''}` : '';
       none.hidden = hit > 0;
-      if (!hit) none.textContent = `"${ixQ.value.trim()}" এই ভুবনে পাওয়া গেল না - নামেও নয়, লেখার ভেতরেও নয়। বানানটা একবার দেখে নাও, বা উপরের মডেলে ঘুরে দেখো।`;
+      if (!hit) none.textContent = `"${ixQ.value.trim()}" এই টপিকে পাওয়া গেল না - নামেও নয়, লেখার ভেতরেও নয়। বানানটা একবার দেখে নাও, বা উপরের মডেলে ঘুরে দেখো।`;
     };
     ixQ.addEventListener('input', run);
     // Escape clears, the way a search box is expected to.

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import BuyBar from '../../components/BuyBar.astro';
 import { bundle, digitalPacks, PREVIEW_VERSION as previewVersion } from '../../data/digital-packs';
 import { bn, bnNum } from '../../lib/bn';
-import { digitalPackOnSale, familyOnSale, BUNDLE_PRODUCT, FAMILY_AMOUNT } from '../../lib/shop';
+import { digitalPackOnSale, BUNDLE_PRODUCT } from '../../lib/shop';
 import { library } from '../../lib/pack-files';
 
 export const prerender = false;
@@ -31,7 +31,6 @@ const workPages = digitalPacks.reduce((n, p) => n + p.workPages, 0);
 const checkoutLive = digitalPackOnSale();
 // Page and file counts come from the uploaded library, so they match the download.
 const lib = await library();
-const familyLive = familyOnSale();
 const pagePaisa = lib.totalPages ? Math.round((bundle.priceBdt / lib.totalPages) * 100) : 0;
 const help = `https://wa.me/8801771553141?text=${encodeURIComponent('৳২৪৯ ডাউনলোড বান্ডল নিয়ে একটা প্রশ্ন আছে।')}`;
 
@@ -61,7 +60,7 @@ if (checkoutLive) schema.push({
 
 <Base
   title={`৳${bn(bundle.priceBdt)} সব-ডাউনলোড বান্ডল`}
-  description={`পসরার ১১টি ভুবনের অনুশীলনী প্যাক${lib.totalPages ? `, মোট ${bn(lib.totalPages)} পাতা` : ''}: তথ্য-কার্ড, অনুশীলনী, কুইজ, উত্তরপত্র, সনদ আর অভিভাবকের গাইড। বিকাশে পেমেন্ট, সঙ্গে সঙ্গে ডাউনলোড।`}
+  description={`পসরার ১১টি টপিকের অনুশীলনী প্যাক${lib.totalPages ? `, মোট ${bn(lib.totalPages)} পাতা` : ''}: তথ্য-কার্ড, অনুশীলনী, কুইজ, উত্তরপত্র, সনদ আর অভিভাবকের গাইড। বিকাশে পেমেন্ট, সঙ্গে সঙ্গে ডাউনলোড।`}
   schema={schema}
 >
   <div class="wrap page">
@@ -83,7 +82,7 @@ if (checkoutLive) schema.push({
         {pagePaisa > 0 && <p class="per-page">পাতাপ্রতি প্রায় {bn(pagePaisa)} পয়সা</p>}
         {checkoutLive
           ? <a class="btn btn-primary buy" data-buy-anchor href="/digital-pack/checkout/">বিকাশে কিনুন · ৳{bn(bundle.priceBdt)} →</a>
-          : <a class="btn btn-primary buy" href="/family/#join">বিক্রি শুরুর খবর নিন →</a>}
+          : <a class="btn btn-primary buy" href="/contact/">বিক্রি শুরুর খবর নিন →</a>}
         <ul class="assure">
           <li><b>সঙ্গে সঙ্গে ডাউনলোড</b>, ইমেইলেও লিংক যাবে</li>
           <li><b>ফাইল না খুললে</b> ঠিক করে দেব, না পারলে টাকা ফেরত</li>
@@ -123,7 +122,7 @@ if (checkoutLive) schema.push({
       </div>
       <div class="preview-panel" id="preview-bonus" role="tabpanel" aria-labelledby="tab-bonus" hidden>
         <figure class="real-preview"><img src={`/digital-pack-preview/math-bonus.png?v=${previewVersion}`} alt="গণিত প্যাকের দোকান খেলার আসল পাতা" width="794" height="1123" loading="lazy" decoding="async" /><figcaption>আসল PDF-এর পাতা · বাংলাদেশের নোট-কয়েন আর দোকানের হিসাব</figcaption></figure>
-        <div class="preview-copy"><span class="preview-index">০৩</span><h3>হাতে-কলমে বিশেষ পাতা</h3><p>বাংলায় প্রতিটি বর্ণ, কার, ফলা আর ৩০টি যুক্তবর্ণ ট্রেসিং; গণিতে ০-১০০ সংখ্যার নাম, ঘড়ি পড়া আর দোকান খেলা; মহাকাশে গ্রহের আসল তথ্যের কার্ড।</p><span class="preview-meta">প্রতিটি ভুবনের সাইটের মিশনও কাগজে</span></div>
+        <div class="preview-copy"><span class="preview-index">০৩</span><h3>হাতে-কলমে বিশেষ পাতা</h3><p>বাংলায় প্রতিটি বর্ণ, কার, ফলা আর ৩০টি যুক্তবর্ণ ট্রেসিং; গণিতে ০-১০০ সংখ্যার নাম, ঘড়ি পড়া আর দোকান খেলা; মহাকাশে গ্রহের আসল তথ্যের কার্ড।</p><span class="preview-meta">প্রতিটি টপিকের সাইটের মিশনও কাগজে</span></div>
       </div>
       <div class="preview-panel" id="preview-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
         <figure class="real-preview"><img src={`/digital-pack-preview/math-guide.png?v=${previewVersion}`} alt="শুরু করার গাইডের আসল পাতা" width="794" height="1123" loading="lazy" decoding="async" /><figcaption>আসল PDF-এর পাতা · অভিভাবকের শুরু করার গাইড</figcaption></figure>
@@ -176,7 +175,7 @@ if (checkoutLive) schema.push({
             </ul>
             <div class="bonus"><b>বোনাস</b><span>{p.bonus.join(' · ')}</span></div>
             <p class="outcome"><b>ফল:</b> {p.outcome}</p>
-            <a class="pack-free-link" href={`/${p.worldSlug}/`}>এই বিষয়ের ফ্রি অনলাইন ভুবন →</a>
+            <a class="pack-free-link" href={`/${p.worldSlug}/`}>এই বিষয়ের ফ্রি অনলাইন টপিক →</a>
           </article>
         ))}
       </div>
@@ -188,7 +187,7 @@ if (checkoutLive) schema.push({
         <h2>আলাদা আলাদা নয় - সব ১১টি একসঙ্গে</h2>
         <p>আজ বাংলা লিখবে, কাল গাছ দেখবে, পরশু দোকান খেলবে। শিশুর আগ্রহ বদলালেও প্যাক বদলাতে হবে না।</p>
       </div>
-      <div class="bundle-price"><span>{checkoutLive ? 'একবারের মূল্য' : 'প্রস্তাবিত এককালীন মূল্য'}</span><b>৳{bn(bundle.priceBdt)}</b><small>{checkoutLive ? 'বিকাশে পেমেন্ট, সঙ্গে সঙ্গে ডাউনলোড' : 'বিক্রি শুরু হলে জানাব, নমুনা এখনই দেখুন'}</small>{checkoutLive ? <a class="btn btn-primary" data-buy-anchor href="/digital-pack/checkout/">বিকাশে কিনুন →</a> : <a class="btn btn-primary" href="/family/#join">বিক্রির খবর নিন →</a>}</div>
+      <div class="bundle-price"><span>{checkoutLive ? 'একবারের মূল্য' : 'প্রস্তাবিত এককালীন মূল্য'}</span><b>৳{bn(bundle.priceBdt)}</b><small>{checkoutLive ? 'বিকাশে পেমেন্ট, সঙ্গে সঙ্গে ডাউনলোড' : 'বিক্রি শুরু হলে জানাব, নমুনা এখনই দেখুন'}</small>{checkoutLive ? <a class="btn btn-primary" data-buy-anchor href="/digital-pack/checkout/">বিকাশে কিনুন →</a> : <a class="btn btn-primary" href="/contact/">বিক্রির খবর নিন →</a>}</div>
     </section>
 
     <section class="sec faq" id="faq">
@@ -201,8 +200,7 @@ if (checkoutLive) schema.push({
 
     <section class="sec honest">
       <h2>ফ্রি আর কেনার পার্থক্য</h2>
-      <p><b>অনলাইন ভুবনগুলো ফ্রি, আর ফ্রিই থাকবে।</b> মডেল দেখতে, বিষয় পড়তে ও <a href="/printables/">ফ্রি ছাপার শিট</a> নিতে কোনো কেনাকাটা লাগে না। এই বান্ডল কাগজে করার জন্য: প্রতিটি তথ্য সাইটের যাচাই করা পাঠ থেকে নেওয়া।</p>
-      <p><b>এটি পসরা পরিবারের সদস্যপদ নয়।</b> সন্তানের প্রোফাইল বা অগ্রগতির হিসাব এর সঙ্গে আসে না। {familyLive ? <>সেগুলোও চাইলে <a href="/family/">বছরে ৳{bnNum(FAMILY_AMOUNT)}-এর পরিবার প্ল্যান</a> নিন, এই পুরো বান্ডল তার ভেতরেই আছে।</> : <>সদস্যপদের বিষয়গুলো <a href="/family/">এখানে দেখুন</a>।</>}</p>
+      <p><b>অনলাইন টপিকগুলো ফ্রি, আর ফ্রিই থাকবে।</b> মডেল দেখতে, বিষয় পড়তে ও <a href="/printables/">ফ্রি ছাপার শিট</a> নিতে কোনো কেনাকাটা লাগে না। এই বান্ডল কাগজে করার জন্য: প্রতিটি তথ্য সাইটের যাচাই করা পাঠ থেকে নেওয়া।</p>
     </section>
   </div>
   {checkoutLive && <BuyBar href="/digital-pack/checkout/" title="ছাপার বান্ডল" price={`৳${bn(bundle.priceBdt)}`} />}

@@ -1,5 +1,5 @@
 /**
- * রসায়ন ভুবন - per-item "more info", aligned to worlds.ts (slug "chemistry").
+ * রসায়ন টপিক - per-item "more info", aligned to worlds.ts (slug "chemistry").
  * Category 2 (পর্যায় সারণি) has 19 items: 18 named elements plus a final
  * summary item ("… ১১৮টি মৌল") describing the rest of the table as a whole.
  */

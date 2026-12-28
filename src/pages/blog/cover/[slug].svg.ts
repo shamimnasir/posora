@@ -42,10 +42,10 @@ export const GET: APIRoute = ({ params }) => {
   const art = motif[post.cluster] ?? motif.discovery;
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
-<title id="title">${title}</title><desc id="desc">পসরা ${label} ভুবনের জন্য তৈরি করা বিষয়ভিত্তিক ধারণাচিত্র</desc>
+<title id="title">${title}</title><desc id="desc">পসরা ${label} টপিকের জন্য তৈরি করা বিষয়ভিত্তিক ধারণাচিত্র</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111a36"/><stop offset="1" stop-color="#2a2052"/></linearGradient><radialGradient id="orb"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".63" stop-color="${hue}" stop-opacity=".72"/><stop offset="1" stop-color="${hue}" stop-opacity=".12"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="18"/></filter></defs>
 <rect width="1200" height="675" fill="url(#bg)"/><circle cx="${cx}" cy="${cy}" r="190" fill="${hue}" opacity=".25" filter="url(#glow)"/><g fill="none" stroke="${hue}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".78">${art}</g><circle cx="${cx+150}" cy="${cy-77}" r="18" fill="#ffd166"/><circle cx="${cx-173}" cy="${cy+73}" r="12" fill="#64dfdf"/>
-<g fill="#fff" font-family="Noto Sans Bengali, sans-serif"><text x="72" y="94" font-size="23" fill="#9dd9ed">পসরা · ${label}</text>${titleSvg}<text x="72" y="592" font-size="22" fill="#d1d7f2">বাংলায় বুঝে নাও · তারপর ভুবনে দেখে শেখো</text></g><path d="M72 438h390" stroke="${hue}" stroke-width="8" stroke-linecap="round"/><g fill="#fff" opacity=".5"><circle cx="1064" cy="106" r="4"/><circle cx="1015" cy="513" r="6"/><circle cx="741" cy="118" r="5"/><circle cx="1120" cy="385" r="3"/></g></svg>`;
+<g fill="#fff" font-family="Noto Sans Bengali, sans-serif"><text x="72" y="94" font-size="23" fill="#9dd9ed">পসরা · ${label}</text>${titleSvg}<text x="72" y="592" font-size="22" fill="#d1d7f2">বাংলায় বুঝে নাও · তারপর টপিকে দেখে শেখো</text></g><path d="M72 438h390" stroke="${hue}" stroke-width="8" stroke-linecap="round"/><g fill="#fff" opacity=".5"><circle cx="1064" cy="106" r="4"/><circle cx="1015" cy="513" r="6"/><circle cx="741" cy="118" r="5"/><circle cx="1120" cy="385" r="3"/></g></svg>`;
   return new Response(svg, { headers: {
     'content-type': 'image/svg+xml; charset=utf-8',
     'cache-control': 'public, max-age=86400, s-maxage=604800',

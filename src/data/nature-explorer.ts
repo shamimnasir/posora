@@ -1,5 +1,5 @@
 /**
- * প্রকৃতি ও পরিবেশ ভুবন - per-item "more info", aligned to worlds.ts
+ * প্রকৃতি ও পরিবেশ টপিক - per-item "more info", aligned to worlds.ts
  * (slug "nature"). Category 1 covers both the six Bangla seasons and the
  * twelve Bangla months in one 18-item list.
  */

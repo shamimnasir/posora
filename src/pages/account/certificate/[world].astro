@@ -22,6 +22,7 @@ if (!w) return Astro.rewrite('/404');
 const member = await getMember(Astro);
 if (!member) return Astro.redirect('/account/', 303);
 const plan = hasPlan(member);
+if (!plan) return Astro.redirect('/account/', 303);
 const child = activeChild(Astro, member);
 
 type Missing = { kind: 'items' | 'quiz'; text: string; href: string };
@@ -50,16 +51,11 @@ if (plan && child) {
 const earned = plan && !!child && missing.length === 0 && total > 0;
 const today = new Intl.DateTimeFormat('bn-BD', { dateStyle: 'long' }).format(Date.now());
 ---
-<Base title={`সার্টিফিকেট · ${w.bn}`} description={`${w.bn} ভুবন শেষ করার সার্টিফিকেট`} hue={w.hue} noindex>
+<Base title={`সার্টিফিকেট · ${w.bn}`} description={`${w.bn} টপিক শেষ করার সার্টিফিকেট`} hue={w.hue} noindex>
   <div class="wrap page">
     <p class="crumbs no-print"><a href="/account/">আমার পসরা</a> <span>/</span> সার্টিফিকেট</p>
 
-    {!plan ? (
-      <div class="card box">
-        <h1>সার্টিফিকেট পসরা পরিবারে</h1>
-        <p>ভুবন শেষ করার সার্টিফিকেট তৈরি হয় সন্তানের নিজের হিসাব থেকে, আর সেটা পরিবার প্ল্যানের অংশ। <a href="/family/">পসরা পরিবার কী</a></p>
-      </div>
-    ) : !child ? (
+    {!child ? (
       <div class="card box">
         <h1>আগে একজন সন্তান যোগ করুন</h1>
         <p>সার্টিফিকেটে যার নাম থাকবে, <a href="/account/">আমার পসরা</a>-য় তাকে যোগ করুন বা বেছে নিন।</p>
@@ -78,7 +74,7 @@ const today = new Intl.DateTimeFormat('bn-BD', { dateStyle: 'long' }).format(Dat
             <p class="cn">{child.nickname}</p>
             <p class="cs">পসরার</p>
             <p class="cw">{w.bn}</p>
-            <p class="cd">ভুবনের {bn(total)}টি বিষয় সবকটি খুলে দেখেছে{w.open ? '' : ' এবং প্রতিটি বিভাগের যাচাইয়ে পাশ করেছে'}।</p>
+            <p class="cd">টপিকের {bn(total)}টি বিষয় সবকটি খুলে দেখেছে{w.open ? '' : ' এবং প্রতিটি বিভাগের যাচাইয়ে পাশ করেছে'}।</p>
             <p class="cdate">{today}</p>
             <p class="cfoot">তিন গভীরতার পড়া, থ্রিডি মডেল, আর নিজের হাতে দেওয়া যাচাই - এই সার্টিফিকেট তার সাক্ষী।</p>
           </div>

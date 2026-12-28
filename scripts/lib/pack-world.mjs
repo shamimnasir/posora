@@ -306,7 +306,7 @@ export function coverHtml(pack, world, stats) {
   return `<div class="cv">${deco}
   <div class="cv-top"><span class="cv-brand">পসরা</span><span class="cv-site">posora.com</span></div>
   <div class="cv-main">
-    <p class="cv-world">${esc(world.bn)} ভুবন</p>
+    <p class="cv-world">${esc(world.bn)} টপিক</p>
     <h1 class="cv-title">${esc(pack.title)}</h1>
     <p class="cv-hook">${esc(pack.hook)}</p>
     <p class="cv-age"><span class="tag">বয়স ${esc(pack.audience.split('·')[0].trim())}</span> <span class="muted">${esc(pack.audience.split('·').slice(1).join('·').trim())}</span></p>
@@ -326,7 +326,7 @@ export function tocSection(rows) {
     parts: [
       secHead('এই প্যাকে যা আছে', 'সূচিপত্র', 'সংখ্যাগুলো পৃষ্ঠা নম্বর। পুরো প্যাক একসঙ্গে ছাপার দরকার নেই, আজ যে পাতাগুলো লাগবে শুধু সেগুলো ছাপুন।'),
       group('toc', rows.map(row), `<div class="trow th"><b></b><span>অংশ</span><span class="pg">পড়ো / শুরু</span><span class="pg">অনুশীলনী</span><span class="pg">যাচাই</span></div>`),
-      block(`<p class="small muted"><b>পড়ো:</b> ছবিসহ কার্ড, তারপর রং করার পাতা। <b>অনুশীলনী:</b> শূন্যস্থান, ছবি মেলানো আর শব্দ খোঁজা। <b>যাচাই:</b> কার্ডের মজার তথ্য কোনটির। <b>★:</b> এই ভুবনের নিজস্ব পাতা।</p>`),
+      block(`<p class="small muted"><b>পড়ো:</b> ছবিসহ কার্ড, তারপর রং করার পাতা। <b>অনুশীলনী:</b> শূন্যস্থান, ছবি মেলানো আর শব্দ খোঁজা। <b>যাচাই:</b> কার্ডের মজার তথ্য কোনটির। <b>★:</b> এই টপিকের নিজস্ব পাতা।</p>`),
     ],
   };
 }

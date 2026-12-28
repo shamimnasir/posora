@@ -6,7 +6,7 @@ const worlds = ['space', 'physics', 'chemistry', 'life', 'nature', 'food', 'math
 const extraTools = [
   '/chemistry/matter/', '/food/plate/', '/nature/year/', '/physics/light/', '/physics/machines/',
   '/language/handwriting/', '/language/letters/', '/math/geometry/', '/math/measurement/', '/money/saving/',
-  '/nature/lab/2/', '/physics/lab/1/', '/nature/quiz/1/', '/food/worksheet/1/',
+  '/nature/lab/2/', '/physics/lab/1/',
 ];
 const browser = await chromium.launch({ executablePath, headless: true, args: ['--no-sandbox', '--disable-gpu'] });
 const failures = [];

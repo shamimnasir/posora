@@ -1,5 +1,5 @@
 /**
- * ভাষা ভুবন - per-item "more info", aligned to worlds.ts (slug "language").
+ * ভাষা টপিক - per-item "more info", aligned to worlds.ts (slug "language").
  * Categories 0-1 group several letters per item (as worlds.ts lists them),
  * so each entry here describes the whole group, not one single letter.
  */

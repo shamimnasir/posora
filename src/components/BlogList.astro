@@ -14,7 +14,7 @@ const { topic, page, pages, total, posts } = Astro.props.list;
 Astro.response.headers.set('cache-control', 'public, s-maxage=600, stale-while-revalidate=86400');
 
 const pageName = page > 1 ? `, পাতা ${bn(page)}` : '';
-const title = `${topic ? `${topic.n} নিয়ে বাংলা লেখা` : 'ছোটদের জন্য বিজ্ঞান, গণিত ও ভাষার বাংলা লেখা'}${pageName}`;
+const title = `${topic ? `${topic.n} নিয়ে বাংলা Blog` : 'ছোটদের জন্য বিজ্ঞান, গণিত ও ভাষার বাংলা লেখা'}${pageName}`;
 const description = topic
   ? `${topic.blurb} ${bn(total)}টি লেখা${pageName}।`
   : `বাংলায় ${bn(total)}টি লেখা - মহাকাশ, বিজ্ঞান, প্রকৃতি, খাবার, গণিত, টাকা ও আরও বিষয় নিয়ে সহজ ব্যাখ্যা, উদাহরণ এবং হাতে-কলমে শেখার লিংক${pageName}।`;
@@ -22,7 +22,7 @@ const description = topic
 const schema = [{
   '@type': 'Blog',
   '@id': 'https://posora.com/blog/#blog',
-  name: 'পসরার লেখা',
+  name: 'পসরা Blog',
   inLanguage: 'bn',
   isPartOf: { '@id': 'https://posora.com/#site' },
   publisher: { '@id': 'https://posora.com/#org' },
@@ -37,7 +37,7 @@ const schema = [{
   })),
 }];
 const crumbs = [{ name: 'পসরা', url: 'https://posora.com/' }];
-if (topic || page > 1) crumbs.push({ name: 'লেখা', url: 'https://posora.com/blog/' });
+if (topic || page > 1) crumbs.push({ name: 'Blog', url: 'https://posora.com/blog/' });
 ---
 <Base title={title} description={description} schema={schema} rss crumbs={crumbs}>
   <div class="wrap page">
@@ -51,7 +51,7 @@ if (topic || page > 1) crumbs.push({ name: 'লেখা', url: 'https://posora.
     </header>
 
     <nav class="topics" aria-label="বিষয় অনুযায়ী লেখা">
-      <a href="/blog/" aria-current={topic ? undefined : 'page'}>সব লেখা</a>
+      <a href="/blog/" aria-current={topic ? undefined : 'page'}>সব Blog</a>
       {CLUSTERS.map((c) => <a href={listUrl(c.id, 1)} aria-current={topic?.id === c.id ? 'page' : undefined}>{c.n}</a>)}
     </nav>
 
@@ -92,7 +92,7 @@ if (topic || page > 1) crumbs.push({ name: 'লেখা', url: 'https://posora.
       </nav>
     )}
 
-    <p class="back"><a href="/#worlds">← সব ভুবন</a> · <a href="/printables/">ফ্রি ছাপার শিট</a></p>
+    <p class="back"><a href="/#worlds">← সব টপিক</a> · <a href="/printables/">ফ্রি ছাপার শিট</a></p>
   </div>
 </Base>
 

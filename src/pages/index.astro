@@ -9,7 +9,7 @@ import { getWorlds, getBody, computeTotals } from '../lib/content';
 import { isLoggedIn } from '../lib/auth';
 import { bn, bnNum } from '../lib/bn';
 import { COVERAGE } from '../lib/coverage';
-import { digitalPackOnSale, familyOnSale, FAMILY_AMOUNT } from '../lib/shop';
+import { digitalPackOnSale } from '../lib/shop';
 
 // Content now comes from D1 at request time, so this route can't be prerendered.
 export const prerender = false;
@@ -38,7 +38,7 @@ const onSale = digitalPackOnSale();
 const faqs = [
   {
     q: 'পসরা কী?',
-    a: `পসরা বাংলা ভাষায় শিশুদের জন্য একটি ফ্রি ইন্টারঅ্যাকটিভ শেখার ওয়েবসাইট, ঠিকানা posora.com। এখানে ${bn(worlds.length)}টি ভুবনে ${bn(COVERAGE.readable)}টি বিষয়ের পুরো পাঠ তিন গভীরতায় আছে, সঙ্গে আছে ${bn(COVERAGE.labs)}টি হাতে-কলমে ল্যাব আর ${bn(COVERAGE.missions)}টি খেলার মিশন। ${bn(COVERAGE.cats)}টি বিভাগের প্রতিটিতে একটি থ্রিডি মডেল আর পড়ার বাইরে করার মতো একটি হাতে-কলমে কাজ আছে। পড়তে কোনো অ্যাকাউন্ট লাগে না, কোনো টাকা লাগে না, কোনো বিজ্ঞাপনও নেই।`,
+    a: `পসরা বাংলা ভাষায় শিশুদের জন্য একটি ফ্রি ইন্টারঅ্যাকটিভ শেখার ওয়েবসাইট, ঠিকানা posora.com। এখানে ${bn(worlds.length)}টি টপিকে ${bn(COVERAGE.readable)}টি বিষয়ের পুরো পাঠ তিন গভীরতায় আছে, সঙ্গে আছে ${bn(COVERAGE.labs)}টি হাতে-কলমে ল্যাব আর ${bn(COVERAGE.missions)}টি খেলার মিশন। ${bn(COVERAGE.cats)}টি বিভাগের প্রতিটিতে একটি থ্রিডি মডেল আর পড়ার বাইরে করার মতো একটি হাতে-কলমে কাজ আছে। পড়তে কোনো অ্যাকাউন্ট লাগে না, কোনো টাকা লাগে না, কোনো বিজ্ঞাপনও নেই।`,
   },
   {
     q: 'এটা কোন বয়সের জন্য?',
@@ -46,7 +46,7 @@ const faqs = [
   },
   {
     q: 'টাকা লাগে?',
-    a: `না। ${bn(COVERAGE.readable)}টি বিষয়ের তিন গভীরতার পাঠ, ${bn(COVERAGE.labs)}টি হাতে-কলমে ল্যাব, ${bn(COVERAGE.missions)}টি মিশন, থ্রিডি মডেল আর ফ্রি ছাপার শিটগুলো সম্পূর্ণ ফ্রি, আর ফ্রিই থাকবে। যারা চান তাদের জন্য দুটো জিনিস কেনার আছে: ${onSale ? 'ছাপার ডাউনলোড বান্ডল, একবার ৳২৪৯' : 'ছাপার ডাউনলোড বান্ডল'}${familyOnSale() ? `, আর বছরে ৳${bnNum(FAMILY_AMOUNT)}-এর পরিবার প্ল্যান, যাতে আছে অগ্রগতির হিসাব, যাচাই, সনদ আর পুরো বান্ডল` : ', আর পরিবার প্ল্যান'}। না কিনলেও পড়ায় কিছু কমে না।`,
+    a: `না। ${bn(COVERAGE.readable)}টি বিষয়ের তিন গভীরতার পাঠ, ${bn(COVERAGE.labs)}টি হাতে-কলমে ল্যাব, ${bn(COVERAGE.missions)}টি মিশন, থ্রিডি মডেল আর ফ্রি ছাপার শিটগুলো সম্পূর্ণ ফ্রি, আর ফ্রিই থাকবে। যারা চান তাদের জন্য কেনার একটা জিনিস আছে: ${onSale ? 'ছাপার ডাউনলোড বান্ডল, একবার ৳২৪৯' : 'ছাপার ডাউনলোড বান্ডল'}। না কিনলেও পড়ায় কিছু কমে না।`,
   },
   {
     q: 'বাচ্চার কোনো তথ্য লাগে?',
@@ -58,7 +58,7 @@ const faqs = [
   },
   {
     q: 'কী কী শেখা যায়?',
-    a: `${worlds.map((w) => w.bn).join(', ')} - মোট ${bn(worlds.length)}টি ভুবন। প্রতিটি ভুবনে কয়েকটি বিভাগ, প্রতিটি বিভাগে থ্রিডি মডেল আর খোঁজার খেলা। মোট ${bn(COVERAGE.cats)}টি বিভাগ, আর প্রতিটিতেই পড়ার বাইরে করার মতো কিছু আছে - সব মিলিয়ে ${bn(COVERAGE.missions)}টি মিশন আর ${bn(COVERAGE.labs)}টি বিভাগে হাতে-কলমে টুল।`,
+    a: `${worlds.map((w) => w.bn).join(', ')} - মোট ${bn(worlds.length)}টি টপিক। প্রতিটি টপিকে কয়েকটি বিভাগ, প্রতিটি বিভাগে থ্রিডি মডেল আর খোঁজার খেলা। মোট ${bn(COVERAGE.cats)}টি বিভাগ, আর প্রতিটিতেই পড়ার বাইরে করার মতো কিছু আছে - সব মিলিয়ে ${bn(COVERAGE.missions)}টি মিশন আর ${bn(COVERAGE.labs)}টি বিভাগে হাতে-কলমে টুল।`,
   },
   {
     q: 'ইন্টারনেট ছাড়া চলে?',
@@ -81,7 +81,7 @@ const homeSchema = [
   },
   {
     '@type': 'ItemList',
-    name: 'পসরার ভুবন',
+    name: 'পসরার টপিক',
     numberOfItems: worlds.length,
     itemListElement: worlds.map((w, i) => ({
       '@type': 'ListItem',
@@ -99,11 +99,11 @@ const homeSchema = [
     <div class="copy">
       <p class="eyebrow" style="--w:var(--brand)">বাংলায় · শিশু ও বড়দের জন্য</p>
       <h1>শেখা হোক <em>খেলার মতো</em></h1>
-      <p class="lede">{bn(totals.worlds)}টি ভুবন, {bn(totals.items)}টি জিনিস - ঘোরানো যায়, নাড়াচাড়া করা যায়, খুলে দেখা যায়। পড়ে নয়, নেড়েচেড়ে শেখা।</p>
+      <p class="lede">{bn(totals.worlds)}টি টপিক, {bn(totals.items)}টি জিনিস - ঘোরানো যায়, নাড়াচাড়া করা যায়, খুলে দেখা যায়। পড়ে নয়, নেড়েচেড়ে শেখা।</p>
       <div class="cta">
         <a class="btn btn-primary" href="/today/">আজকেরটা দেখো →</a>
         <a class="btn" href="/space/">মহাকাশে যাও</a>
-        <a class="btn" href="#worlds">সব ভুবন</a>
+        <a class="btn" href="#worlds">সব টপিক</a>
       </div>
       <p class="hint">রোজ একটা নতুন জিনিস, পাঁচটা প্রশ্ন আর একটা খেলা - সবার জন্য একই।</p>
       {onSale && <a class="parent-link" href="/digital-pack/" data-offer="home-hero">অভিভাবক? ছাপার পুরো বান্ডল, ৳২৪৯ →</a>}
@@ -122,7 +122,7 @@ const homeSchema = [
 
   <section class="stats wrap" id="stats">
     {[
-      [totals.worlds, 'ভুবন'], [totals.cats, 'বিভাগ'], [totals.items, 'ক্লিকযোগ্য জিনিস'], [3, 'পড়ার গভীরতা'],
+      [totals.worlds, 'টপিক'], [totals.cats, 'বিভাগ'], [totals.items, 'ক্লিকযোগ্য জিনিস'], [3, 'পড়ার গভীরতা'],
     ].map(([n, l]) => (
       <div class="stat"><b class="num" data-count={n}>{bn(n)}</b><span class="lbl">{l}</span></div>
     ))}
@@ -132,7 +132,7 @@ const homeSchema = [
 
   <section class="sec wrap" id="worlds">
     <div class="sec-h">
-      <h2>{bn(totals.worlds)}টি ভুবন</h2>
+      <h2>{bn(totals.worlds)}টি টপিক</h2>
       <p>প্রতিটি জিনিসের নিজের থ্রিডি মডেল আছে, সঙ্গে নেড়ে মেলানোর ধাঁধা।{' '}
         {COVERAGE.uncovered === 0
           ? `${bn(COVERAGE.readable)}টি বিষয়ের পুরো কথা তিন গভীরতায় পড়া যায়; সঙ্গে ${bn(COVERAGE.labs)}টি হাতে-কলমে ল্যাব আর ${bn(COVERAGE.missions)}টি খেলার মিশন - কিছুই বাকি নেই।`
@@ -145,8 +145,8 @@ const homeSchema = [
 
   <section class="sec wrap how">
     <div class="sec-h">
-      <h2>প্রতিটি ভুবন একই ভাবে চলে</h2>
-      <p>একবার শিখে নিলে সব ভুবনে হাত চলে।</p>
+      <h2>প্রতিটি টপিক একই ভাবে চলে</h2>
+      <p>একবার শিখে নিলে সব টপিকে হাত চলে।</p>
     </div>
     <div class="steps">
       <div class="step">

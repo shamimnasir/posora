@@ -17,9 +17,9 @@ const matches = relatedPostsForTopic(world, category, items);
 {matches.length > 0 && (
   <aside class:list={['related-reading', { compact }]} aria-label={`${category} বিষয়ে আরও পড়া`}>
     <div class="copy">
-      <p class="eyebrow">{matches[0].isOverview ? `${worldName} ভুবনের পরিচিতি` : 'এই বিষয়ের সঙ্গে মিলিয়ে পড়ো'}</p>
+      <p class="eyebrow">{matches[0].isOverview ? `${worldName} টপিকের পরিচিতি` : 'এই বিষয়ের সঙ্গে মিলিয়ে পড়ো'}</p>
       <h3>{matches[0].isOverview ? `${worldName} নিয়ে আরও জানো` : `${category} নিয়ে আরও পড়ো`}</h3>
-      {!compact && <p class="hint">{matches[0].isOverview ? 'এই বিভাগ নিয়ে আলাদা লেখা এখনও নেই; আপাতত পুরো ভুবনের পরিচিতি পড়ো।' : `${bn(items.length)}টি বিষয়ের সঙ্গে সম্পর্কিত লেখা ও হাতে-কলমে শেখার সূত্র।`}</p>}
+      {!compact && <p class="hint">{matches[0].isOverview ? 'এই বিভাগ নিয়ে আলাদা লেখা এখনও নেই; আপাতত পুরো টপিকের পরিচিতি পড়ো।' : `${bn(items.length)}টি বিষয়ের সঙ্গে সম্পর্কিত লেখা ও হাতে-কলমে শেখার সূত্র।`}</p>}
     </div>
     <ul>
       {matches.map(({ post }) => (

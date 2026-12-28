@@ -1,4 +1,4 @@
-/** ভাষা ভুবন - বর্ণমালা, কার, ফলা, যুক্তবর্ণ. `mid` = never begins a word (shown with an in-word example). */
+/** ভাষা টপিক - বর্ণমালা, কার, ফলা, যুক্তবর্ণ. `mid` = never begins a word (shown with an in-word example). */
 export type Letter = { ch: string; name: string; roman: string; word: string; emoji: string; mid?: boolean; note?: string };
 export type Kar = { sign: string; name: string; roman: string; word: string; emoji: string };
 export type Fola = { sign: string; name: string; word: string; emoji: string; base: string };

@@ -43,11 +43,11 @@ const payload = { groups: GROUPS, foods: FOODS, meals: MEALS };
   hue={HUE}
 >
   <div class="wrap page" id="lab">
-    <p class="crumbs"><a href="/#worlds">ভুবন</a> <span>/</span> <a href="/food/">খাদ্য ও পুষ্টি</a> <span>/</span> আমার থালা</p>
+    <p class="crumbs"><a href="/#worlds">টপিক</a> <span>/</span> <a href="/food/">খাদ্য ও পুষ্টি</a> <span>/</span> আমার থালা</p>
     <ModelReturnLink world="food" cat={1} item={0} label="সুষম খাবারের থালা" />
 
     <header class="head">
-      <p class="eyebrow">খাদ্য ও পুষ্টি ভুবন · বিভাগ পরিচিতি</p>
+      <p class="eyebrow">খাদ্য ও পুষ্টি টপিক · বিভাগ পরিচিতি</p>
       <h1>আমার থালা</h1>
       <p class="lede">
         ভালো খাওয়া মানে দামি খাওয়া নয়, মিলিয়ে খাওয়া। ভাত-ডাল-মাছ-শাক - সস্তা জিনিস দিয়েই
@@ -127,7 +127,7 @@ const payload = { groups: GROUPS, foods: FOODS, meals: MEALS };
       </section>
     </div>
 
-    <p class="back"><a href="/food/">← খাদ্য ও পুষ্টি ভুবনে ফিরে যাও</a></p>
+    <p class="back"><a href="/food/">← খাদ্য ও পুষ্টি টপিকে ফিরে যাও</a></p>
   </div>
   <script is:inline type="application/json" id="food-data" set:html={JSON.stringify(payload)}></script>
   <CategoryReading world="food" category={1} />

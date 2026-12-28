@@ -19,7 +19,7 @@
     }
     if (store.getItem('posora_app') !== '1') return;
     document.documentElement.classList.add('in-app');
-    if (/^\/(digital-pack|family)(\/|$)/.test(location.pathname)) location.replace('/today/');
+    if (/^\/(digital-pack)(\/|$)/.test(location.pathname)) location.replace('/today/');
   } catch (e) {
     /* storage blocked: behave as the website */
   }

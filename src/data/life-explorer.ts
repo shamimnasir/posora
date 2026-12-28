@@ -1,5 +1,5 @@
 /**
- * উদ্ভিদ ও প্রাণিজগৎ ভুবন - per-item "more info", aligned to worlds.ts
+ * উদ্ভিদ ও প্রাণিজগৎ টপিক - per-item "more info", aligned to worlds.ts
  * (slug "life").
  */
 import type { ItemDetail } from './explorer-types';

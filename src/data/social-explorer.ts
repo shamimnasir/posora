@@ -1,5 +1,5 @@
 /**
- * সামাজিক দক্ষতা ভুবন - per-item "more info", aligned to worlds.ts
+ * সামাজিক দক্ষতা টপিক - per-item "more info", aligned to worlds.ts
  * (slug "social").
  */
 import type { ItemDetail } from './explorer-types';

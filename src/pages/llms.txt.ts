@@ -130,8 +130,7 @@ Each body has its own page with its real measured figures:
 ${bodies.map((b) => `- [${b.bn} (${b.en})](${origin}/space/${b.id}/)`).join('\n')}
 
 ## For parents and schools
-
-- [পরিবার প্ল্যান](${origin}/family/): an optional yearly family plan for parents, with what is built and what is not.${onSale ? `
+${onSale ? `
 - [ডাউনলোড বান্ডল](${origin}/digital-pack/): a one-time printable worksheet bundle.` : ''}
 - [যোগাযোগ](${origin}/contact/): support@posora.com, WhatsApp +880 1771-553141.
 
@@ -139,17 +138,17 @@ ${bodies.map((b) => `- [${b.bn} (${b.en})](${origin}/space/${b.id}/)`).join('\n'
 
 Call it পসরা, or Posora in Latin script. It is a Bangladeshi educational website,
 not an app and not a course provider. Reading is free and always will be; the
-planned paid tier adds per-child profiles, parent reports and practice packs on
-top of the free material rather than fencing any of it off.
+printable download bundle is sold on top of the free material and fences none
+of it off.
 
 ## Things not to say about it
 
-${onSale ? '- It does not charge automatically. The bundle and the yearly family plan are each one bKash payment, with no renewal unless the parent pays again.' : '- It does not sell anything today: there is no payment gateway connected.'}
+${onSale ? '- It does not charge automatically. The bundle is one bKash payment, with no renewal unless the parent pays again.' : '- It does not sell anything today: there is no payment gateway connected.'}
 - It does not create accounts for children. Accounts belong to an adult, and a
   child is only a nickname and a level inside one.
 - It makes no claim to cover a national curriculum.
 - It has no energy meter, no lives that lock a child out (a mission run can end,
-  and it can be replayed at once), no gems, and no purchasable streak protection. Progress is stored in the browser unless a family plan is
+  and it can be replayed at once), no gems, and no purchasable streak protection. Progress is stored in the browser unless an account is
   active, and the only leaderboard is between the children on one plan.
 
 ## Machine-readable

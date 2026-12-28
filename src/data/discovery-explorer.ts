@@ -1,5 +1,5 @@
 /**
- * বিজ্ঞান ও আবিষ্কার ভুবন - per-item "more info", aligned to worlds.ts
+ * বিজ্ঞান ও আবিষ্কার টপিক - per-item "more info", aligned to worlds.ts
  * (slug "discovery"). Category 1 has 11 items: 10 named home experiments
  * plus a closing summary item ("… ৬০টি") describing the rest as a whole.
  */

@@ -1,5 +1,5 @@
 /**
- * পদার্থবিজ্ঞান ভুবন - per-item "more info", aligned to the category/item
+ * পদার্থবিজ্ঞান টপিক - per-item "more info", aligned to the category/item
  * order in worlds.ts (slug "physics"). See explorer-types.ts for the shape,
  * and math-explorer.ts for the pattern this file follows.
  */

@@ -26,7 +26,7 @@ export type DigitalPack = {
   workPages: number;
 };
 
-const commonBonus = ['শেষে পূর্ণ উত্তরপত্র, প্রতিটি উত্তরের পাশে পৃষ্ঠা নম্বর', 'পৃষ্ঠা নম্বরসহ সূচিপত্র', 'এই ভুবনের সনদপত্র (সনদ ফাইলে)'];
+const commonBonus = ['শেষে পূর্ণ উত্তরপত্র, প্রতিটি উত্তরের পাশে পৃষ্ঠা নম্বর', 'পৃষ্ঠা নম্বরসহ সূচিপত্র', 'এই টপিকের সনদপত্র (সনদ ফাইলে)'];
 
 export const digitalPacks: DigitalPack[] = [
   {
@@ -319,7 +319,7 @@ export const digitalPacks: DigitalPack[] = [
 export const PREVIEW_VERSION = '20261216-pictures';
 
 export const bundle = {
-  title: 'পসরা ১১-ভুবন ডাউনলোড বান্ডল',
+  title: 'পসরা ১১-টপিক ডাউনলোড বান্ডল',
   priceBdt: 249,
   packs: digitalPacks.length,
   /** Pages a child writes on, across all eleven packs. */

@@ -1,5 +1,5 @@
 /**
- * খাদ্য ও পুষ্টি ভুবন - per-item "more info", aligned to worlds.ts
+ * খাদ্য ও পুষ্টি টপিক - per-item "more info", aligned to worlds.ts
  * (slug "food").
  */
 import type { ItemDetail } from './explorer-types';

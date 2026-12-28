@@ -69,8 +69,6 @@ export function usableGateways(): Gateway[] {
 /** Real money changes hands only in live mode; public copy about selling follows this. */
 export const digitalPackOnSale = (): boolean => digitalPackReady() && liveGateways().length > 0;
 
-/** The family plan includes the files and needs the bKash rail. */
-export const familyOnSale = (): boolean => digitalPackReady() && liveGateways().includes('bkash');
 
 const text = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max);
 

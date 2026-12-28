@@ -1,4 +1,4 @@
-/** গণিত ভুবন - tool definitions and Bangla number words. */
+/** গণিত টপিক - tool definitions and Bangla number words. */
 export type Tool = { id: string; bn: string; tag: string; intro: string; mission: string };
 
 export const tools: Tool[] = [
