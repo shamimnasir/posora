@@ -316,7 +316,7 @@ export const digitalPacks: DigitalPack[] = [
 ];
 
 /** Bump after regenerating the packs, so phones fetch the new preview pictures. */
-export const PREVIEW_VERSION = '20261216-pictures';
+export const PREVIEW_VERSION = '20261228-topic';
 
 export const bundle = {
   title: 'পসরা ১১-টপিক ডাউনলোড বান্ডল',
